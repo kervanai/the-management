@@ -241,3 +241,4 @@ html.night .splash>svg{opacity:.13}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:10px 0 2px}
 .chk input{width:18px;height:18px;accent-color:var(--gold)}
 .segTop{background:linear-gradient(var(--track),var(--track)),var(--panel)}
+.pmap2 .pmapHint{white-space:normal;max-width:88%;width:max-content;text-align:center;line-height:1.3}

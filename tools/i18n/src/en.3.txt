@@ -1,0 +1,237 @@
+reqNote|You can ask each ally for aid only once a year. Big and frequent requests strain the relationship; ask too much and your ally may end the alliance, and future alliance offers will be met coldly.
+reqNone|This ally has nothing of this kind to spare right now.
+reqCd|You can ask again in {x} months.
+L_reqOkM|🤝 {n} accepted: sent {m} in money.
+L_reqOkT|🤝 {n} accepted: sent {x} soldiers.
+L_reqOkR|🤝 {n} accepted: sent {v} tons of {g}.
+L_reqNo|✋ {n} refused your request for aid.
+modeLbl|Game mode
+mode_bal|⚖️ Balanced
+mode_real|🌍 Realistic
+mode_bal_d|Every country is equally difficult: economy, army and treasury are balanced to each country's size.
+mode_real_d|Real populations, real armies and real gold reserves. Some countries start rich and safe, others in debt and under threat. Each country's difficulty is shown when you pick.
+tut_finance|["🏦 Finance","See where your money comes from and where it goes. Income: taxes, farming, tourism and exports. Expenses: salaries, army, administration, upkeep and interest. Each line shows its monthly amount and share of the total, and your biggest expense is shown at the top."]
+tut_inv|["📈 Economic investments","▲ Investing in farming, tourism and exports permanently raises that sector's income by 25% per level. The card shows how many months it takes to pay back.<br>▼ Each level costs more than the last. If you are losing money, balance expenses first, then invest."]
+tabDev|Develop
+pjCount|{x} projects
+commTitle|📦 Commodity prices
+verLbl|Version {v}
+pj_irr|Irrigation canals
+pj_mech|Farm machinery
+pj_green|Greenhouses
+pj_fdind|Food industry
+pj_fish|Fishing fleet
+pj_solar|Solar & wind farm
+pj_hydro|Dam & hydro plant
+pj_nuke|Nuclear plant
+pj_hosp|Hospital network
+pj_vacc|Vaccination program
+pj_insur|Universal health insurance
+pj_school|School building
+pj_univ|University
+pj_voc|Vocational school
+pj_road|Highway network
+pj_rail|Railway
+pj_grid|Power grid
+pj_house|Social housing
+pj_urban|Urban renewal
+pj_arms|Arms factory
+pj_ammo|Ammunition plant
+pj_lab|Defense R&D center
+pj_garr|Garrison & outposts
+pc_agri|Farming
+pc_sea|Sea
+pc_en|Energy
+pc_hlt|Health
+pc_edu|Education
+pc_inf|Infrastructure
+pc_hou|Housing
+pc_def|Defense
+pc_ctl|Control
+ef_prod|Output +{s}
+ef_agri|Farm income +{s}
+ef_food|Food +{s}
+ef_en|Energy +{s}
+ef_enr|Energy +{s}
+ef_rp|Research +{v}/mo
+ef_ind|Industry level +1
+ef_ammo|Ammo +{v}/mo
+ef_ctrl|Control +{s}
+ef_def|Defense +{s}
+ef_dev|Development grows
+ef_grow|Population growth
+ef_plague|Epidemic resistance
+ef_fdi|Attracts investors
+rq_dev|Not developed enough
+rq_coast|Needs a coast
+rq_port|Needs a port first
+rq_river|No suitable river
+rq_rp|Needs 60 research points
+rq_univ|Build a university first
+rq_conq|Conquered regions only
+rq_auto|Not needed in autonomous regions
+rq_own|Not your region
+rq_have|Already built
+rq_one|Limited per country
+rq_occ|Not possible in an occupied region
+pjTitle|🏗️ Investments
+pjNote|Projects start working after construction and their effect ramps up gradually. Upkeep is paid every month.
+pjMonths|⏱ {x} mo
+pjPay|pays back ~{x} mo
+pjBuilding|🚧 Building: {x} mo
+pjRamp|✓ Working · effect {s}
+pjAsk|{i} {v} > {r}
+pjC1|Costs {m}
+pjC2|Construction {x} mo, full effect after {y} mo
+pjC3|Monthly upkeep {m}
+pjC4|Estimated return ~{m}/mo
+pjStarted|{i} {v} construction started
+pjNone|No suitable project in this category.
+pjHere|Projects in this region
+foodTitle|🌾 Food security
+foodProd|This month's output
+foodCons|Monthly consumption
+foodStock|Stock
+foodMonths|{v} months
+foodEx|Exports
+foodIm|Imports
+foodTarget|Stock target
+foodTargetD|A higher target protects against famine and blockades, but filling it takes imports. A lower one sells surplus food.
+foodSeason|Season
+seasonHi|🌾 Harvest season
+seasonLo|❄️ Winter: low output
+seasonMid|🌱 Normal season
+foodOk|✅ Food security good
+foodWarn|⚠️ Stock running low
+foodBad|🚨 FAMINE
+foodPx|World food price
+selfSuf|Self-sufficiency
+monthsU|mo
+enTitle|⚡ Energy
+enInd|Energy independence
+enImp|Import bill
+enExp|Export income
+enShortS|🚨 Energy shortage: output falling
+oilPx|World oil price
+enNote|Any deficit is imported at the world oil price. Power plants cut dependence; any surplus is exported.
+rpTitle|🔬 Research
+rpPts|Research points
+rpBonus|Technology bonus
+rpNote|Universities and R&D centers produce research. Technology raises attack and defense; 60 points unlock nuclear plants.
+portEcoTitle|⚓ Ports & trade
+portLv|Level {x}
+portUpBtn|Lv {x} · {m}
+portUping|🚧 Level {x}: {y} mo
+portInc|Customs + transit income
+fleet|🚢 Merchant fleet
+fleetNote|Without a fleet only 40% of port capacity is used. Each port level needs 1 ship.
+fleetBuy|Buy ship · {m}
+fleetUse|Capacity used
+straitInc|Strait transit
+blkWarn|🚨 BLOCKADE: your sea trade is cut off by an enemy navy
+taCount|Trade agreements
+noPortYet|You have no merchant port yet.
+portUpTitle|⚓ Port of {r} > level {x}
+portUpC1|Costs {m}
+portUpC2|Takes {x} months
+portUpC3|Customs income rises (level 2: ×2.2 · level 3: ×3.6)
+portUpC4|Each level needs one more ship and adds upkeep
+fleetTitle|🚢 New merchant ship
+fleetC1|Costs {m}
+fleetC2|Port capacity use rises
+fleetC3|Monthly upkeep {m}
+fleetC4|Ships can be lost in naval battles
+sugTitle|💡 Suggested investments
+sugNote|The fastest-paying projects. You can also tap a region to build there.
+pjActive|🚧 Ongoing projects
+pjDoneList|✓ Completed projects
+pjNoneYet|No projects yet.
+debtTitle|🏦 Debt & credit rating
+ratingLbl|Credit rating
+debtStock|Bond debt
+debtRate|Average rate
+mktRateL|New debt rate
+worldRate|World rate
+debtServ|Monthly interest
+bondLim|Borrowing limit
+issue|Issue bonds
+repay|Repay
+issueTitle|🏦 Bond issue
+issueC1|Treasury +{m}
+issueC2|Annual rate {s} · monthly {m}
+issueC3|Debt-to-income rises, your rating may fall
+repayTitle|🏦 Debt repayment
+repayC1|Costs {m}
+repayC2|Monthly interest falls by {m}
+repayC3|Your rating improves
+ratingNote|The rating comes from debt-to-income, deficit, inflation, wars, development and payment history. A poor rating makes new debt and overdrafts more expensive.
+defaulted|🚨 DEFAULT: no market access
+wbTitle|🏛️ World Bank development loan
+wbNote|3 months of income, 1.5% a year, repaid over 60 months. Condition: education ≥ 100% and worker welfare ≥ 90%. Break it and the loan becomes market-rate debt.
+wbBtn|Apply · +{m}
+wbNo|Developing countries only (rating ≥ CCC, every 24 months)
+wbActive|Active · {m} left · condition {v}
+imfTitle|🆘 IMF crisis loan
+imfNote|4 months of income, 3% a year, repaid over 36 months. Austerity: worker welfare and pensions at most 90%, administration at most 110%. Workers and retirees angry for 6 months.
+imfBtn|Apply · +{m}
+imfNo|Only with a negative treasury or a rating of B or below
+imfActive|Active · {m} left · austerity ongoing
+condOk|met ✓
+condBad|broken ⚠️
+wbAsk|🏛️ World Bank loan
+wbC1|Treasury +{m}
+wbC2|Monthly installment ~{m} for 60 months
+wbC3|Education can't drop below 100%, worker welfare below 90%
+imfAsk|🆘 IMF agreement
+imfC1|Treasury +{m}
+imfC2|Monthly installment ~{m} for 36 months
+imfC3|Austerity: worker welfare and pensions at most 90%
+imfC4|👷👴 Workers and retirees angry for 6 months
+fdiL|Foreign investment (output)
+fdiNote|Stability, rating, education and infrastructure attract foreign investment. War and crises scare investors away.
+revMix|Income mix
+imfCapNote|IMF condition: at most {s}
+inc_port|⚓ Ports & transit
+inc_food|🌾 Food exports
+inc_energy|🛢️ Energy exports
+inc_arms|🏭 Arms exports
+inc_trib|👑 Satellite tribute
+cost_food|🌾 Food imports
+cost_energy|🛢️ Energy imports
+cost_proj|🏗️ Project upkeep
+cost_debt|🏦 Bond interest
+cost_loan|🏛️ Loan installments
+cost_fleet|🚚 Vehicle upkeep (trucks, ships, planes)
+cost_integ|🤝 Integration
+cost_trib|👑 Tribute
+ammoTitle|💥 Ammunition
+ammoStock|Stock
+ammoNote|Every battle burns ammunition. Below 1 unit, attack and defense fall to as low as 55%. An ammunition plant raises output and capacity.
+ammoBuy|Buy 1 unit · {m}
+ammoTitleC|💥 Ammunition purchase
+ammoC1|Costs {m}
+ammoC2|Stock +1 (max {x})
+ammoLowW|⚠️ Ammunition critical: power ×{v}
+ammoProd|Monthly output
+indLine|Defense industry level
+indNote|Arms factories make equipment cheaper (-6% per level), bring arms export income and reduce the wartime import markup.
+warSur|⚠️ Wartime import markup: equipment +{x}%
+garrLine|Troops tied up in garrisons
+lootLbl|💰 Loot
+lootOn|Take a share of their treasury, control starts at 25%
+lootOff|No looting: control starts at 45%, less grudge
+occTitle|🏳️ Region status
+occ0|Military occupation
+occ1|Military administration
+occ2|Autonomous region
+occHarv|Tax harvest
+occGarr|Garrison needed
+occNote|Occupation > military administration (garrison or control ≥ 55%) > autonomy or integration. An integrated region becomes fully yours.
+autoBtn|🕊️ Autonomy
+integBtn|🤝 Integrate
+satBtn|👑 Satellite
+autoTitle|🕊️ Autonomy for {r}
+autoC1|Revolt risk nearly vanishes, control rises to 85%
+autoC2|Tax harvest 60%, no garrison needed
+autoC3|The region's defense weakens (×0.6)
+integTitle|🤝 Integrating {r}

@@ -1,0 +1,84 @@
+tut_intro|["📘 Tutorial","Ich führe dich durch jeden Teil des Bildschirms und zeige, was jede Entscheidung bringt oder kostet. Drücke nach jedem Schritt <b>OK</b>. Oben rechts kannst du das Tutorial überspringen."]
+tut_money|["💰 Staatskasse","Die Staatskasse. Die Zahl darunter ist das <b>monatliche Netto</b>: Einnahmen minus Ausgaben. Grün heißt, die Kasse wächst, Rot heißt, sie schmilzt.<br>▼ Unter null zahlst du Zinsen, die Inflation steigt, und am Schuldenlimit bleiben Soldaten unbezahlt: 3 unbezahlte Monate bedeuten einen Putsch."]
+tut_sup|["🗳️ Zustimmung","Dein erwarteter Stimmenanteil. Darunter: Monate bis zur Wahl.<br>▲ 50% oder mehr bei der Wahl: wiedergewählt.<br>▼ Unter 50%: du verlierst die Macht und das Spiel endet."]
+tut_army|["🪖 Armee","Deine Soldaten und ihre Loyalität.<br>▲ Eine große Armee bedeutet Angriffs- und Verteidigungskraft.<br>▼ Jeder Soldat ist ein Arbeiter weniger und ein Sold mehr. Loyalität 2 Monate unter 20% riskiert einen Putsch."]
+tut_pop|["👥 Bevölkerung","Gesamtbevölkerung und Zahl deiner Regionen. Die Armee gehört zur Bevölkerung. Eroberungen bringen Regionen."]
+tut_bell|["📣 Mitteilungen","Alles, was dir und der Welt passiert: Kriege, Annexionen, Bündnisse, Hilfe, Krisen. Die rote Zahl zählt ungelesene wichtige Meldungen."]
+tut_gear|["⚙️ Einstellungen","Sprache, Musik und Lautstärke. Hier kannst du das Tutorial neu starten."]
+tut_name|["🏳️ Ländermenü","Tippe auf den Namen deines Landes, um zum Hauptmenü zurückzukehren (das Spiel wird gespeichert) oder das Spiel zu beenden."]
+tut_turn|["▸ Monat beenden","Jeder Zug ist ein Monat. Drücke hier, wenn du alle Entscheidungen getroffen hast. Feldzüge, Wirtschaft, Wahlen und Weltereignisse werden aufgelöst, danach erscheint ein Monatsbericht. Links: einsatzbereite Truppen und offene Befehle."]
+tut_s_pop|["🏛️ Bevölkerungsstruktur","<b>Arbeiter</b> bringen Geld durch Steuern und Produktion. <b>Jugend/Studenten</b> und <b>Rentner</b> arbeiten nicht, kosten aber Bildung und Renten. <b>Soldaten</b> kommen aus der Arbeiterschaft: eine größere Armee bedeutet weniger Einnahmen. <b>Unregierte</b> zahlen keine Steuern und verunsichern Arbeiter."]
+tut_s_dip|["🤝 Diplomatie","Dein Bündnis und seine Mitglieder.<br>▲ Verbündete greifen dich nie an, schicken in Gefahr Truppen, Waffen und Geld und stärken deine Verteidigung.<br>▼ Ein Bündnis zu verlassen verärgert frühere Verbündete. Tippe ein Land auf der Karte an, um ein Bündnis anzubieten oder ein Geschenk zu senden."]
+tut_s_adm|["📋 Regierung","Die <b>Effizienz</b> sinkt, wenn dein Land und die eroberte Bevölkerung wachsen: die Einnahmen fallen. Geringe <b>Staatskontrolle</b> lässt eroberte Regionen rebellieren und sich abspalten. <b>Inflation</b> frisst dein Geld."]
+tut_s_traits|["⭐ Landeseigenschaften","Vorteile (grün) und Nachteile (rot) deines Landes. Alle Länder sind gleich schwer ausbalanciert: Eigenschaften prägen deinen Spielstil, nicht die Schwierigkeit."]
+tut_b_bal|["👛 Monatsbilanz","Einnahmen, Ausgaben und Netto. Bewege die Regler unten und die Zahlen aktualisieren sich sofort, damit du das Ergebnis vor der Entscheidung siehst."]
+tut_b_tax|["💸 Steuersatz","▲ Eine Erhöhung steigert die Einnahmen.<br>▼ Arbeiter werden wütend. Über 30% bremst auch die Wirtschaft, jeder weitere Punkt bringt weniger.<br>Senken erfreut Arbeiter, kostet aber Einnahmen."]
+tut_b_wel|["👷 Arbeiterwohlfahrt","▲ Hebt die Zustimmung der Arbeiter und senkt das Streikrisiko.<br>▼ Bei so vielen Arbeitern einer der teuersten Posten im Budget."]
+tut_b_edu|["🎓 Bildung","▲ Jugend und Studenten sind zufriedener. Langfristig steigen Arbeitsproduktivität und Einnahmen.<br>▼ Kostet jetzt Geld. Unter 100% können Studenten protestieren."]
+tut_b_pen|["👴 Renten","▲ Rentner sind zufriedener, und Rentner wählen häufiger.<br>▼ In alternden Ländern sehr teuer. Inflation verärgert Rentner zusätzlich."]
+tut_b_pay|["🪖 Sold","▲ Die Loyalität der Armee steigt, das Putschrisiko sinkt.<br>▼ Bei großer Armee wächst dieser Posten schnell."]
+tut_b_adm|["🏛️ Verwaltung & Sicherheit","▲ Über 100% schrumpft die unregierte Bevölkerung schnell und wird zu Steuerzahlern. Staatskontrolle und Effizienz steigen, das Aufstandsrisiko in eroberten Regionen sinkt.<br>▼ Kostet Geld. Kürzt du hier, können eroberte Regionen sich abspalten."]
+tut_p_ap|["🗳️ Zustimmung","Zustimmung der vier Gruppen und die Wahlumfrage. Pfeile zeigen, wohin die Zustimmung geht. Armee 2 Monate unter 20% bedeutet Putsch; Umfrage unter 50% bei der Wahl bedeutet Niederlage."]
+tut_p_camp|["📣 Kampagnen","Jede Kampagne zielt auf eine andere Gruppe: Zeitungen erreichen Rentner, soziale Medien die Jugend, ein Gewerkschaftsdeal die Arbeiter, eine Parade die Armee. Jede Karte zeigt Wirkung, Kosten und Dauer.<br>▼ Kostet Geld und hat eine Abklingzeit. Pressezensur ist billig, verärgert aber die Jugend."]
+tut_a_sol|["🪖 Rekrutieren / entlassen","Gib eine Zahl ein, drücke <b>+</b> zum Rekrutieren oder <b>-</b> zum Entlassen.<br>▲ Rekrutieren steigert Angriffs- und Verteidigungskraft.<br>▼ Ausbildungskosten, monatlicher Sold und weniger Arbeiter. Studenten und Rentner können nicht dienen. Entlassene Soldaten werden wieder Arbeiter, aber die Armee ist etwas verstimmt."]
+tut_a_mod|["⭐ Modernisierung","Macht die gewählte Zahl normaler Soldaten zu Elite.<br>▲ Elite ist 1,5x stärker, hebt die Moral und wird zuletzt entlassen.<br>▼ Teuer, und Elitesold ist 40% höher. Ein Soldat kann nur einmal modernisiert werden."]
+tut_a_ind|["🏭 Rüstungsindustrie","Fünf Ausrüstungsarten mit je 10 Stufen. Jede Stufe erhöht Angriff und/oder Verteidigung um einen Prozentsatz.<br>▼ Jede Stufe kostet mehr und erhöht den monatlichen Unterhalt."]
+tut_a_port|["⚓ Häfen & Küstenwache","Hast du eine Küste, baue einen Hafen: nach 3 Monaten kannst du über See angreifen. Seefeldzüge sind 25% weniger erfolgreich als zu Land, und die Chancen sinken schnell mit der Entfernung.<br>🚤 Die Küstenwache senkt die Chancen von Seeangriffen gegen dich um ein Drittel und halbiert deren Verluste und Beute."]
+tut_a_sea|["🌊 Seeziele","Küsten, die du von deinen Häfen erreichst, mit Entfernung und geschätzten Chancen. Selbst ein sehr schwaches Land ist wegen der Entfernung schwer einzunehmen."]
+tut_a_thr|["🚨 Bedrohungen","Die Stärke deiner Nachbarn gegen dich. Bereitet ein Land einen Angriff vor, kommt zuerst eine Geheimdienstmeldung und es erscheint hier rot.<br>▲ 🛡️ Mobilisierung verdoppelt die Verteidigung der Region für 2 Monate. Stehen die Chancen des Feindes schlecht, zieht er sich zurück.<br>▼ Mobilisierung kostet Geld."]
+tut_a_ord|["⚔️ Feldzugsbefehle","Bis zu 3 Feldzüge pro Monat. Ein Soldat kann nicht an zwei Orten sein: entsandte Truppen verlassen deine Reserve. Schlachten finden statt, wenn du „Monat beenden“ drückst.<br>▼ Truppen im Feldzug verteidigen in diesem Monat nicht; die Hälfte der Überlebenden ist nächsten Monat erschöpft."]
+tut_a_tgt|["🎯 Ziele","Nachbarn, die du angreifen kannst: Bevölkerung, Verteidiger, Gesamtarmee, geschätzte Beute und Siegchance.<br>▲ Ein Sieg bringt die Region und Beute aus der Kasse des Landes.<br>▼ Das Land und seine Verbündeten nehmen es dir übel und schlagen zu, wenn sie können."]
+tut_m_tabs|["🪙 Rohstoffe","Gold, Diamant, Silber und Kupfer. Gold und Diamant sind am wertvollsten (sie können die Plätze tauschen), dann Silber, dann Kupfer. Diese Reihenfolge bricht nie."]
+tut_m_res|["📈 Preis & Handel","Preis des gewählten Rohstoffs, deine Reserve, ihr Wert und die monatliche Förderung. Das Diagramm zeigt die letzten Monate.<br>▲ Verkaufen bringt Geld. Rohstoffe ignorieren die Inflation und sind ein Sicherheitsnetz.<br>▼ Große Verkäufe drücken die Weltpreise. Preise reagieren auf Kriege und Krisen."]
+tut_m_hold|["💼 Deine Reserven","Gesamtwert all deiner Rohstoffe. Die Hälfte der Reserven eines eroberten Landes gehört dir."]
+tut_m_cur|["💵 Währung","Der Wert deines Geldes und die Inflation.<br>▲ Gelddrucken bringt sofort 3 Monatseinnahmen.<br>▼ Die Inflation steigt, Kosten steigen, Rentner werden wütend. Nur als letztes Mittel."]
+tut_end|["✅ Du bist bereit","Tippe eine Region auf der Karte an, um einen Feldzug zu befehlen, ein Bündnis zu schließen oder einen Hafen zu bauen. In den ersten 5 Monaten zeigt jeder Zug auch seine Auswirkungen. Triff deine Entscheidungen und drücke <b>Monat beenden</b>. Viel Glück!"]
+tabFinance|Finanzen
+fin_title|Einnahmen & Ausgaben
+fin_income|💵 Einnahmen
+fin_expense|💸 Ausgaben
+fin_net|Monatlich netto
+fin_hist|📈 Netto der letzten Monate
+fin_mine|⛏️ Bergbauertrag (fließt in die Reserven, nicht in die Einnahmen)
+fin_big|Deine größte Ausgabe: {g} ({s})
+fin_tip|Nutze Budget > Wirtschaftsinvestitionen, um Einnahmen aus Landwirtschaft, Tourismus und Export dauerhaft zu steigern.
+inc_tax|👷 Steuern
+inc_agri|🌾 Landwirtschaft
+inc_tour|🏖️ Tourismus
+inc_exp|🚢 Export (fremde Spediteure)
+cost_edu|🎓 Bildung
+cost_pen|👴 Renten
+cost_wel|👷 Arbeiterwohlfahrt
+cost_army|🪖 Sold
+cost_admin|🏛️ Verwaltung
+cost_eq|🏭 Ausrüstungsunterhalt
+cost_port|⚓ Unterhalt Häfen & Flughäfen
+cost_cg|🚤 Küstenwache
+cost_interest|💳 Schuldzinsen
+invTitle|📈 Wirtschaftsinvestitionen
+invNote|Jede Stufe erhöht die Einnahmen des Sektors um 25% (max. 10 Stufen). Höhere Stufen kosten mehr und amortisieren sich langsamer.
+inv_agri|Agrarinvestition
+inv_tour|Tourismusinvestition
+inv_exp|Exportförderung
+invNow|Jetzt {m}/Mon.
+invNext|+{m}/Mon.
+invPayback|amortisiert in ~{x} Mon.
+invMax|Max
+invTitleC|{i} {n} > Stufe {x}
+invC1|Kostet {m}
+invC2|Monatliche Einnahmen +{m} (dauerhaft)
+invC3|Amortisiert sich in etwa {x} Monaten
+invDone|{i} {n} Stufe {x}
+reqBtn|🙏 Um Hilfe bitten
+reqTitle|🙏 {n} um Hilfe bitten
+reqType|Was brauchst du?
+req_money|💰 Geld
+req_troops|🪖 Truppen
+reqAmt|Menge
+reqCap|{n} kann höchstens {v} geben
+reqChance|Annahmechance
+reqV0|Wird sehr wahrscheinlich annehmen
+reqV1|Könnte annehmen
+reqV2|Wird wahrscheinlich ablehnen
+reqV3|Wird fast sicher ablehnen
+reqSend|Anfrage senden

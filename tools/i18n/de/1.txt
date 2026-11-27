@@ -1,0 +1,279 @@
+cooldown|⏳ in {x} Mon.
+campCost|Kostet {m}
+campEff|{g}: Zustimmungsziel {v} für {x} Monate
+campCd|{x} Monate nicht verfügbar
+campClear|Beendet einen laufenden Streik
+campStarted|{i} {n} gestartet
+recruit|Rekrutieren
+disband|Entlassen
+elite|Elite
+ofPop|{s} der Bevölkerung
+count|Anzahl
+maxRec|Max. {x} (Studenten und Rentner können nicht dienen)
+maxDis|Max. {x}
+monthlyCost|Monatliche Kosten
+ofRev|{s} der Einnahmen
+attackPower|Angriffskraft
+modern|⭐ Armeemodernisierung
+modernNote|Elitesoldaten sind 1,5x stärker. Ein Soldat kann nur einmal modernisiert werden. Elite wird zuletzt entlassen.
+modernBtn|{x} Soldaten modernisieren · {m}
+modernMax|Modernisierbare Soldaten: {x}
+industry|🏭 Rüstungsindustrie
+perLevel|/ Stufe
+max|Max
+threats|🚨 Bedrohungen
+preparing|Bereitet Angriff vor > {r}
+threatLine|Armee {m} · Chance gegen deine schwächste Grenze {s}
+high|Hoch
+mid|Mittel
+low|Niedrig
+mobilize|🛡️ Mobilisieren
+mobilized|Mobilisiert ✓
+noNb|Keine Nachbarn.
+orders|⚔️ Feldzugsbefehle
+noOrders|Keine Befehle. Feldzüge finden statt, wenn du „Monat beenden“ drückst.
+orderLine|{x} Soldaten · geschätzter Sieg {s}
+cancelOrder|Abbrechen
+targets|🎯 Ziele
+targetsNote|mit 75% der einsatzbereiten Truppen
+noTargets|Keine Ziele.
+tgPop|👥 {x}
+tgArmy|🪖 Verteidiger {x} (gesamt {y})
+tgLoot|💰 Beute {m}
+tgLootNone|💰 Kasse leer
+tgAlly|🤝 hat Verbündete
+select|Auswählen
+recTitle|🪖 +{x} Soldaten
+recC1|Kostet {m} (Ausbildung und Ausrüstung)
+recC2|Monatliche Kosten {m}
+recC3|{x} Arbeiter verlassen die Produktion
+recC4|Angriffs- und Verteidigungskraft steigen
+recDone|+{x} Soldaten
+disTitle|🪖 {x} Soldaten entlassen
+disC1|Monatsbudget {m}
+disC2|{x} Menschen kehren als Arbeiter in die Wirtschaft zurück
+disC3|Normale Soldaten gehen zuerst, Elite zuletzt
+disC4|Zustimmung der Armee sinkt, Verteidigung wird schwächer
+disDone|{x} Soldaten entlassen
+modTitle|⭐ Armeemodernisierung
+modC1|Kostet {m}
+modC2|{x} Soldaten werden Elite: 1,5x Stärke
+modC3|Elitesold ist 40% höher
+modC4|🪖 Zustimmung der Armee steigt
+modDone|⭐ {x} Soldaten modernisiert
+eqTitle|{i} {n} > Stufe {x}
+eqAtt|Angriffskraft +{x}%
+eqDef|Verteidigungskraft +{x}%
+eqUp|Monatlicher Unterhalt {m}
+eqDone|{i} {n} Stufe {x}
+mobTitle|🛡️ {r} mobilisieren
+mobC1|Kostet {m}
+mobC2|Die Verteidigung der Region verdoppelt sich für 2 Monate
+mobC3|Der Feind sagt den Angriff vielleicht ab, wenn die Chancen schlecht stehen
+mobDone|🛡️ {r} mobilisiert
+market|Markt
+holdings|Deine Reserve
+value|Wert
+unitPrice|Stückpreis ({u})
+production|Monatliche Förderung
+thisMonth|diesen Monat
+sell25|25% verkaufen
+sellAll|Alles verkaufen
+buy|Kaufen
+currency|💵 Währung
+curValue|Geldwert
+print|Geld drucken: +{m}
+treasuryHist|Kassenverlauf
+printTitle|Geld drucken
+printC1|Kasse +{m}
+printC2|Die Inflation steigt, dein Geld verliert an Wert
+printC3|👴 Rentner werden sofort wütend (-5)
+printC4|Kosten steigen, Einnahmen hinken hinterher
+printDone|Geld gedruckt
+sellTitle|{n} verkaufen
+sellC1|{x} {u} > +{m}
+sellC2|Rohstoffe schützen vor Inflation; ein Verkauf gibt das auf
+sellC3|Große Verkäufe drücken die Weltpreise etwas
+sold|{n} verkauft
+buyTitle|{n} kaufen
+buyC1|10% der Kasse ({m}) > {x} {u}
+buyC2|Rohstoffpreise ignorieren die Inflation
+buyC3|Preise schwanken: sie können auch fallen
+bought|{n} gekauft
+noMoney|Kein Geld in der Kasse
+notif|📣 Mitteilungen
+noNotif|Noch keine Mitteilungen.
+f_all|Alle
+f_me|Meine
+f_war|Krieg
+f_dip|Diplomatie
+f_eco|Wirtschaft
+yourLand|🏠 Dein Gebiet
+conquered|erobert
+pop|Bevölkerung
+fort|Befestigung
+mobilizedS|mobilisiert
+army|Armee
+treasury|Kasse
+rebelRisk|⚠️ Aufstandsrisiko: erhöhe die Verwaltungsausgaben.
+threatCard|🚨 Angriffsdrohung
+threatText|{n} bereitet für nächsten Monat einen Angriff auf diese Region vor.
+threatTips|Außerdem: rekrutieren, Luftabwehr verbessern oder Feldzüge absagen, damit Truppen daheim bleiben.
+orderGiven|⚔️ Feldzug befohlen
+soldiers|Soldaten
+estWin|Geschätzter Sieg
+cancelOrderBtn|Befehl aufheben
+battleOnEnd|Die Schlacht findet statt, wenn du „Monat beenden“ drückst.
+orderCard|⚔️ Feldzugsbefehl
+sendTroops|Zu entsendende Truppen
+ifWin|Beute bei Sieg
+emptyTreasury|Kasse leer
+giveOrder|⚔️ Befehl geben
+notBorder|Diese Region grenzt nicht an dich.
+ordTitle|⚔️ Feldzug: {r}
+ordC1|{x} Soldaten rücken aus: sie verteidigen diesen Monat nicht
+ordC2|Geschätzte Siegchance {s}
+ordC3|Feldzugskosten etwa {m}
+ordC4|Bei Sieg: Region + {m}
+ordC4b|Bei Sieg: Region (Kasse leer)
+ordC5|Soldaten im Feldzug werden etwas unzufriedener
+ordC6|{x} einsatzbereite Truppen bleiben
+ordC7|Die Schlacht findet statt, wenn du „Monat beenden“ drückst
+ordGrudge|😠 {n} und seine Verbündeten werden es dir übelnehmen
+ordDone|⚔️ Feldzug gegen {r} befohlen
+co_max3|Höchstens 3 Feldzugsbefehle pro Monat.
+co_dup|Für diese Region gibt es schon einen Befehl.
+co_mine|Diese Region gehört dir bereits.
+co_nb|Nicht an deiner Grenze.
+co_none|Keine einsatzbereiten Truppen mehr: der Rest ist im Feldzug oder erschöpft.
+co_ally|Du kannst keinen Verbündeten angreifen.
+rel|Beziehungen
+relLbl|["Rachsüchtig","Feindlich","Kühl","Neutral","Freundlich","Eng"]
+bloc|Bündnis
+atWar|Im Krieg mit
+allies|Verbündete
+propose|🤝 Bündnis anbieten
+chance|Annahmechance {s}
+gift|🎁 Geschenk senden
+giftCost|{m}
+aidMoney|💰 Geld senden
+aidTroops|🪖 Truppen senden
+aidGold|🪙 Gold senden
+dipCd|Du kannst in {x} Monaten wieder mit diesem Land verhandeln.
+allyAlready|🤝 Dein Verbündeter
+joinOther|Verlasse zuerst dein eigenes Bündnis.
+blocFull|Dieses Bündnis ist voll.
+propTitle|🤝 Bündnis mit {n}
+propC1|Annahmechance {s}
+propC2|Bei Annahme: ihr greift euch nicht an und helft einander in Gefahr
+propC3|Bei Ablehnung kannst du 6 Monate nicht erneut fragen
+propC4|Verbündete stärken indirekt deine Verteidigung
+giftTitle|🎁 Geschenk für {n}
+giftC1|Kostet {m}
+giftC2|Beziehungen verbessern sich (Groll verblasst)
+aidTitle|🚚 Hilfe für {n}
+aidC1|{v} wird gesendet
+aidC2|Beziehungen im Bündnis verbessern sich
+leaveTitle|💔 Bündnis verlassen
+leaveC1|Deine früheren Verbündeten werden es übelnehmen
+leaveC2|Du bekommst in Gefahr keine Hilfe
+report|📅 Bericht {d}
+repBattles|⚔️ Feldzüge
+repDef|🛡️ Verteidigung
+repIntel|🕵️ Geheimdienst
+repTreasury|💰 Kasse
+repPeople|🗳️ Volk · Umfrage {s}
+repNews|📰 Entwicklungen
+repWorld|🌍 In der Welt
+repQuiet|Ein ruhiger Monat.
+repDip|🤝 Diplomatie
+repWin|erobert · +{m}
+repLoss|abgewehrt
+repCas|{x} verloren
+repLost|Region verloren
+repHeld|Angriff abgewehrt
+repPrep|{n} > Angriff auf {r} in Vorbereitung
+cont2|Weiter
+overWin|👑 Weltherrschaft!
+overLose|Du hast die Macht verloren
+ruled|Zeit an der Macht
+monthsYrs|{x} Monate ({y} Jahre)
+territory|Gebiet
+newGame|Neues Spiel
+welcome|Willkommen, Anführer
+help1|Jeder Zug ist ein Monat. Triff deine Entscheidungen und drücke dann <b>Monat beenden</b>. Danach folgt ein Bericht.
+help2|Tippe auf eine Nachbarregion > <b>Feldzugsbefehl</b>. Bis zu 3 pro Monat: ein Soldat kann nicht an zwei Orten sein.
+help3|Im Tab <b>Volk</b> gibt es Kampagnen für jede Gruppe: Zeitungen erreichen Rentner, soziale Medien die Jugend.
+help4|Erste Wahl in Monat 48. Unter 50% verlierst du. Bricht die Loyalität der Armee ein, folgt ein Putsch.
+help5|Tippe auf ein Land, um ein <b>Bündnis</b> zu schließen, Geschenke oder Hilfe zu senden. Verbündete der Länder, die du angreifst, nehmen es dir übel.
+help6|In den ersten 5 Monaten zeigt jeder Zug seine Auswirkungen.
+start|Start
+settings|⚙️ Einstellungen
+language|Sprache
+music|Musik
+musicSoon|Musik folgt bald
+volume|Musiklautstärke
+close|Schließen
+menu|Menü
+mainMenu|Zurück zum Hauptmenü (Spiel wird gespeichert)
+endGame|Spiel beenden
+endQ|Willst du das Spiel wirklich beenden? Der Spielstand wird gelöscht.
+endYes|Ja, beenden
+ports|⚓ Häfen
+portNote|Ein Hafen erlaubt Angriffe über See. Seefeldzüge sind 25% weniger erfolgreich als Landfeldzüge, und die Chancen sinken mit der Entfernung. Jeder weitere Hafen (auch erobertes Land) bringt 8% Seemacht, ermöglicht Landungen näher an fernen Küsten und bringt Fischerei. Einen Küstennachbarn kannst du gleichzeitig zu Land und zu See angreifen.
+buildPort|⚓ Hafen bauen
+portBuilding|⚓ Im Bau: {x} Mon.
+portReady|⚓ Hafen bereit
+noCoast|Keine Küste: du kannst keinen Hafen bauen.
+coastal|🌊 Küste
+landlocked|Binnenland
+portTitle|⚓ Hafen in {r}
+portC1|Kostet {m}
+portC2|Bauzeit {x} Monate
+portC3|Du kannst Küstenländer über See angreifen
+portC4|Monatlicher Unterhalt
+portDone|⚓ Hafenbau in {r} begonnen
+cg|🚤 Küstenwache
+cgNote|Senkt die Erfolgschance von Angriffen über See um ein Drittel und halbiert deren Verluste und Beute.
+cgBuy|Einrichten · {m}
+cgHave|Aktiv ✓
+cgTitle|🚤 Küstenwachen-Paket
+cgC1|Kostet {m}
+cgC2|Seeangriffe gegen dich verlieren ein Drittel ihrer Erfolgschance
+cgC3|Verluste und Beute bei Seeangriffen halbiert
+cgC4|Monatlicher Unterhalt
+cgDone|🚤 Küstenwache eingerichtet
+seaTargets|🌊 Seeziele
+seaNote|von deinen Häfen, mit 75% der einsatzbereiten Truppen
+noSeaTargets|Kein einsatzbereiter Marinestützpunkt. Baue einen an deiner Küste unter Armee > Stützpunkte.
+navalCard|🌊 Seefeldzug
+seaDist|Entfernung
+kmFmt|~{x} km
+seaPen|Seeabzug
+distMul|Entfernungsfaktor
+cgPen|Ziel hat Küstenwache
+landWould|Zu Land wäre es
+co_sea|Du brauchst einen einsatzbereiten Hafen, um diese Küste zu erreichen.
+L_intelSea|🕵️ Geheimdienst: {n} bereitet eine Landung in {r} vor!
+ordNaval|🌊 Seelandung: 25% weniger erfolgreich als zu Land, Entfernung und Küstenwache senken die Chancen
+navalTag|🌊 See
+lootLine|{m}
+savedGames|📂 Gespeicherte Spiele
+newGameBtn|+ Neues Spiel
+slotsTitle|Gespeicherte Spiele
+slotCount|{x}/3 Spielstände
+noSlots|Noch keine gespeicherten Spiele.
+slotsFull|Du kannst höchstens 3 Spielstände haben. Lösche zuerst einen, um ein neues Spiel zu starten.
+toSlots|Zu den gespeicherten Spielen
+delTitle|🗑️ Spielstand löschen
+delQ|Spielstand {n} löschen? Das kann nicht rückgängig gemacht werden.
+delYes|Ja, löschen
+lastPlayed|Zuletzt gespielt: {v}
+setupTitle|Neues Spiel
+next|Weiter ▸
+pickTitle|Wähle dein Land
+takeoverBtn|Kommando übernehmen
+pickHint|Tippe ein Land an, um es hervorzuheben. Mit zwei Fingern zoomen, ziehen zum Verschieben.
+tutStart|📘 Tutorial starten
+tutSkip|Tutorial überspringen ✕
+ok|OK

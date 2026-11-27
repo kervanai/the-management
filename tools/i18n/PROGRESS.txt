@@ -1,0 +1,1 @@
+ALL 7 chunks translated for 9 langs. Next: manifest + LANGS + lang selector UI + RTL test + build + naming research

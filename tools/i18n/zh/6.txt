@@ -1,0 +1,50 @@
+routeNote|列表从最赚钱的航线开始。航行结束时金额计入国库。🤝 盟友，📜 贸易协定；数字：你在该处的船只 / 上限。
+voyMo|{x}个月
+noDest|没有合适的目的地。
+shipSent|🚢 船只驶往{n}（{x}个月）
+L_shipOut|🚢 你的商船驶往{n}（{x}个月）。
+L_shipBack|🚢 你的船从{n}返航，带回{m}。
+L_facDone|{i} {v}已就绪：{r}。
+L_facUp|{i} {v}升至{x}级：{r}。
+goLogi|🚢 物流
+goBases|🏯 基地
+navEdgeL|海上优势
+bsPower|⚖️ 海空力量
+navScore|海军评分
+airScore|空军评分
+airAtt|进攻加成
+airDef|防御加成
+bsRivals|强大的邻国：
+bsNote|每个设施每月可进行1次单位操作（新增或升级一个单位）；每类基地每月可进行1次设施操作（新建或升级一个基地）。
+bsLand|🏯 陆军基地
+noBase|还没有这类基地。
+bsLandNote|陆军基地可提高该地区可驻扎的兵力及其防御（每级8%）。在被征服地区建基地，就能在那里驻扎大批守军。
+bsNav|🛳️ 海军基地
+bsNavNote|从海上进攻至少需要一个就绪的海军基地。军舰的数量和等级决定登陆胜算、封锁强度和海岸防御。
+bsAir|🛩️ 空军基地
+bsAirNote|战斗机在每场陆战中提高进攻和防御倍率（最高+90% / +70%）。战斗机等级越高，贡献越大。
+tut_dev_logi|["🚢 物流与出口","出口有三条渠道：🚚 卡车运往陆上邻国，🚢 船只走海路，✈️ 货机走空路。没有自己的运力时，货物只能通过外国承运商以更低价格出售。<br>海岸线长可建更多港口；港口和机场等级决定船只和飞机容量。每月可进行1次港口操作和1次机场操作。"]
+tut_a_bases|["🏯 军事基地","建造陆军、海军和空军基地。陆军基地决定一个地区能驻扎多少部队，海军基地容纳军舰，空军基地容纳战斗机。海上进攻需要海军基地。每个基地每月可进行1次单位操作。"]
+eqAirMoved|✈️ 空中力量现在来自“基地”中的战斗机。
+L_reqSent|📨 你向{n}发出的援助请求已送达；月底会有答复。
+L_reqVoid|✋ {n}已不再是你的盟友；你的援助请求作废。
+reqSentToast|📨 已向{n}发送请求。月底可在通知中查看答复。
+reqPending|⏳ 你向该盟友的请求正在等待答复（月底）。
+reqPendingS|等待答复
+L_surprise|⚡ 突然袭击！{n}在没有任何情报预警的情况下攻击了{r}。
+L_jointAtk|⚔️ {n}的{x}个盟友派出自己的部队加入了进攻！
+recCapL|本月最多可征兵{x}
+disCapL|最多可裁撤{x}
+recCapNote|每月上限取决于军队规模和劳动年龄人口；小规模军队可按比例更快扩充。学生和退休者不能服役。
+bn:Atlantic Defense Pact|大西洋防务公约
+bn:Eurasian Security Organization|欧亚安全组织
+bn:Gulf Energy Council|海湾能源理事会
+bn:Southeast Asian Union|东南亚联盟
+bn:Southern Cone Market|南锥体市场
+bn:Pacific Defense Treaty|太平洋防务条约
+bn:Eastern Pact|东方公约
+bn:West African Community|西非共同体
+bn:Southern African Community|南部非洲共同体
+bn:Sahel Alliance|萨赫勒联盟
+bn:Bolivarian Alliance|玻利瓦尔联盟
+bn:North African Energy Union|北非能源联盟

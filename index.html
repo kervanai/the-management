@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f0eee9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Management">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="apple-touch-icon" href="public/icons/icon-180.png">
+<link rel="icon" href="public/icons/icon-192.png">
+<title>The Management</title>
+<!-- styles:start -->
+<link rel="stylesheet" href="src/styles/theme.css">
+<link rel="stylesheet" href="src/styles/base.css">
+<link rel="stylesheet" href="src/styles/fonts.css">
+<link rel="stylesheet" href="src/styles/components.css">
+<link rel="stylesheet" href="src/styles/icons.css">
+<link rel="stylesheet" href="src/styles/v44.css">
+<!-- styles:end -->
+</head>
+<body>
+<!-- body:start -->
+<div id="app">
+ <header>
+  <div class="hrow"><button id="nameBtn"><div class="flag" id="hFlag"></div><div id="hName"></div><span class="chev"><svg class="lic"><use href="#i-chevd"/></svg></span></button><div class="hdate"><div id="hDate"></div><div id="saveTick"><svg class="lic"><use href="#i-tick"/></svg><span></span></div></div>
+   <button class="hbtn" id="bell" aria-label="gazete"><span class="ico"><svg class="lic"><use href="#i-newspaper"/></svg></span><i id="bellN" class="hidden"></i></button><button class="hbtn" id="gear" aria-label="settings"><span class="ico"><svg class="lic"><use href="#i-gear"/></svg></span></button></div>
+  <div class="stats">
+   <div class="st"><small id="lT"></small><b id="sMoney"></b><em id="sNet"></em></div>
+   <div class="st"><small id="lS"></small><b id="sSup"></b><em id="sElec" class="mute"></em></div>
+   <div class="st"><small id="lA"></small><b id="sArmy"></b><em id="sLoy"></em></div>
+   <div class="st"><small id="lP"></small><b id="sPop"></b><em id="sTerr" class="mute"></em></div>
+  </div>
+ </header>
+ <div id="mapWrap">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="gLand"></g><g id="gPorts"></g></svg>
+  <div id="toast"></div>
+  <div id="sheet"><div id="sheetHead"><h2 id="sheetTitle"></h2><button id="sheetClose" aria-label="close"><svg class="lic"><use href="#i-x"/></svg></button></div><div id="sheetBody"></div></div>
+ </div>
+ <div id="turnbar"><div id="turnInfo"></div><button id="endBtn"></button></div>
+ <nav id="nav">
+  <button data-t="state"><span><svg class="lic"><use href="#i-gov"/></svg></span><em></em></button>
+  <button data-t="budget"><span><svg class="lic"><use href="#i-wallet"/></svg></span><em></em></button>
+  <button data-t="finance"><span><svg class="lic"><use href="#i-money"/></svg></span><em></em></button>
+  <button data-t="dev"><span><svg class="lic"><use href="#i-build"/></svg></span><em></em></button>
+  <button data-t="army"><span><svg class="lic"><use href="#i-shield"/></svg></span><em></em></button>
+ </nav>
+</div>
+<div class="splash hidden" id="splash"></div>
+<div class="overlay" id="start"></div>
+<div id="modalRoot"></div>
+<div id="tutRoot"></div>
+<!-- body:end -->
+<!-- scripts:start -->
+<script src="src/data/map.js"></script>
+<script src="src/data/flags.js"></script>
+<script src="src/data/res-img.js"></script>
+<script src="src/data/logo.js"></script>
+<script src="src/data/music.js"></script>
+<script src="src/i18n/strings.core.js"></script>
+<script src="src/i18n/i18n.js"></script>
+<script src="src/i18n/strings.menu.js"></script>
+<script src="src/data/world2026.js"></script>
+<script src="src/data/names-i18n.js"></script>
+<script src="src/data/coast.js"></script>
+<script src="src/i18n/strings.systems.js"></script>
+<script src="src/i18n/strings.modes.js"></script>
+<script src="src/i18n/strings.v42.js"></script>
+<script src="src/i18n/lang/de.js"></script>
+<script src="src/i18n/lang/es.js"></script>
+<script src="src/i18n/lang/fr.js"></script>
+<script src="src/i18n/lang/it.js"></script>
+<script src="src/i18n/lang/pt.js"></script>
+<script src="src/i18n/lang/ru.js"></script>
+<script src="src/i18n/lang/zh.js"></script>
+<script src="src/i18n/lang/hi.js"></script>
+<script src="src/i18n/lang/ar.js"></script>
+<script src="src/i18n/strings.v44.js"></script>
+<script src="src/engine/core.js"></script>
+<script src="src/engine/static.js"></script>
+<script src="src/engine/config.js"></script>
+<script src="src/engine/state.js"></script>
+<script src="src/engine/diplomacy.js"></script>
+<script src="src/engine/economy.js"></script>
+<script src="src/engine/military.js"></script>
+<script src="src/engine/turn.js"></script>
+<script src="src/engine/politics.js"></script>
+<script src="src/engine/actions.js"></script>
+<script src="src/engine/ai.js"></script>
+<script src="src/engine/base4.js"></script>
+<script src="src/engine/projects.js"></script>
+<script src="src/engine/food-energy.js"></script>
+<script src="src/engine/trade.js"></script>
+<script src="src/engine/finance.js"></script>
+<script src="src/engine/supply.js"></script>
+<script src="src/engine/occupation.js"></script>
+<script src="src/engine/peace.js"></script>
+<script src="src/engine/world.js"></script>
+<script src="src/engine/ai-cards.js"></script>
+<script src="src/engine/director.js"></script>
+<script src="src/engine/promises.js"></script>
+<script src="src/engine/modes.js"></script>
+<script src="src/engine/logistics.js"></script>
+<script src="src/engine/bases.js"></script>
+<script src="src/engine/energy.js"></script>
+<script src="src/engine/migrate.js"></script>
+<script src="src/ui/core.js"></script>
+<script src="src/ui/map.js"></script>
+<script src="src/ui/header-panel.js"></script>
+<script src="src/ui/tab-state.js"></script>
+<script src="src/ui/tab-budget.js"></script>
+<script src="src/ui/tab-finance.js"></script>
+<script src="src/ui/tab-people.js"></script>
+<script src="src/ui/tab-army.js"></script>
+<script src="src/ui/logistics-ui.js"></script>
+<script src="src/ui/bases-ui.js"></script>
+<script src="src/ui/tab-market.js"></script>
+<script src="src/ui/notifications.js"></script>
+<script src="src/ui/region.js"></script>
+<script src="src/ui/cards-projects-dip.js"></script>
+<script src="src/ui/cards-state.js"></script>
+<script src="src/ui/tab-dev.js"></script>
+<script src="src/ui/cards-misc.js"></script>
+<script src="src/ui/splash-modes.js"></script>
+<script src="src/ui/deploy-attack.js"></script>
+<script src="src/ui/ledger.js"></script>
+<script src="src/ui/report.js"></script>
+<script src="src/ui/saves.js"></script>
+<script src="src/ui/menus.js"></script>
+<script src="src/ui/pick-zoom.js"></script>
+<script src="src/ui/icons.js"></script>
+<script src="src/ui/theme.js"></script>
+<script src="src/ui/music.js"></script>
+<script src="src/ui/tutorial.js"></script>
+<script src="src/ui/tabs44.js"></script>
+<script src="src/main.js"></script>
+<!-- scripts:end -->
+</body>
+</html>

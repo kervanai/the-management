@@ -1,0 +1,279 @@
+cooldown|⏳ em {x} m
+campCost|Custa {m}
+campEff|{g}: meta de aprovação {v} por {x} meses
+campCd|Indisponível por {x} meses
+campClear|Encerra uma greve em andamento
+campStarted|{i} {n} iniciada
+recruit|Recrutar
+disband|Dispensar
+elite|elite
+ofPop|{s} da população
+count|Quantidade
+maxRec|Máx. {x} (estudantes e aposentados não podem servir)
+maxDis|Máx. {x}
+monthlyCost|Custo mensal
+ofRev|{s} da receita
+attackPower|Poder de ataque
+modern|⭐ Modernização do exército
+modernNote|Soldados de elite são 1,5x mais fortes. Um soldado só pode ser modernizado uma vez. A elite é dispensada por último.
+modernBtn|Modernizar {x} soldados · {m}
+modernMax|Soldados que podem ser modernizados: {x}
+industry|🏭 Indústria de defesa
+perLevel|/ nível
+max|Máx.
+threats|🚨 Ameaças
+preparing|Preparando ataque > {r}
+threatLine|Exército {m} · chance contra sua fronteira mais fraca {s}
+high|Alta
+mid|Média
+low|Baixa
+mobilize|🛡️ Mobilizar
+mobilized|Mobilizada ✓
+noNb|Sem vizinhos.
+orders|⚔️ Ordens de campanha
+noOrders|Sem ordens. As campanhas acontecem ao tocar em "Encerrar mês".
+orderLine|{x} soldados · vitória est. {s}
+cancelOrder|Cancelar
+targets|🎯 Alvos
+targetsNote|com 75% das tropas prontas
+noTargets|Sem alvos.
+tgPop|👥 {x}
+tgArmy|🪖 defensores {x} (total {y})
+tgLoot|💰 saque {m}
+tgLootNone|💰 tesouro vazio
+tgAlly|🤝 tem aliados
+select|Selecionar
+recTitle|🪖 +{x} soldados
+recC1|Custa {m} (treinamento e equipamento)
+recC2|Custo mensal {m}
+recC3|{x} trabalhadores deixam a produção
+recC4|Poder de ataque e defesa aumentam
+recDone|+{x} soldados
+disTitle|🪖 Dispensar {x} soldados
+disC1|Orçamento mensal {m}
+disC2|{x} pessoas voltam à economia como trabalhadores
+disC3|Soldados comuns saem primeiro, a elite por último
+disC4|A aprovação do exército cai e a defesa enfraquece
+disDone|{x} soldados dispensados
+modTitle|⭐ Modernização do exército
+modC1|Custa {m}
+modC2|{x} soldados viram elite: 1,5x de poder
+modC3|O soldo da elite é 40% maior
+modC4|🪖 A aprovação do exército sobe
+modDone|⭐ {x} soldados modernizados
+eqTitle|{i} {n} > nível {x}
+eqAtt|Poder de ataque +{x}%
+eqDef|Poder de defesa +{x}%
+eqUp|Manutenção mensal {m}
+eqDone|{i} {n} nível {x}
+mobTitle|🛡️ Mobilizar {r}
+mobC1|Custa {m}
+mobC2|A defesa da região dobra por 2 meses
+mobC3|O inimigo pode cancelar o ataque se as chances forem ruins
+mobDone|🛡️ {r} mobilizada
+market|Mercado
+holdings|Sua reserva
+value|Valor
+unitPrice|Preço unitário ({u})
+production|Produção mensal
+thisMonth|este mês
+sell25|Vender 25%
+sellAll|Vender tudo
+buy|Comprar
+currency|💵 Moeda
+curValue|Valor do dinheiro
+print|Imprimir dinheiro: +{m}
+treasuryHist|Histórico do tesouro
+printTitle|Imprimir dinheiro
+printC1|Tesouro +{m}
+printC2|A inflação sobe, seu dinheiro perde valor
+printC3|👴 Os aposentados se irritam na hora (-5)
+printC4|Os custos sobem e a receita fica para trás
+printDone|Dinheiro impresso
+sellTitle|Vender {n}
+sellC1|{x} {u} > +{m}
+sellC2|Minérios protegem contra a inflação; vender abre mão disso
+sellC3|Grandes vendas baixam um pouco os preços mundiais
+sold|{n} vendido
+buyTitle|Comprar {n}
+buyC1|10% do tesouro ({m}) > {x} {u}
+buyC2|Os preços dos minérios ignoram a inflação
+buyC3|Os preços oscilam: também podem cair
+bought|{n} comprado
+noMoney|Sem dinheiro no tesouro
+notif|📣 Notificações
+noNotif|Ainda não há notificações.
+f_all|Todas
+f_me|Minhas
+f_war|Guerra
+f_dip|Diplomacia
+f_eco|Economia
+yourLand|🏠 Seu território
+conquered|conquistada
+pop|População
+fort|Fortificação
+mobilizedS|mobilizada
+army|exército
+treasury|tesouro
+rebelRisk|⚠️ Risco de revolta: aumente os gastos com administração.
+threatCard|🚨 Ameaça de ataque
+threatText|{n} prepara um ataque a esta região no mês que vem.
+threatTips|Além disso: recrute, melhore a defesa antiaérea ou cancele campanhas para manter tropas em casa.
+orderGiven|⚔️ Campanha ordenada
+soldiers|Soldados
+estWin|Vitória estimada
+cancelOrderBtn|Cancelar ordem
+battleOnEnd|A batalha acontece ao tocar em "Encerrar mês".
+orderCard|⚔️ Ordem de campanha
+sendTroops|Tropas a enviar
+ifWin|Saque se vencer
+emptyTreasury|Tesouro vazio
+giveOrder|⚔️ Dar ordem
+notBorder|Esta região não faz fronteira com você.
+ordTitle|⚔️ Campanha: {r}
+ordC1|{x} soldados partem: não defenderão neste mês
+ordC2|Chance estimada de vitória {s}
+ordC3|Custo da campanha cerca de {m}
+ordC4|Se vencer: região + {m}
+ordC4b|Se vencer: região (tesouro vazio)
+ordC5|Soldados em campanha ficam um pouco menos satisfeitos
+ordC6|Restam {x} tropas prontas
+ordC7|A batalha acontece ao tocar em "Encerrar mês"
+ordGrudge|😠 {n} e seus aliados vão guardar rancor
+ordDone|⚔️ Campanha ordenada contra {r}
+co_max3|No máximo 3 ordens de campanha por mês.
+co_dup|Já existe uma ordem para esta região.
+co_mine|Esta região já é sua.
+co_nb|Não está na sua fronteira.
+co_none|Não há tropas prontas: o resto está em campanha ou cansado.
+co_ally|Você não pode atacar um aliado.
+rel|Relações
+relLbl|["Vingativo","Hostil","Frio","Neutro","Amistoso","Próximo"]
+bloc|Aliança
+atWar|Em guerra com
+allies|Aliados
+propose|🤝 Propor aliança
+chance|chance de aceitar {s}
+gift|🎁 Enviar presente
+giftCost|{m}
+aidMoney|💰 Enviar dinheiro
+aidTroops|🪖 Enviar tropas
+aidGold|🪙 Enviar ouro
+dipCd|Você poderá falar com este país de novo em {x} meses.
+allyAlready|🤝 Seu aliado
+joinOther|Saia primeiro da sua própria aliança.
+blocFull|Esta aliança está cheia.
+propTitle|🤝 Aliança com {n}
+propC1|Chance de aceitar {s}
+propC2|Se aceitar: vocês não se atacam e se ajudam no perigo
+propC3|Se recusar, você não poderá pedir de novo por 6 meses
+propC4|Aliados reforçam sua defesa indiretamente
+giftTitle|🎁 Presente para {n}
+giftC1|Custa {m}
+giftC2|As relações melhoram (rancores se dissipam)
+aidTitle|🚚 Ajuda para {n}
+aidC1|Será enviado: {v}
+aidC2|As relações na aliança melhoram
+leaveTitle|💔 Sair da aliança
+leaveC1|Seus ex-aliados vão se ressentir
+leaveC2|Você não terá ajuda em caso de perigo
+report|📅 Relatório de {d}
+repBattles|⚔️ Campanhas
+repDef|🛡️ Defesa
+repIntel|🕵️ Inteligência
+repTreasury|💰 Tesouro
+repPeople|🗳️ Povo · pesquisa {s}
+repNews|📰 Acontecimentos
+repWorld|🌍 Pelo mundo
+repQuiet|Um mês tranquilo.
+repDip|🤝 Diplomacia
+repWin|conquistada · +{m}
+repLoss|repelida
+repCas|{x} perdidos
+repLost|região perdida
+repHeld|ataque repelido
+repPrep|{n} > ataque a {r} em preparação
+cont2|Continuar
+overWin|👑 Domínio mundial!
+overLose|Você perdeu o poder
+ruled|Tempo no poder
+monthsYrs|{x} meses ({y} anos)
+territory|Território
+newGame|Novo jogo
+welcome|Bem-vindo, líder
+help1|Cada turno é um mês. Tome suas decisões e toque em <b>Encerrar mês</b>. Em seguida vem um relatório.
+help2|Toque numa região vizinha > <b>ordem de campanha</b>. Até 3 por mês: um soldado não pode estar em dois lugares.
+help3|A aba <b>Povo</b> tem campanhas para cada grupo: jornais alcançam os aposentados, redes sociais alcançam os jovens.
+help4|Primeira eleição no mês 48. Abaixo de 50% você perde. Se a lealdade do exército desabar, vem um golpe.
+help5|Toque num país para formar uma <b>aliança</b>, enviar presentes ou ajuda. Aliados dos países que você atacar vão guardar rancor.
+help6|Nos primeiros 5 meses cada jogada mostra seus efeitos.
+start|Começar
+settings|⚙️ Configurações
+language|Idioma
+music|Música
+musicSoon|Música em breve
+volume|Volume da música
+close|Fechar
+menu|Menu
+mainMenu|Voltar ao menu principal (o jogo é salvo)
+endGame|Encerrar jogo
+endQ|Tem certeza de que quer encerrar o jogo? O jogo salvo será apagado.
+endYes|Sim, encerrar
+ports|⚓ Portos
+portNote|Um porto permite atacar pelo mar. Campanhas navais têm 25% menos sucesso que as terrestres e as chances caem com a distância. Cada porto extra (inclusive em terras conquistadas) soma 8% de poder naval, permite desembarcar mais perto de costas distantes e traz pesca. Você pode atacar um vizinho costeiro por terra e mar ao mesmo tempo.
+buildPort|⚓ Construir porto
+portBuilding|⚓ Em construção: {x} m
+portReady|⚓ Porto pronto
+noCoast|Sem litoral: você não pode construir um porto.
+coastal|🌊 Litorâneo
+landlocked|Sem litoral
+portTitle|⚓ Porto em {r}
+portC1|Custa {m}
+portC2|A construção leva {x} meses
+portC3|Você poderá atacar países litorâneos pelo mar
+portC4|Manutenção mensal
+portDone|⚓ Construção do porto iniciada em {r}
+cg|🚤 Guarda costeira
+cgNote|Reduz em um terço a chance de sucesso de ataques pelo mar e corta pela metade suas perdas e saques.
+cgBuy|Criar · {m}
+cgHave|Ativa ✓
+cgTitle|🚤 Pacote de guarda costeira
+cgC1|Custa {m}
+cgC2|Ataques pelo mar contra você perdem um terço da chance de sucesso
+cgC3|Perdas e saques de ataques pelo mar caem pela metade
+cgC4|Manutenção mensal
+cgDone|🚤 Guarda costeira criada
+seaTargets|🌊 Alvos marítimos
+seaNote|a partir dos seus portos, com 75% das tropas prontas
+noSeaTargets|Nenhuma base naval pronta. Construa uma no litoral em Exército > Bases.
+navalCard|🌊 Campanha naval
+seaDist|Distância
+kmFmt|~{x} km
+seaPen|Penalidade marítima
+distMul|Fator de distância
+cgPen|O alvo tem guarda costeira
+landWould|Por terra seria
+co_sea|Você precisa de um porto pronto para alcançar este litoral.
+L_intelSea|🕵️ Inteligência: {n} prepara um desembarque em {r}!
+ordNaval|🌊 Desembarque: 25% menos sucesso que por terra; distância e guarda costeira reduzem as chances
+navalTag|🌊 mar
+lootLine|{m}
+savedGames|📂 Jogos salvos
+newGameBtn|+ Novo jogo
+slotsTitle|Jogos salvos
+slotCount|{x}/3 jogos salvos
+noSlots|Ainda não há jogos salvos.
+slotsFull|Você pode ter no máximo 3 jogos salvos. Apague um para começar outro.
+toSlots|Ir para jogos salvos
+delTitle|🗑️ Apagar jogo salvo
+delQ|Apagar o jogo de {n}? Isso não pode ser desfeito.
+delYes|Sim, apagar
+lastPlayed|Última vez: {v}
+setupTitle|Novo jogo
+next|Continuar ▸
+pickTitle|Escolha seu país
+takeoverBtn|Assumir o comando
+pickHint|Toque num país para destacá-lo. Use dois dedos para zoom e arraste para mover.
+tutStart|📘 Iniciar tutorial
+tutSkip|Pular tutorial ✕
+ok|OK

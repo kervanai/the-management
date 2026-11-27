@@ -1,0 +1,279 @@
+cooldown|⏳ {x}个月后
+campCost|花费{m}
+campEff|{g}：支持度目标{v}，持续{x}个月
+campCd|{x}个月内不可用
+campClear|结束正在进行的罢工
+campStarted|{i} {n}已启动
+recruit|征兵
+disband|裁军
+elite|精锐
+ofPop|占人口{s}
+count|数量
+maxRec|最多{x}（学生和退休者不能服役）
+maxDis|最多{x}
+monthlyCost|每月费用
+ofRev|占收入{s}
+attackPower|进攻力
+modern|⭐ 军队现代化
+modernNote|精锐士兵强1.5倍。每名士兵只能现代化一次。精锐最后被裁撤。
+modernBtn|现代化{x}名士兵 · {m}
+modernMax|可现代化士兵：{x}
+industry|🏭 国防工业
+perLevel|/ 级
+max|最大
+threats|🚨 威胁
+preparing|正准备进攻 > {r}
+threatLine|军队{m} · 对你最弱边境的胜算{s}
+high|高
+mid|中
+low|低
+mobilize|🛡️ 动员
+mobilized|已动员 ✓
+noNb|没有邻国。
+orders|⚔️ 出征命令
+noOrders|暂无命令。按下“结束本月”时进行出征。
+orderLine|{x}名士兵 · 预计胜率{s}
+cancelOrder|取消
+targets|🎯 目标
+targetsNote|使用75%的待命部队
+noTargets|没有目标。
+tgPop|👥 {x}
+tgArmy|🪖 守军{x}（总计{y}）
+tgLoot|💰 战利品{m}
+tgLootNone|💰 国库空虚
+tgAlly|🤝 有盟友
+select|选择
+recTitle|🪖 +{x}名士兵
+recC1|花费{m}（训练和装备）
+recC2|每月费用{m}
+recC3|{x}名工人离开生产
+recC4|进攻和防御力上升
+recDone|+{x}名士兵
+disTitle|🪖 裁撤{x}名士兵
+disC1|月度预算{m}
+disC2|{x}人作为工人回归经济
+disC3|普通士兵先离开，精锐最后
+disC4|军队支持度下降，防御减弱
+disDone|已裁撤{x}名士兵
+modTitle|⭐ 军队现代化
+modC1|花费{m}
+modC2|{x}名士兵成为精锐：战力1.5倍
+modC3|精锐军饷高40%
+modC4|🪖 军队支持度上升
+modDone|⭐ 已现代化{x}名士兵
+eqTitle|{i} {n} > {x}级
+eqAtt|进攻力+{x}%
+eqDef|防御力+{x}%
+eqUp|每月维护费{m}
+eqDone|{i} {n} {x}级
+mobTitle|🛡️ 动员{r}
+mobC1|花费{m}
+mobC2|该地区防御翻倍，持续2个月
+mobC3|若胜算不佳，敌人可能取消进攻
+mobDone|🛡️ {r}已动员
+market|市场
+holdings|你的储备
+value|价值
+unitPrice|单价（{u}）
+production|月产量
+thisMonth|本月
+sell25|卖出25%
+sellAll|全部卖出
+buy|买入
+currency|💵 货币
+curValue|币值
+print|印钞：+{m}
+treasuryHist|国库历史
+printTitle|印钞
+printC1|国库+{m}
+printC2|通胀上升，货币贬值
+printC3|👴 退休者立即不满（-5）
+printC4|成本上涨，收入跟不上
+printDone|已印钞
+sellTitle|卖出{n}
+sellC1|{x} {u} > +{m}
+sellC2|矿产可抵御通胀；卖出就放弃了这层保护
+sellC3|大量卖出会使国际价格略微下跌
+sold|已卖出{n}
+buyTitle|买入{n}
+buyC1|国库的10%（{m}）> {x} {u}
+buyC2|矿产价格不受通胀影响
+buyC3|价格波动：也可能下跌
+bought|已买入{n}
+noMoney|国库没钱
+notif|📣 通知
+noNotif|暂无通知。
+f_all|全部
+f_me|我的
+f_war|战争
+f_dip|外交
+f_eco|经济
+yourLand|🏠 你的领土
+conquered|已征服
+pop|人口
+fort|防御工事
+mobilizedS|已动员
+army|军队
+treasury|国库
+rebelRisk|⚠️ 叛乱风险：请增加行政开支。
+threatCard|🚨 进攻威胁
+threatText|{n}正准备下个月进攻该地区。
+threatTips|另外：征兵、升级防空，或取消出征让部队留守。
+orderGiven|⚔️ 已下达出征令
+soldiers|士兵
+estWin|预计胜率
+cancelOrderBtn|取消命令
+battleOnEnd|按下“结束本月”时开战。
+orderCard|⚔️ 出征命令
+sendTroops|派出部队
+ifWin|胜利战利品
+emptyTreasury|国库空虚
+giveOrder|⚔️ 下达命令
+notBorder|该地区与你不接壤。
+ordTitle|⚔️ 出征：{r}
+ordC1|{x}名士兵出征：本月不参与防御
+ordC2|预计胜率{s}
+ordC3|出征费用约{m}
+ordC4|若胜利：地区 + {m}
+ordC4b|若胜利：地区（国库空虚）
+ordC5|出征士兵满意度略降
+ordC6|剩余{x}名待命部队
+ordC7|按下“结束本月”时开战
+ordGrudge|😠 {n}及其盟友会怀恨在心
+ordDone|⚔️ 已下令出征{r}
+co_max3|每月最多3道出征命令。
+co_dup|该地区已有命令。
+co_mine|该地区已属于你。
+co_nb|不在你的边境上。
+co_none|没有待命部队：其余正在出征或疲惫。
+co_ally|不能进攻盟友。
+rel|关系
+relLbl|["仇视","敌对","冷淡","中立","友好","亲密"]
+bloc|联盟
+atWar|交战国
+allies|盟友
+propose|🤝 提议结盟
+chance|接受概率{s}
+gift|🎁 赠送礼物
+giftCost|{m}
+aidMoney|💰 援助资金
+aidTroops|🪖 派遣部队
+aidGold|🪙 援助黄金
+dipCd|{x}个月后才能再次与该国交涉。
+allyAlready|🤝 你的盟友
+joinOther|请先退出你自己的联盟。
+blocFull|该联盟已满。
+propTitle|🤝 与{n}结盟
+propC1|接受概率{s}
+propC2|若接受：互不攻击，危急时相互援助
+propC3|若被拒绝，6个月内不能再提
+propC4|盟友会间接增强你的防御
+giftTitle|🎁 送给{n}的礼物
+giftC1|花费{m}
+giftC2|关系改善（宿怨消退）
+aidTitle|🚚 援助{n}
+aidC1|将送出{v}
+aidC2|联盟内关系改善
+leaveTitle|💔 退出联盟
+leaveC1|前盟友会心生不满
+leaveC2|危急时你将得不到援助
+report|📅 {d}报告
+repBattles|⚔️ 出征
+repDef|🛡️ 防御
+repIntel|🕵️ 情报
+repTreasury|💰 国库
+repPeople|🗳️ 民众 · 民调{s}
+repNews|📰 动态
+repWorld|🌍 世界各地
+repQuiet|平静的一个月。
+repDip|🤝 外交
+repWin|已征服 · +{m}
+repLoss|被击退
+repCas|损失{x}
+repLost|地区失守
+repHeld|进攻被击退
+repPrep|{n} > 正准备进攻{r}
+cont2|继续
+overWin|👑 称霸世界！
+overLose|你失去了权力
+ruled|执政时长
+monthsYrs|{x}个月（{y}年）
+territory|领土
+newGame|新游戏
+welcome|欢迎，领袖
+help1|每回合为一个月。做完决定后按<b>结束本月</b>，随后会有报告。
+help2|点击相邻地区 > <b>出征命令</b>。每月最多3道：一名士兵不能同时在两处。
+help3|<b>民众</b>页有针对各群体的宣传：报纸影响退休者，社交媒体影响年轻人。
+help4|第48个月举行首次选举。低于50%即落选。军队忠诚度崩溃会导致政变。
+help5|点击一个国家来结成<b>联盟</b>、赠礼或援助。你进攻的国家的盟友会怀恨在心。
+help6|前5个月每项操作都会显示其效果。
+start|开始
+settings|⚙️ 设置
+language|语言
+music|音乐
+musicSoon|音乐即将推出
+volume|音乐音量
+close|关闭
+menu|菜单
+mainMenu|返回主菜单（游戏已保存）
+endGame|结束游戏
+endQ|确定要结束游戏吗？存档将被删除。
+endYes|是，结束
+ports|⚓ 港口
+portNote|港口让你可以从海上进攻。海上出征成功率比陆上低25%，且距离越远胜算越低。每多一个港口（包括征服的土地）增加8%海军力量，可在更靠近远方海岸处登陆，并带来渔业收入。你可以同时从陆地和海上进攻沿海邻国。
+buildPort|⚓ 建造港口
+portBuilding|⚓ 建设中：{x}个月
+portReady|⚓ 港口就绪
+noCoast|没有海岸线：无法建造港口。
+coastal|🌊 沿海
+landlocked|内陆
+portTitle|⚓ {r}的港口
+portC1|花费{m}
+portC2|建设需要{x}个月
+portC3|可从海上进攻沿海国家
+portC4|每月维护费
+portDone|⚓ 已在{r}开工建港
+cg|🚤 海岸警卫队
+cgNote|使海上进攻的成功率降低三分之一，其损失和战利品减半。
+cgBuy|组建 · {m}
+cgHave|已启用 ✓
+cgTitle|🚤 海岸警卫队方案
+cgC1|花费{m}
+cgC2|针对你的海上进攻成功率降低三分之一
+cgC3|海上进攻的损失和战利品减半
+cgC4|每月维护费
+cgDone|🚤 海岸警卫队已组建
+seaTargets|🌊 海上目标
+seaNote|从你的港口出发，使用75%的待命部队
+noSeaTargets|没有就绪的海军基地。请在 军队 > 基地 中于海岸建造。
+navalCard|🌊 海上出征
+seaDist|距离
+kmFmt|约{x}公里
+seaPen|海上惩罚
+distMul|距离系数
+cgPen|目标有海岸警卫队
+landWould|若走陆路则为
+co_sea|需要一个就绪的港口才能抵达该海岸。
+L_intelSea|🕵️ 情报：{n}正准备在{r}登陆！
+ordNaval|🌊 海上登陆：成功率比陆上低25%，距离和海岸警卫队会降低胜算
+navalTag|🌊 海上
+lootLine|{m}
+savedGames|📂 已保存的游戏
+newGameBtn|+ 新游戏
+slotsTitle|已保存的游戏
+slotCount|{x}/3个存档
+noSlots|还没有存档。
+slotsFull|最多只能有3个存档。请先删除一个再开始新游戏。
+toSlots|前往存档
+delTitle|🗑️ 删除存档
+delQ|删除{n}的存档？此操作无法撤销。
+delYes|是，删除
+lastPlayed|上次游玩：{v}
+setupTitle|新游戏
+next|继续 ▸
+pickTitle|选择你的国家
+takeoverBtn|接管指挥
+pickHint|点击国家以高亮显示。双指缩放，拖动平移。
+tutStart|📘 开始教程
+tutSkip|跳过教程 ✕
+ok|确定

@@ -1,0 +1,200 @@
+depReserve|Reserve at home
+depNote|Stationed troops defend this region at full strength but cannot go on campaign. The home reserve only partly reaches distant and conquered regions: a region with few troops is open to attack. A military base (Investments > Defense) removes the capacity limit.
+depSet|Apply
+depMoveC|Transport cost {m}
+depAsk|🪖 Deployment in {r}
+depAskC1|Stationed troops {x} > {y}
+depAskC2|The region's defense changes; stationed troops can't campaign
+depList|🗺️ Deployment
+depListNote|Tap a region to station troops there. The percentage is the chance your strongest neighbor would win if it attacked that region.
+pj_base|Military base
+recCapN|Training capacity this month: at most {x} new soldiers
+trainN|{x} soldiers in training (ready in 2 months)
+eqOnce|Bought this month
+modCapN|At most {x} soldiers can be modernized this month
+invRampNow|effect ramping up
+invRampC|Its effect builds up over 6 months
+invNoteC|Each level raises that sector's income by 6% (max 30 levels) and takes 6 months to take full effect. Small, cheap steps: higher levels cost more.
+goalLbl|Campaign goal
+goalConq|⚔️ Conquest
+goalCol|⛓️ Colony
+colNote|No land is taken: if you win, the country becomes your colony and pays you 22% of its income. The world disapproves: every country thinks worse of you, alliances get harder and they become more likely to attack you. The colony's resistance grows over time.
+colInc|Estimated colony income
+co_col|This country is already your colony.
+colRes|resistance {s}
+colRelease|🔓 Release
+colTitle|⛓️ Colonies
+colRepL|colonial reputation
+colRelT|🔓 Release {n}
+colRelC1|Colony income ends
+colRelC2|The world thinks slightly better of you
+ordCol|⛓️ Goal is a colony: no land is taken, the country pays tribute every month
+colRepWarn|🌍 Every country thinks worse of you (-8), alliance odds fall, attack risk rises
+colOfYou|⛓️ Your colony · resistance {s}
+L_colony|⛓️ {n} is now your colony: 22% of its income will flow to you. The world reacts.
+L_colRevolt|🔥 Your colony {n} rose up and declared independence! It is at war with you.
+L_colFree|🔓 You released your colony {n}.
+inc_col|⛓️ Colony income
+cost_col|⛓️ Colonial tribute
+atkModeLbl|Line of attack
+mode_land|🛡️ Land
+mode_sea|🌊 Sea
+mode_both|⚔️ Land+Sea
+bothNote|Pincer: 60% of troops go by land, 40% by sea; pressure from two fronts adds 12% power.
+portBonus|Port network & fleet bonus
+navalTagBoth|⚔️ land+sea
+colTag|⛓️ colony
+L_allyDump|💔 {n} got tired of your constant aid requests and ended the alliance. Other countries are wary of you too.
+reqStrain|Alliance strain
+ledTitle|📒 Monthly balance history
+ledStart|Treasury at start
+ledEnd|Treasury at end
+ledInc|Recurring income
+ledCost|Recurring expenses
+ledOne|One-off transactions
+ledOth|Events and other
+ledNone|No closed month yet. It appears here after your first month.
+one_proj|🏗️ Project construction
+one_inv|📈 Sector investments
+one_recruit|🪖 Recruitment
+one_modern|⭐ Modernization
+one_eq|🏭 Equipment
+one_port|⚓ Ports
+one_cg|🚤 Coast guard
+one_fleet|🚢 Fleet
+one_ammo|💥 Ammunition
+one_media|📣 Campaigns
+one_gift|🎁 Gifts
+one_aid|🚚 Aid sent
+one_aidIn|🤝 Aid received
+one_mob|🛡️ Mobilization
+one_print|💵 Money printing
+one_market|🪙 Mineral trading
+one_bond|🏦 Bonds
+one_loan|🏛️ Loans (WB/IMF)
+one_war|⚔️ Campaigns, loot, defense
+one_event|📰 Events
+one_peace|🕊️ Peace payments
+one_deploy|🪖 Troop transport
+tut_b_cbr|["🏦 Policy rate","You can move the central bank rate by at most 1 point a month.<br>▲ A high rate cuts inflation, attracts foreign investment and pleases retirees.<br>▼ But it slows the economy, makes debt expensive and angers workers and the young."]
+tut_a_dep|["🗺️ Deployment","With several regions you can spread your troops across them. Stationed troops defend their region at full strength but cannot campaign.<br>▼ Leave too few in a conquered region and it is open to attack. A military base lets you station as many as you like."]
+musicOn|Background music
+musicNone|No music added yet
+fac_sol|Solar plant
+fac_wnd|Wind farm
+fac_hyd|Hydro plant
+fac_nuc|Nuclear plant
+pwTitle|⚡ Power plants
+pwOut|Plant output (share of demand)
+pwMine|Your plants
+pwNew|New plant
+pwBuild|Build
+pwPer|+{s} energy per level
+pbLine|pays back in ~{x} mo
+cost_pwr|⚡ Plant upkeep
+catRuleP|Only 1 plant action per month: a new plant or one plant upgrade.
+fupC3_sol|More output: lower energy imports or higher exports
+fupC3_wnd|More output: lower energy imports or higher exports
+fupC3_hyd|More output: lower energy imports or higher exports
+fupC3_nuc|Much more output
+pwNote|Plants cover part of your energy demand: your import bill falls and independence rises; produce more than you need and the surplus is exported. Solar works best near the equator, wind on the coast. Hydro needs rivers and fertile land; nuclear is costly and slow but produces a lot. All of them pay for themselves in the long run, at different speeds.
+themeLbl|🎨 Colour theme
+th_blue|Blue
+th_red|Red
+th_green|Green
+th_brown|Brown
+lgQEffL|Effect on sea exports and port income
+dseg_logi|🚢 Logistics
+dseg_res|🌾 Resources
+dseg_proj|🏗️ Projects
+aseg_ordu|🪖 Army
+aseg_us|🏯 Bases
+aseg_sefer|🎯 Campaigns
+fac_port|Port
+fac_apt|Airport
+fac_lnd|Army base
+fac_nav|Naval base
+fac_afb|Air base
+u_ship|Merchant ship
+u_cargo|Cargo plane
+u_war|Warship
+u_jet|Fighter jet
+fq_buildN|⏳ building: {x} mo
+fq_upN|⏳ level {x}: {y} mo
+fq_build|Under construction
+fq_up|Upgrade in progress
+fq_maxlv|Top level
+fq_month|Already used this month
+fq_unit|This facility already acted this month
+fq_full|Capacity full
+fq_max|Limit reached in this region
+fq_noRoom|No region has room for a new facility.
+lvTo|Lv {x}
+catDone|this month ✓
+catFree|1 action this month
+catRule|Only 1 action per category each month: a new facility or one facility upgrade.
+unitRule|Each facility allows 1 unit action per month: a new unit or one unit upgrade.
+inc_xl|🚚 Land exports
+inc_xs|🚢 Sea exports
+inc_xa|✈️ Air exports
+cost_bases|🏯 Military bases
+one_fac|🏗️ Facilities (ports, airports, bases)
+one_units|🚢 Ships and planes
+one_trucks|🚚 Trucks
+lgTitle|📦 Exports
+lgSeaAvg|Average of ships at sea
+lgPot|Export potential
+lgPortQ|Port quality
+lgNote|Goods you cannot carry yourself are sold through foreign carriers at 55% of their potential. Trucks, ships and cargo planes grow your exports; trade with allies and trade-deal partners pays more.
+lgPorts|⚓ Ports
+lgPortNote|The longer your coastline, the more ports you can build. Port level raises ship capacity. Ports also bring service and customs income; good ports (Mediterranean, North Sea, East Asia) earn more.
+lgShips|🚢 Merchant ships
+atSea|at sea
+autoShip|Automatic routes
+autoShipOn|Idle ships sail the most profitable route by themselves
+autoShipOff|You choose each ship's route
+voyLeft|back in {x} mo
+shipIdle|⚓ Waiting in port
+routePick|Pick route
+noShips|No merchant ships yet. Buy one at your port.
+shipNote|A ship sails and brings its income when it returns: nearby countries 3 months, mid-range 6 months, far ones 12 months. Distant markets pay a little more per month. You can send 4 ships at once to allies, 3 to trade-deal partners and 1 to others.
+lgLandlocked|You have no coastline. Sea trade needs a coastal region.
+lgAir|🛫 Airports
+noAptYet|You have no airport yet.
+lgTourB|Tourism boost
+lgAirNote|Airports cost more than ports. Each level raises cargo-plane capacity and tourism income. Cargo planes earn every month; plane level raises their load.
+lgTrucks|🚚 Trucks
+trkRoom|You can buy up to {x} trucks this month
+noLandNb|You have no land neighbours (or you are at war / under embargo with all of them), so trucks cannot export.
+trkNote|Trucks export only to land neighbours; they need no port or airport but carry little. The truck limit grows with the number of land neighbours and road/rail projects.
+fupTitle|⬆ {v} · {r}: level {x}
+fupC2|Construction: {x} months
+fupC3_port|More ship capacity and port income
+fupC3_apt|More cargo-plane capacity and tourism income
+fupC3_lnd|More troops can be stationed and stronger regional defence
+fupC3_nav|More warship capacity
+fupC3_afb|More fighter capacity
+fupDone|⬆ {v} upgrade started
+ubuyTitle|+ {v}
+ubuyC_ship|Sails trade voyages, raising sea exports
+ubuyC_cargo|Earns air-export income every month
+ubuyC_war|Raises naval strength: sea attacks, defence and blockades
+ubuyC_jet|Raises air power: attack and defence multiplier
+ubuyDone|+ {v} bought
+uupTitle|⬆ {v}: level {x}
+uupC_cargo|Carries more and earns more
+uupC_war|Stronger in the fleet
+uupC_jet|Adds more air power
+uupDone|⬆ {v} upgraded
+fnewTitle|+ New {v} · {r}
+fnewC_port|Merchant-ship capacity and port income
+fnewC_apt|Cargo-plane capacity and tourism income
+fnewC_lnd|Garrison capacity and regional defence
+fnewC_nav|Warship capacity; enables sea attacks
+fnewC_afb|Fighter capacity
+fnewDone|+ {v} construction started: {r}
+trkTitle|+{x} trucks
+trkC2|More exports to land neighbours
+trkC3|Up to {x} trucks this month
+trkDone|+{x} trucks bought
+routeTitle|🚢 Pick a route

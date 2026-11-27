@@ -1,0 +1,238 @@
+months|["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."]
+units|{"T":"Bn","B":"Md","M":"M","K":"k"}
+g_w|Travailleurs
+g_s|Jeunes/Étudiants
+g_r|Retraités
+g_a|Armée
+d0|Facile
+d0d|Des bots prudents qui t'attaquent rarement. Trésor de départ plus important.
+d1|Normal
+d1d|Des bots opportunistes : ils massent des troupes avant de frapper tes régions faibles, entraînent leurs alliés, et certains préparatifs échappent à ton renseignement.
+d2|Difficile
+d2d|Des bots agressifs qui s'arment vite. Si tu parais faible, ils fondent sur toi ; la plupart des attaques te prendront par surprise.
+eq_inf|Armes d'infanterie
+eq_tank|Flotte de chars
+eq_air|Avions de chasse
+eq_ad|Défense aérienne
+eq_mis|Systèmes de missiles
+res_gold|Or
+res_silver|Argent
+res_diamond|Diamant
+res_copper|Cuivre
+u_t|tonnes
+u_kct|k carats
+u_kt|k tonnes
+m_gaz|Gros titres
+m_gaz_d|Les retraités lisent les journaux.
+m_sos|Campagne sur les réseaux
+m_sos_d|Le moyen de toucher les jeunes.
+m_tv|Émissions TV
+m_tv_d|Tout le monde regarde, surtout les travailleurs.
+m_mit|Grand meeting
+m_mit_d|Amène travailleurs et jeunes sur la place.
+m_ikr|Prime de fêtes
+m_ikr_d|Versement unique aux retraités.
+m_bur|Bourses d'études
+m_bur_d|Aides et logements pour les étudiants.
+m_sen|Accord syndical
+m_sen_d|Met fin aux grèves immédiatement.
+m_kon|Logements sociaux
+m_kon_d|Durable mais cher.
+m_ula|Transports publics gratuits
+m_ula_d|Pour les étudiants et les retraités.
+m_gec|Défilé militaire
+m_gec_d|Flatte la fierté de l'armée.
+m_pri|Prime à l'armée
+m_pri_d|Loyauté rapide mais brève.
+m_san|Censure de la presse
+m_san_d|La plupart des groupes s'adoucissent, les jeunes s'énervent.
+Kontrol Dışı Nüfus|["Population incontrôlée","Une partie de la population ignore l'État : ne paie pas d'impôts, ne reçoit aucun service, inquiète les travailleurs."]
+Çorak Topraklar|["Terres arides","Très peu de terres arables, faible productivité."]
+Yaşlanan Nüfus|["Population vieillissante","Beaucoup de retraités : les pensions écrasent le budget, peu peuvent combattre."]
+Bürokratik Hantallık|["Bureaucratie pesante","Faire tourner l'État coûte cher."]
+Etnik Bölünmüşlük|["Divisions ethniques","Contrôle de l'État plus faible."]
+Zayıf Altyapı|["Infrastructures faibles","Faible production par travailleur."]
+Savunmasız Sınırlar|["Frontières exposées","Défense 30% plus faible."]
+Dışa Bağımlı Ekonomi|["Économie dépendante","Frappée par les crises bien plus souvent."]
+Yüksek Devlet Maliyeti|["État coûteux","Même un petit État coûte cher : coûts administratifs fixes doublés."]
+Az Nüfus|["Faible population","Difficile de lever des armées et de trouver des travailleurs."]
+Verimli Topraklar|["Terres fertiles","Beaucoup de riches terres agricoles."]
+Finans Merkezi|["Place financière","Production par travailleur très élevée."]
+Turizm Cenneti|["Paradis touristique","Revenu touristique fixe, quelle que soit la population."]
+Stratejik Liman|["Port stratégique","Revenus commerciaux +25%."]
+Zengin Maden Yatakları|["Mines riches","Production minière x2,5."]
+Genç ve Dinamik Nüfus|["Population jeune","Croissance rapide, peu de retraités."]
+Savaşçı Gelenek|["Tradition guerrière","Moral de l'armée +15%, coût du soldat -15%."]
+Doğal Kale|["Forteresse naturelle","Relief montagneux : défense +45%."]
+Güçlü Devlet Geleneği|["Forte tradition étatique","Contrôle total, administration bon marché."]
+bt0|Pacte de {L}
+bt1|Union du {D}
+bt2|Alliance du {D}
+bt3|Confédération du {D}
+bt4|Accord de {L}
+bt5|Organisation de défense du {D}
+dirN|Nord
+dirS|Sud
+dirW|Ouest
+dirE|Est
+dirC|Centre
+dirNW|Nord-Ouest
+dirNE|Nord-Est
+dirSW|Sud-Ouest
+dirSE|Sud-Est
+L_start|Tu as pris la tête de {n}. Premières élections : {d}.
+L_pxUp|📈 Le cours de {g} s'envole !
+L_pxDown|📉 Le marché de {g} s'est effondré !
+L_conquer|⚔️ VICTOIRE : {r} conquise ({n}). Butin {m}.
+L_elim|🏳️ {n} est entré dans l'histoire.
+L_defeat|⚔️ DÉFAITE : attaque sur {r} repoussée, {x} soldats perdus.
+L_rebelMe|🔥 RÉVOLTE ! {r} s'est soulevée et a fait sécession sous le nom de {n}.
+L_rebel|🔥 {r} s'est rebellée contre {n}.
+L_cancel1|✋ {n} a annulé l'attaque sur {r}.
+L_cancel2|✋ {n} a jugé tes défenses trop solides et a annulé l'attaque sur {r}.
+L_invaded|🔥 {n} a occupé ta région {r} !
+L_repelled|🛡️ {n} a attaqué {r}. Ton armée l'a repoussé !
+L_intel|🕵️ Renseignement : {n} prépare une attaque sur {r} ! Il pourrait frapper le mois prochain.
+L_aiConq|⚔️ {n} a pris {r} à {n2}.
+L_aiAnnex|🏳️ {n} a entièrement annexé {n2}.
+L_aiFail|🛡️ {n} a attaqué {n2} mais a été repoussé.
+L_loy1|⚠️ La loyauté de l'armée est passée sous 20% ! Encore un mois comme ça et un coup d'État peut suivre.
+L_unpaid1|⚠️ Trésor à sa limite d'endettement : les soldats n'ont pas été payés ! (1/3)
+L_unpaid2|🚨 Soldats impayés depuis 2 mois ! Un coup d'État le mois prochain est très probable. (2/3)
+L_strike|✊ Grève générale ! Les travailleurs ont arrêté la production : revenus -25% pendant 2 mois.
+L_poll|🗳️ Élections dans {x} mois. Sondage : {s}% (50% requis).
+L_elWin|🗳️ VICTOIRE ÉLECTORALE ! Réélu avec {s}%. Prochaine élection dans 48 mois.
+E_drought|🌵 Sécheresse ! Revenus -15% pendant 3 mois.
+E_harvest|🌾 Récolte record : revenus +12% pendant 3 mois.
+E_mine|⛏️ Un nouveau filon a été découvert à {r} !
+E_plague|🦠 Épidémie : la population a baissé de 0,7%.
+E_fx|📉 Crise monétaire ! Ta monnaie a perdu 6%, les retraités sont furieux.
+E_strike|✊ Les syndicats sont en grève : approbation des travailleurs et production en baisse pendant 4 mois. (Peuple > Accord syndical)
+E_students|🎓 Boycott universitaire : les étudiants protestent contre le budget de l'éducation.
+E_invest|💼 Vague d'investissements étrangers : 1,5 mois de revenus sont entrés dans le trésor.
+E_drill|🎖️ Un exercice réussi a remonté le moral de l'armée.
+E_corrupt|💸 Scandale de corruption ! Environ 0,8 mois de revenus ont disparu.
+E_tour|🏖️ Saison touristique record.
+L_blocNew|🤝 {n} et {n2} ont fondé une nouvelle alliance : « {b} ».
+L_blocJoin|🤝 {n} a rejoint « {b} ».
+L_blocLeave|💔 {n} a quitté « {b} ».
+L_blocEnd|💔 « {b} » a été dissoute.
+L_aidTroops|🚚 {n} a envoyé {x} soldats à son allié {n2}.
+L_aidMoney|💰 {n} a envoyé {m} d'aide à son allié {n2}.
+L_aidEq|🚚 {n} a envoyé un soutien en {e} à son allié {n2}.
+L_aidGold|🪙 {n} a envoyé {x} tonnes d'or à son allié {n2}.
+L_allyOk|🤝 {n} a accepté ! Tu fais désormais partie de « {b} ».
+L_allyNo|✋ {n} a refusé ton offre d'alliance.
+L_gift|🎁 {n} a volontiers accepté ton cadeau.
+L_left|💔 Tu as quitté « {b} ».
+L_grudge|😠 {n} et ses alliés t'en veulent pour ton attaque.
+L_youAid|🚚 Tu as envoyé de l'aide à ton allié {n}.
+O_wiped|Ton pays a été rayé de la carte.
+O_coup|L'armée a perdu confiance en toi. Tu as été renversé par un coup d'État.
+O_unpaid|L'armée impayée s'est révoltée, a pris le palais d'assaut et t'a destitué.
+O_elect|Tu as perdu l'élection avec {s}%. Le peuple a choisi un autre dirigeant.
+O_win|Le monde entier est sous ton autorité ! Tu as bâti le plus grand empire de l'histoire.
+O_quit|Tu as mis fin à la partie.
+tagline|Gouverne le monde
+cont|▶ Reprendre la partie sauvegardée
+optSize|Nombre de pays
+optDiff|Difficulté
+optPick|Choisis ton pays
+nCountries|{x} pays
+size50|Peu de pays mais grands : chacun commence avec plusieurs régions, les guerres sont énormes.
+size100|Monde de taille moyenne.
+size200|200 pays indépendants, la partie la plus longue.
+fairNote|Tous les pays sont équilibrés à difficulté égale. Les traits changent ton style de jeu, pas la difficulté.
+search|Rechercher un pays…
+regions|régions : {x}
+back|Retour
+takeover|Prendre le commandement
+startPop|Population
+startTreasury|Trésor de départ
+startRev|Revenus mensuels
+startNet|Net mensuel
+startArmy|Armée
+startNb|Pays voisins
+startBloc|Alliance
+none|Aucune
+startRes|Réserves minières
+startProd|Production minière mensuelle
+traits|Traits
+location|Position sur la carte
+hTreasury|Trésor
+hSupport|Soutien
+hArmy|Armée
+hPop|Population
+perMo|/mois
+toElection|vote : {x} m
+loyalty|loyauté {s}
+endMonth|Fin du mois ▸
+ordersInfo|⚔️ {x}/3 ordres de campagne
+ready|Troupes prêtes
+tired|fatiguées
+tapRegion|Touche une région > donne un ordre
+threatInfo|🚨 {x} menace(s) d'attaque !
+threatHint|Prépare tes défenses dans l'onglet Armée
+tabState|État
+tabBudget|Budget
+tabPeople|Peuple
+tabArmy|Armée
+tabMarket|Marché
+consTitle|Effets de cette action :
+confirmQ|Confirmer ?
+cancel|Annuler
+confirm|Confirmer
+tutNote|📘 Tutoriel : pendant les 5 premiers mois, chaque action affiche ses effets.
+tutOff|Désactiver les conseils du tutoriel
+tutOffDone|Conseils du tutoriel désactivés.
+tutEnd|📘 Fin du tutoriel. Les actions s'appliquent désormais sans confirmation.
+budgetDelta|Budget mensuel : {a} (nouveau net {b})
+apUp|{g} : l'approbation monte avec le temps (+{x})
+apDown|{g} : l'approbation baisse avec le temps ({x})
+smallEffect|Effet faible
+taxSlow|Un impôt au-delà de 30% freine l'économie
+admUp|La population incontrôlée diminue vite (plus de contribuables), le contrôle de l'État monte, le risque de révolte baisse
+admDown|Le contrôle s'affaiblit, le risque de révolte monte dans les régions conquises
+eduUp|La productivité des travailleurs augmente à long terme
+popCard|Population
+worker|Travailleurs
+youth|Jeunes/Étudiants
+retiree|Retraités
+soldier|Soldats
+uncontrolled|Incontrôlés
+admin|Gouvernement
+regionCount|Régions
+efficiency|Efficacité du gouvernement
+control|Contrôle de l'État
+inflation|Inflation annuelle
+countryTraits|Traits du pays
+diplo|Diplomatie
+yourBloc|Ton alliance
+noBloc|Tu n'es dans aucune alliance. Touche un pays pour lui en proposer une.
+leaveBloc|Quitter l'alliance
+worldBlocs|Alliances mondiales
+members|{x} membres
+pol_tax|Taux d'imposition
+pol_wel|Protection sociale
+pol_edu|Éducation
+pol_pen|Retraites
+pol_pay|Solde militaire
+pol_adm|Administration et sécurité
+pold_tax|👷 Des impôts élevés fâchent les travailleurs
+pold_wel|👷 Travailleurs
+pold_edu|🎓 Jeunes + productivité à long terme
+pold_pen|👴 Retraités
+pold_pay|🪖 Loyauté de l'armée
+pold_adm|Contrôle, efficacité, prévention des révoltes
+monthly|Bilan mensuel
+income|Revenus
+expense|Dépenses
+net|Net
+policies|Politiques
+approval|Approbation
+poll|Sondage {s}
+peopleNote|{x} mois avant l'élection · sous 50% tu perds · armée sous 20% pendant 2 mois = risque de coup d'État
+campaigns|Campagnes
+campNote|coût = part des revenus mensuels
+lasts|dure {x} m
+active|● Active : {x} m

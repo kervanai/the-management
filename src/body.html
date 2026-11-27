@@ -1,0 +1,29 @@
+<div id="app">
+ <header>
+  <div class="hrow"><button id="nameBtn"><div class="flag" id="hFlag"></div><div id="hName"></div><span class="chev"><svg class="lic"><use href="#i-chevd"/></svg></span></button><div class="hdate"><div id="hDate"></div><div id="saveTick"><svg class="lic"><use href="#i-tick"/></svg><span></span></div></div>
+   <button class="hbtn" id="bell" aria-label="gazete"><span class="ico"><svg class="lic"><use href="#i-newspaper"/></svg></span><i id="bellN" class="hidden"></i></button><button class="hbtn" id="gear" aria-label="settings"><span class="ico"><svg class="lic"><use href="#i-gear"/></svg></span></button></div>
+  <div class="stats">
+   <div class="st"><small id="lT"></small><b id="sMoney"></b><em id="sNet"></em></div>
+   <div class="st"><small id="lS"></small><b id="sSup"></b><em id="sElec" class="mute"></em></div>
+   <div class="st"><small id="lA"></small><b id="sArmy"></b><em id="sLoy"></em></div>
+   <div class="st"><small id="lP"></small><b id="sPop"></b><em id="sTerr" class="mute"></em></div>
+  </div>
+ </header>
+ <div id="mapWrap">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="gLand"></g><g id="gPorts"></g></svg>
+  <div id="toast"></div>
+  <div id="sheet"><div id="sheetHead"><h2 id="sheetTitle"></h2><button id="sheetClose" aria-label="close"><svg class="lic"><use href="#i-x"/></svg></button></div><div id="sheetBody"></div></div>
+ </div>
+ <div id="turnbar"><div id="turnInfo"></div><button id="endBtn"></button></div>
+ <nav id="nav">
+  <button data-t="state"><span><svg class="lic"><use href="#i-gov"/></svg></span><em></em></button>
+  <button data-t="budget"><span><svg class="lic"><use href="#i-wallet"/></svg></span><em></em></button>
+  <button data-t="finance"><span><svg class="lic"><use href="#i-money"/></svg></span><em></em></button>
+  <button data-t="dev"><span><svg class="lic"><use href="#i-build"/></svg></span><em></em></button>
+  <button data-t="army"><span><svg class="lic"><use href="#i-shield"/></svg></span><em></em></button>
+ </nav>
+</div>
+<div class="splash hidden" id="splash"></div>
+<div class="overlay" id="start"></div>
+<div id="modalRoot"></div>
+<div id="tutRoot"></div>

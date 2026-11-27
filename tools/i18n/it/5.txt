@@ -1,0 +1,200 @@
+depReserve|Riserva in patria
+depNote|Le truppe schierate difendono questa regione a piena forza, ma non possono partire in campagna. La riserva nazionale raggiunge solo in parte le regioni lontane e conquistate: una regione con poche truppe è esposta. Una base militare (Investimenti > Difesa) elimina il limite di capacità.
+depSet|Applica
+depMoveC|Costo di trasporto {m}
+depAsk|🪖 Schieramento a {r}
+depAskC1|Truppe schierate {x} > {y}
+depAskC2|La difesa della regione cambia; le truppe schierate non vanno in campagna
+depList|🗺️ Schieramento
+depListNote|Tocca una regione per schierarvi truppe. La percentuale è la probabilità che il tuo vicino più forte vinca se attaccasse quella regione.
+pj_base|Base militare
+recCapN|Capacità di addestramento questo mese: al massimo {x} nuovi soldati
+trainN|{x} soldati in addestramento (pronti tra 2 mesi)
+eqOnce|Acquistato questo mese
+modCapN|Questo mese si possono modernizzare al massimo {x} soldati
+invRampNow|effetto in crescita
+invRampC|L'effetto cresce nell'arco di 6 mesi
+invNoteC|Ogni livello aumenta del 6% le entrate del settore (max 30 livelli) e impiega 6 mesi per l'effetto pieno. Passi piccoli ed economici: i livelli alti costano di più.
+goalLbl|Obiettivo della campagna
+goalConq|⚔️ Conquista
+goalCol|⛓️ Colonia
+colNote|Non si prende territorio: se vinci, il paese diventa tua colonia e ti versa il 22% delle sue entrate. Il mondo disapprova: tutti i paesi ti vedono peggio, le alleanze diventano più difficili e aumenta il rischio che ti attacchino. La resistenza della colonia cresce col tempo.
+colInc|Entrate stimate della colonia
+co_col|Questo paese è già una tua colonia.
+colRes|resistenza {s}
+colRelease|🔓 Libera
+colTitle|⛓️ Colonie
+colRepL|reputazione coloniale
+colRelT|🔓 Liberare {n}
+colRelC1|Le entrate della colonia finiscono
+colRelC2|Il mondo ti vede un po' meglio
+ordCol|⛓️ L'obiettivo è una colonia: nessun territorio preso, il paese paga un tributo ogni mese
+colRepWarn|🌍 Tutti i paesi ti vedono peggio (-8), calano le probabilità di alleanza, sale il rischio di attacco
+colOfYou|⛓️ Tua colonia · resistenza {s}
+L_colony|⛓️ {n} è ora tua colonia: il 22% delle sue entrate andrà a te. Il mondo reagisce.
+L_colRevolt|🔥 La tua colonia {n} è insorta e ha dichiarato l'indipendenza! È in guerra con te.
+L_colFree|🔓 Hai liberato la tua colonia {n}.
+inc_col|⛓️ Entrate coloniali
+cost_col|⛓️ Tributo coloniale
+atkModeLbl|Linea d'attacco
+mode_land|🛡️ Terra
+mode_sea|🌊 Mare
+mode_both|⚔️ Terra+Mare
+bothNote|Tenaglia: il 60% delle truppe va via terra, il 40% via mare; la pressione su due fronti aggiunge il 12% di potenza.
+portBonus|Bonus rete portuale e flotta
+navalTagBoth|⚔️ terra+mare
+colTag|⛓️ colonia
+L_allyDump|💔 {n} si è stancato delle tue continue richieste d'aiuto e ha rotto l'alleanza. Anche altri paesi diffidano di te.
+reqStrain|Tensione nell'alleanza
+ledTitle|📒 Storico del bilancio mensile
+ledStart|Tesoro a inizio mese
+ledEnd|Tesoro a fine mese
+ledInc|Entrate ricorrenti
+ledCost|Uscite ricorrenti
+ledOne|Transazioni una tantum
+ledOth|Eventi e altro
+ledNone|Nessun mese chiuso. Comparirà qui dopo il tuo primo mese.
+one_proj|🏗️ Costruzione progetti
+one_inv|📈 Investimenti settoriali
+one_recruit|🪖 Arruolamento
+one_modern|⭐ Modernizzazione
+one_eq|🏭 Equipaggiamento
+one_port|⚓ Porti
+one_cg|🚤 Guardia costiera
+one_fleet|🚢 Flotta
+one_ammo|💥 Munizioni
+one_media|📣 Campagne
+one_gift|🎁 Doni
+one_aid|🚚 Aiuti inviati
+one_aidIn|🤝 Aiuti ricevuti
+one_mob|🛡️ Mobilitazione
+one_print|💵 Stampa di moneta
+one_market|🪙 Commercio di minerali
+one_bond|🏦 Titoli
+one_loan|🏛️ Prestiti (BM/FMI)
+one_war|⚔️ Campagne, bottino, difesa
+one_event|📰 Eventi
+one_peace|🕊️ Pagamenti di pace
+one_deploy|🪖 Trasporto truppe
+tut_b_cbr|["🏦 Tasso ufficiale","Puoi spostare il tasso della banca centrale al massimo di 1 punto al mese.<br>▲ Un tasso alto riduce l'inflazione, attira investimenti esteri e piace ai pensionati.<br>▼ Ma rallenta l'economia, rende caro il debito e irrita lavoratori e giovani."]
+tut_a_dep|["🗺️ Schieramento","Con più regioni puoi distribuire le truppe tra di esse. Le truppe schierate difendono la loro regione a piena forza, ma non vanno in campagna.<br>▼ Se ne lasci troppo poche in una regione conquistata, resta esposta. Una base militare ti permette di schierarne quante vuoi."]
+musicOn|Musica di sottofondo
+musicNone|Nessuna musica aggiunta
+fac_sol|Impianto solare
+fac_wnd|Parco eolico
+fac_hyd|Centrale idroelettrica
+fac_nuc|Centrale nucleare
+pwTitle|⚡ Centrali elettriche
+pwOut|Produzione delle centrali (quota del fabbisogno)
+pwMine|Le tue centrali
+pwNew|Nuova centrale
+pwBuild|Costruisci
+pwPer|+{s} di energia per livello
+pbLine|si ripaga in ~{x} m
+cost_pwr|⚡ Manutenzione centrali
+catRuleP|Solo 1 azione sulle centrali al mese: una nuova centrale o un potenziamento.
+fupC3_sol|Più produzione: meno import di energia o più export
+fupC3_wnd|Più produzione: meno import di energia o più export
+fupC3_hyd|Più produzione: meno import di energia o più export
+fupC3_nuc|Molta più produzione
+pwNote|Le centrali coprono parte del fabbisogno energetico: la bolletta delle importazioni cala e l'indipendenza sale; se produci più del necessario, l'eccedenza si esporta. Il solare rende meglio vicino all'equatore, l'eolico sulla costa. L'idroelettrico richiede fiumi e terra fertile; il nucleare è caro e lento ma produce molto. Tutte si ripagano nel lungo periodo, a velocità diverse.
+themeLbl|🎨 Tema colore
+th_blue|Blu
+th_red|Rosso
+th_green|Verde
+th_brown|Marrone
+lgQEffL|Effetto su export marittimo ed entrate portuali
+dseg_logi|🚢 Logistica
+dseg_res|🌾 Risorse
+dseg_proj|🏗️ Progetti
+aseg_ordu|🪖 Esercito
+aseg_us|🏯 Basi
+aseg_sefer|🎯 Campagne
+fac_port|Porto
+fac_apt|Aeroporto
+fac_lnd|Base terrestre
+fac_nav|Base navale
+fac_afb|Base aerea
+u_ship|Nave mercantile
+u_cargo|Aereo cargo
+u_war|Nave da guerra
+u_jet|Caccia
+fq_buildN|⏳ in costruzione: {x} m
+fq_upN|⏳ livello {x}: {y} m
+fq_build|In costruzione
+fq_up|Potenziamento in corso
+fq_maxlv|Livello massimo
+fq_month|Già usato questo mese
+fq_unit|Questa struttura ha già agito questo mese
+fq_full|Capacità piena
+fq_max|Limite raggiunto in questa regione
+fq_noRoom|Nessuna regione ha spazio per una nuova struttura.
+lvTo|Liv. {x}
+catDone|questo mese ✓
+catFree|1 azione questo mese
+catRule|Solo 1 azione per categoria al mese: una nuova struttura o un potenziamento.
+unitRule|Ogni struttura consente 1 azione sulle unità al mese: una nuova unità o un potenziamento.
+inc_xl|🚚 Export via terra
+inc_xs|🚢 Export via mare
+inc_xa|✈️ Export via aerea
+cost_bases|🏯 Basi militari
+one_fac|🏗️ Strutture (porti, aeroporti, basi)
+one_units|🚢 Navi e aerei
+one_trucks|🚚 Camion
+lgTitle|📦 Esportazioni
+lgSeaAvg|Media delle navi in mare
+lgPot|Potenziale di export
+lgPortQ|Qualità portuale
+lgNote|Le merci che non puoi trasportare da solo si vendono tramite vettori stranieri al 55% del loro potenziale. Camion, navi e aerei cargo aumentano l'export; commerciare con alleati e partner commerciali rende di più.
+lgPorts|⚓ Porti
+lgPortNote|Più è lunga la costa, più porti puoi costruire. Il livello del porto aumenta la capacità di navi. I porti portano anche entrate da servizi e dogane; i porti migliori (Mediterraneo, Mare del Nord, Asia orientale) guadagnano di più.
+lgShips|🚢 Navi mercantili
+atSea|in mare
+autoShip|Rotte automatiche
+autoShipOn|Le navi libere seguono da sole la rotta più redditizia
+autoShipOff|Scegli tu la rotta di ogni nave
+voyLeft|di ritorno tra {x} m
+shipIdle|⚓ In attesa in porto
+routePick|Scegli rotta
+noShips|Ancora nessuna nave mercantile. Comprane una al tuo porto.
+shipNote|Una nave salpa e porta le entrate al ritorno: paesi vicini 3 mesi, medi 6 mesi, lontani 12 mesi. I mercati lontani pagano un po' di più al mese. Puoi inviare contemporaneamente 4 navi agli alleati, 3 ai partner commerciali e 1 agli altri.
+lgLandlocked|Non hai una costa. Il commercio marittimo richiede una regione costiera.
+lgAir|🛫 Aeroporti
+noAptYet|Non hai ancora un aeroporto.
+lgTourB|Spinta al turismo
+lgAirNote|Gli aeroporti costano più dei porti. Ogni livello aumenta la capacità di aerei cargo e le entrate turistiche. Gli aerei cargo guadagnano ogni mese; il loro livello aumenta il carico.
+lgTrucks|🚚 Camion
+trkRoom|Questo mese puoi comprare fino a {x} camion
+noLandNb|Non hai vicini via terra (o sei in guerra / sotto embargo con tutti), quindi i camion non possono esportare.
+trkNote|I camion esportano solo verso vicini via terra; non servono porto né aeroporto ma trasportano poco. Il limite di camion cresce con il numero di vicini via terra e con i progetti stradali e ferroviari.
+fupTitle|⬆ {v} · {r}: livello {x}
+fupC2|Costruzione: {x} mesi
+fupC3_port|Più capacità di navi ed entrate portuali
+fupC3_apt|Più capacità di aerei cargo ed entrate turistiche
+fupC3_lnd|Più truppe schierabili e difesa regionale più forte
+fupC3_nav|Più capacità di navi da guerra
+fupC3_afb|Più capacità di caccia
+fupDone|⬆ Potenziamento di {v} avviato
+ubuyTitle|+ {v}
+ubuyC_ship|Compie viaggi commerciali, aumentando l'export via mare
+ubuyC_cargo|Porta entrate da export aereo ogni mese
+ubuyC_war|Aumenta la forza navale: attacchi dal mare, difesa e blocchi
+ubuyC_jet|Aumenta la potenza aerea: moltiplicatore di attacco e difesa
+ubuyDone|+ {v} acquistato
+uupTitle|⬆ {v}: livello {x}
+uupC_cargo|Trasporta di più e guadagna di più
+uupC_war|Più forte nella flotta
+uupC_jet|Aggiunge più potenza aerea
+uupDone|⬆ {v} potenziato
+fnewTitle|+ Nuovo: {v} · {r}
+fnewC_port|Capacità di navi mercantili ed entrate portuali
+fnewC_apt|Capacità di aerei cargo ed entrate turistiche
+fnewC_lnd|Capacità di guarnigione e difesa regionale
+fnewC_nav|Capacità di navi da guerra; consente attacchi dal mare
+fnewC_afb|Capacità di caccia
+fnewDone|+ Costruzione di {v} avviata: {r}
+trkTitle|+{x} camion
+trkC2|Più export verso i vicini via terra
+trkC3|Fino a {x} camion questo mese
+trkDone|+{x} camion acquistati
+routeTitle|🚢 Scegli una rotta

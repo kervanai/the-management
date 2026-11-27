@@ -1,0 +1,279 @@
+cooldown|⏳ dans {x} m
+campCost|Coûte {m}
+campEff|{g} : objectif d'approbation {v} pendant {x} mois
+campCd|Indisponible pendant {x} mois
+campClear|Met fin à une grève en cours
+campStarted|{i} {n} lancée
+recruit|Recruter
+disband|Démobiliser
+elite|élite
+ofPop|{s} de la population
+count|Nombre
+maxRec|Max {x} (étudiants et retraités ne peuvent pas servir)
+maxDis|Max {x}
+monthlyCost|Coût mensuel
+ofRev|{s} des revenus
+attackPower|Puissance d'attaque
+modern|⭐ Modernisation de l'armée
+modernNote|Les soldats d'élite sont 1,5x plus forts. Un soldat ne peut être modernisé qu'une fois. L'élite est démobilisée en dernier.
+modernBtn|Moderniser {x} soldats · {m}
+modernMax|Soldats modernisables : {x}
+industry|🏭 Industrie de défense
+perLevel|/ niveau
+max|Max
+threats|🚨 Menaces
+preparing|Prépare une attaque > {r}
+threatLine|Armée {m} · chances contre ta frontière la plus faible {s}
+high|Élevée
+mid|Moyenne
+low|Faible
+mobilize|🛡️ Mobiliser
+mobilized|Mobilisée ✓
+noNb|Aucun voisin.
+orders|⚔️ Ordres de campagne
+noOrders|Aucun ordre. Les campagnes ont lieu quand tu appuies sur « Fin du mois ».
+orderLine|{x} soldats · victoire est. {s}
+cancelOrder|Annuler
+targets|🎯 Cibles
+targetsNote|avec 75% des troupes prêtes
+noTargets|Aucune cible.
+tgPop|👥 {x}
+tgArmy|🪖 défenseurs {x} (total {y})
+tgLoot|💰 butin {m}
+tgLootNone|💰 trésor vide
+tgAlly|🤝 a des alliés
+select|Choisir
+recTitle|🪖 +{x} soldats
+recC1|Coûte {m} (formation et équipement)
+recC2|Coût mensuel {m}
+recC3|{x} travailleurs quittent la production
+recC4|La puissance d'attaque et de défense augmente
+recDone|+{x} soldats
+disTitle|🪖 Démobiliser {x} soldats
+disC1|Budget mensuel {m}
+disC2|{x} personnes reviennent dans l'économie comme travailleurs
+disC3|Les soldats réguliers partent d'abord, l'élite en dernier
+disC4|L'approbation de l'armée baisse, la défense s'affaiblit
+disDone|{x} soldats démobilisés
+modTitle|⭐ Modernisation de l'armée
+modC1|Coûte {m}
+modC2|{x} soldats deviennent l'élite : puissance 1,5x
+modC3|La solde de l'élite est 40% plus élevée
+modC4|🪖 L'approbation de l'armée monte
+modDone|⭐ {x} soldats modernisés
+eqTitle|{i} {n} > niveau {x}
+eqAtt|Puissance d'attaque +{x}%
+eqDef|Puissance de défense +{x}%
+eqUp|Entretien mensuel {m}
+eqDone|{i} {n} niveau {x}
+mobTitle|🛡️ Mobiliser {r}
+mobC1|Coûte {m}
+mobC2|La défense de la région double pendant 2 mois
+mobC3|L'ennemi peut annuler l'attaque si ses chances semblent faibles
+mobDone|🛡️ {r} mobilisée
+market|Marché
+holdings|Ta réserve
+value|Valeur
+unitPrice|Prix unitaire ({u})
+production|Production mensuelle
+thisMonth|ce mois-ci
+sell25|Vendre 25%
+sellAll|Tout vendre
+buy|Acheter
+currency|💵 Monnaie
+curValue|Valeur de la monnaie
+print|Imprimer de l'argent : +{m}
+treasuryHist|Historique du trésor
+printTitle|Imprimer de l'argent
+printC1|Trésor +{m}
+printC2|L'inflation monte, ta monnaie perd de la valeur
+printC3|👴 Les retraités se fâchent aussitôt (-5)
+printC4|Les coûts montent, les revenus suivent mal
+printDone|Argent imprimé
+sellTitle|Vendre {n}
+sellC1|{x} {u} > +{m}
+sellC2|Les minerais protègent de l'inflation ; vendre y renonce
+sellC3|Les grosses ventes font un peu baisser les cours mondiaux
+sold|{n} vendu
+buyTitle|Acheter {n}
+buyC1|10% du trésor ({m}) > {x} {u}
+buyC2|Les cours des minerais ignorent l'inflation
+buyC3|Les cours fluctuent : ils peuvent aussi baisser
+bought|{n} acheté
+noMoney|Pas d'argent dans le trésor
+notif|📣 Notifications
+noNotif|Aucune notification pour l'instant.
+f_all|Toutes
+f_me|Moi
+f_war|Guerre
+f_dip|Diplomatie
+f_eco|Économie
+yourLand|🏠 Ton territoire
+conquered|conquise
+pop|Population
+fort|Fortification
+mobilizedS|mobilisée
+army|armée
+treasury|trésor
+rebelRisk|⚠️ Risque de révolte : augmente les dépenses d'administration.
+threatCard|🚨 Menace d'attaque
+threatText|{n} prépare une attaque sur cette région le mois prochain.
+threatTips|Aussi : recrute, améliore la défense aérienne ou annule des campagnes pour garder des troupes au pays.
+orderGiven|⚔️ Campagne ordonnée
+soldiers|Soldats
+estWin|Victoire estimée
+cancelOrderBtn|Annuler l'ordre
+battleOnEnd|La bataille a lieu quand tu appuies sur « Fin du mois ».
+orderCard|⚔️ Ordre de campagne
+sendTroops|Troupes à envoyer
+ifWin|Butin en cas de victoire
+emptyTreasury|Trésor vide
+giveOrder|⚔️ Donner l'ordre
+notBorder|Cette région ne te touche pas.
+ordTitle|⚔️ Campagne : {r}
+ordC1|{x} soldats partent : ils ne défendront pas ce mois-ci
+ordC2|Chances de victoire estimées {s}
+ordC3|Coût de la campagne env. {m}
+ordC4|En cas de victoire : région + {m}
+ordC4b|En cas de victoire : région (trésor vide)
+ordC5|Les soldats en campagne sont un peu moins satisfaits
+ordC6|Il reste {x} troupes prêtes
+ordC7|La bataille a lieu quand tu appuies sur « Fin du mois »
+ordGrudge|😠 {n} et ses alliés t'en voudront
+ordDone|⚔️ Campagne ordonnée contre {r}
+co_max3|3 ordres de campagne maximum par mois.
+co_dup|Il y a déjà un ordre pour cette région.
+co_mine|Cette région est déjà à toi.
+co_nb|Pas sur ta frontière.
+co_none|Plus de troupes prêtes : les autres sont en campagne ou fatiguées.
+co_ally|Tu ne peux pas attaquer un allié.
+rel|Relations
+relLbl|["Vindicatif","Hostile","Froid","Neutre","Amical","Proche"]
+bloc|Alliance
+atWar|En guerre avec
+allies|Alliés
+propose|🤝 Proposer une alliance
+chance|chances d'acceptation {s}
+gift|🎁 Envoyer un cadeau
+giftCost|{m}
+aidMoney|💰 Envoyer de l'argent
+aidTroops|🪖 Envoyer des troupes
+aidGold|🪙 Envoyer de l'or
+dipCd|Tu pourras reparler à ce pays dans {x} mois.
+allyAlready|🤝 Ton allié
+joinOther|Quitte d'abord ta propre alliance.
+blocFull|Cette alliance est complète.
+propTitle|🤝 Alliance avec {n}
+propC1|Chances d'acceptation {s}
+propC2|En cas d'accord : vous ne vous attaquerez pas et vous vous aiderez en cas de danger
+propC3|En cas de refus, impossible de redemander pendant 6 mois
+propC4|Les alliés renforcent indirectement ta défense
+giftTitle|🎁 Cadeau pour {n}
+giftC1|Coûte {m}
+giftC2|Les relations s'améliorent (les rancunes s'estompent)
+aidTitle|🚚 Aide pour {n}
+aidC1|Envoi : {v}
+aidC2|Les relations au sein de l'alliance s'améliorent
+leaveTitle|💔 Quitter l'alliance
+leaveC1|Tes anciens alliés t'en voudront
+leaveC2|Tu ne recevras pas d'aide en cas de danger
+report|📅 Rapport de {d}
+repBattles|⚔️ Campagnes
+repDef|🛡️ Défense
+repIntel|🕵️ Renseignement
+repTreasury|💰 Trésor
+repPeople|🗳️ Peuple · sondage {s}
+repNews|📰 Événements
+repWorld|🌍 Dans le monde
+repQuiet|Un mois calme.
+repDip|🤝 Diplomatie
+repWin|conquise · +{m}
+repLoss|repoussée
+repCas|{x} perdus
+repLost|région perdue
+repHeld|attaque repoussée
+repPrep|{n} > attaque sur {r} en préparation
+cont2|Continuer
+overWin|👑 Domination mondiale !
+overLose|Tu as perdu le pouvoir
+ruled|Temps au pouvoir
+monthsYrs|{x} mois ({y} ans)
+territory|Territoire
+newGame|Nouvelle partie
+welcome|Bienvenue, dirigeant
+help1|Chaque tour dure un mois. Prends tes décisions, puis appuie sur <b>Fin du mois</b>. Un rapport suit.
+help2|Touche une région voisine > <b>ordre de campagne</b>. Jusqu'à 3 par mois : un soldat ne peut pas être à deux endroits.
+help3|L'onglet <b>Peuple</b> propose des campagnes pour chaque groupe : les journaux touchent les retraités, les réseaux sociaux les jeunes.
+help4|Premières élections au mois 48. Sous 50% tu perds. Si la loyauté de l'armée s'effondre, un coup d'État suit.
+help5|Touche un pays pour former une <b>alliance</b>, envoyer des cadeaux ou de l'aide. Les alliés des pays que tu attaques t'en voudront.
+help6|Pendant les 5 premiers mois, chaque action affiche ses effets.
+start|Commencer
+settings|⚙️ Paramètres
+language|Langue
+music|Musique
+musicSoon|Musique bientôt disponible
+volume|Volume de la musique
+close|Fermer
+menu|Menu
+mainMenu|Retour au menu principal (partie sauvegardée)
+endGame|Terminer la partie
+endQ|Veux-tu vraiment terminer la partie ? La sauvegarde sera supprimée.
+endYes|Oui, terminer
+ports|⚓ Ports
+portNote|Un port permet d'attaquer par la mer. Les campagnes navales réussissent 25% moins souvent que les terrestres et les chances baissent avec la distance. Chaque port supplémentaire (y compris sur des terres conquises) ajoute 8% de puissance navale, permet de débarquer plus près des côtes lointaines et apporte la pêche. Tu peux attaquer un voisin côtier par terre et par mer à la fois.
+buildPort|⚓ Construire un port
+portBuilding|⚓ En construction : {x} m
+portReady|⚓ Port prêt
+noCoast|Pas de côte : tu ne peux pas construire de port.
+coastal|🌊 Côtier
+landlocked|Enclavé
+portTitle|⚓ Port à {r}
+portC1|Coûte {m}
+portC2|La construction prend {x} mois
+portC3|Tu pourras attaquer les pays côtiers par la mer
+portC4|Entretien mensuel
+portDone|⚓ Construction du port lancée à {r}
+cg|🚤 Garde-côtes
+cgNote|Réduit d'un tiers les chances de succès des attaques par la mer et divise par deux leurs pertes et leur butin.
+cgBuy|Mettre en place · {m}
+cgHave|Actifs ✓
+cgTitle|🚤 Dispositif de garde-côtes
+cgC1|Coûte {m}
+cgC2|Les attaques par la mer contre toi perdent un tiers de leurs chances
+cgC3|Pertes et butin des attaques maritimes divisés par deux
+cgC4|Entretien mensuel
+cgDone|🚤 Garde-côtes en place
+seaTargets|🌊 Cibles maritimes
+seaNote|depuis tes ports, avec 75% des troupes prêtes
+noSeaTargets|Aucune base navale prête. Construis-en une sur ta côte dans Armée > Bases.
+navalCard|🌊 Campagne navale
+seaDist|Distance
+kmFmt|~{x} km
+seaPen|Pénalité maritime
+distMul|Facteur de distance
+cgPen|La cible a des garde-côtes
+landWould|Par la terre, ce serait
+co_sea|Il te faut un port prêt pour atteindre cette côte.
+L_intelSea|🕵️ Renseignement : {n} prépare un débarquement à {r} !
+ordNaval|🌊 Débarquement : 25% de succès en moins que par la terre ; distance et garde-côtes réduisent les chances
+navalTag|🌊 mer
+lootLine|{m}
+savedGames|📂 Parties sauvegardées
+newGameBtn|+ Nouvelle partie
+slotsTitle|Parties sauvegardées
+slotCount|{x}/3 sauvegardes
+noSlots|Aucune partie sauvegardée.
+slotsFull|Tu peux avoir au plus 3 parties sauvegardées. Supprimes-en une pour en commencer une nouvelle.
+toSlots|Aller aux parties sauvegardées
+delTitle|🗑️ Supprimer la sauvegarde
+delQ|Supprimer la sauvegarde de {n} ? C'est irréversible.
+delYes|Oui, supprimer
+lastPlayed|Dernière partie : {v}
+setupTitle|Nouvelle partie
+next|Continuer ▸
+pickTitle|Choisis ton pays
+takeoverBtn|Prendre le commandement
+pickHint|Touche un pays pour le mettre en évidence. Pince pour zoomer, glisse pour te déplacer.
+tutStart|📘 Lancer le tutoriel
+tutSkip|Passer le tutoriel ✕
+ok|OK

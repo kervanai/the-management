@@ -1,0 +1,279 @@
+cooldown|⏳ in {x} mo
+campCost|Costs {m}
+campEff|{g}: {v} approval target for {x} months
+campCd|Unavailable for {x} months
+campClear|Ends an ongoing strike
+campStarted|{i} {n} started
+recruit|Recruit
+disband|Disband
+elite|elite
+ofPop|{s} of population
+count|Amount
+maxRec|Max {x} (students and retirees cannot serve)
+maxDis|Max {x}
+monthlyCost|Monthly cost
+ofRev|{s} of income
+attackPower|Attack power
+modern|⭐ Army modernization
+modernNote|Elite soldiers are 1.5x stronger. A soldier can be modernized only once. Elites are disbanded last.
+modernBtn|Modernize {x} soldiers · {m}
+modernMax|Soldiers available to modernize: {x}
+industry|🏭 Defense industry
+perLevel|/ level
+max|Max
+threats|🚨 Threats
+preparing|Preparing attack > {r}
+threatLine|Army {m} · chance vs your weakest border {s}
+high|High
+mid|Medium
+low|Low
+mobilize|🛡️ Mobilize
+mobilized|Mobilized ✓
+noNb|No neighbors.
+orders|⚔️ Campaign orders
+noOrders|No orders. Campaigns happen when you press "End Month".
+orderLine|{x} soldiers · est. win {s}
+cancelOrder|Cancel
+targets|🎯 Targets
+targetsNote|with 75% of ready troops
+noTargets|No targets.
+tgPop|👥 {x}
+tgArmy|🪖 defenders {x} (total {y})
+tgLoot|💰 loot {m}
+tgLootNone|💰 treasury empty
+tgAlly|🤝 has allies
+select|Select
+recTitle|🪖 +{x} soldiers
+recC1|Costs {m} (training and gear)
+recC2|Monthly cost {m}
+recC3|{x} workers leave production
+recC4|Attack and defense power rise
+recDone|+{x} soldiers
+disTitle|🪖 Disband {x} soldiers
+disC1|Monthly budget {m}
+disC2|{x} people return to the economy as workers
+disC3|Regular soldiers leave first, elites last
+disC4|Army approval dips, defense weakens
+disDone|{x} soldiers disbanded
+modTitle|⭐ Army modernization
+modC1|Costs {m}
+modC2|{x} soldiers become elite: 1.5x power
+modC3|Elite pay is 40% higher
+modC4|🪖 Army approval rises
+modDone|⭐ {x} soldiers modernized
+eqTitle|{i} {n} > level {x}
+eqAtt|Attack power +{x}%
+eqDef|Defense power +{x}%
+eqUp|Monthly upkeep {m}
+eqDone|{i} {n} level {x}
+mobTitle|🛡️ Mobilize {r}
+mobC1|Costs {m}
+mobC2|The region's defense doubles for 2 months
+mobC3|The enemy may call off the attack if odds look poor
+mobDone|🛡️ {r} mobilized
+market|Market
+holdings|Your reserve
+value|Value
+unitPrice|Unit price ({u})
+production|Monthly output
+thisMonth|this month
+sell25|Sell 25%
+sellAll|Sell all
+buy|Buy
+currency|💵 Currency
+curValue|Value of money
+print|Print money: +{m}
+treasuryHist|Treasury history
+printTitle|Print money
+printC1|Treasury +{m}
+printC2|Inflation rises, your money loses value
+printC3|👴 Retirees get angry immediately (-5)
+printC4|Costs rise, income lags behind
+printDone|Money printed
+sellTitle|Sell {n}
+sellC1|{x} {u} > +{m}
+sellC2|Minerals protect against inflation; selling gives that up
+sellC3|Large sales push world prices down a bit
+sold|{n} sold
+buyTitle|Buy {n}
+buyC1|10% of the treasury ({m}) > {x} {u}
+buyC2|Mineral prices ignore inflation
+buyC3|Prices swing: they can fall too
+bought|{n} bought
+noMoney|No money in the treasury
+notif|📣 Notifications
+noNotif|No notifications yet.
+f_all|All
+f_me|Mine
+f_war|War
+f_dip|Diplomacy
+f_eco|Economy
+yourLand|🏠 Your territory
+conquered|conquered
+pop|Population
+fort|Fortification
+mobilizedS|mobilized
+army|army
+treasury|treasury
+rebelRisk|⚠️ Revolt risk: raise administration spending.
+threatCard|🚨 Attack threat
+threatText|{n} is preparing to attack this region next month.
+threatTips|Also: recruit, upgrade air defense, or cancel campaigns to keep troops home.
+orderGiven|⚔️ Campaign ordered
+soldiers|Soldiers
+estWin|Estimated win
+cancelOrderBtn|Cancel order
+battleOnEnd|The battle happens when you press "End Month".
+orderCard|⚔️ Campaign order
+sendTroops|Troops to send
+ifWin|Loot if you win
+emptyTreasury|Treasury empty
+giveOrder|⚔️ Give order
+notBorder|This region does not border you.
+ordTitle|⚔️ Campaign: {r}
+ordC1|{x} soldiers march out: they won't defend this month
+ordC2|Estimated win chance {s}
+ordC3|Campaign cost about {m}
+ordC4|If you win: region + {m}
+ordC4b|If you win: region (treasury empty)
+ordC5|Campaigning soldiers get slightly less happy
+ordC6|{x} ready troops remain
+ordC7|The battle happens when you press "End Month"
+ordGrudge|😠 {n} and its allies will hold a grudge
+ordDone|⚔️ Campaign ordered for {r}
+co_max3|At most 3 campaign orders per month.
+co_dup|There is already an order for this region.
+co_mine|This region is already yours.
+co_nb|Not on your border.
+co_none|No ready troops left: the rest are on campaign or tired.
+co_ally|You cannot attack an ally.
+rel|Relations
+relLbl|["Vengeful","Hostile","Cold","Neutral","Friendly","Close"]
+bloc|Alliance
+atWar|At war with
+allies|Allies
+propose|🤝 Offer alliance
+chance|acceptance chance {s}
+gift|🎁 Send gift
+giftCost|{m}
+aidMoney|💰 Send money
+aidTroops|🪖 Send troops
+aidGold|🪙 Send gold
+dipCd|You can talk to this country again in {x} months.
+allyAlready|🤝 Your ally
+joinOther|Leave your own alliance first.
+blocFull|This alliance is full.
+propTitle|🤝 Alliance with {n}
+propC1|Acceptance chance {s}
+propC2|If accepted: you won't attack each other and get help in danger
+propC3|If refused you can't ask again for 6 months
+propC4|Allies indirectly add to your defense
+giftTitle|🎁 Gift for {n}
+giftC1|Costs {m}
+giftC2|Relations improve (grudges fade)
+aidTitle|🚚 Aid for {n}
+aidC1|{v} will be sent
+aidC2|Relations within the alliance improve
+leaveTitle|💔 Leave alliance
+leaveC1|Your former allies will resent it
+leaveC2|You won't get help in danger
+report|📅 {d} report
+repBattles|⚔️ Campaigns
+repDef|🛡️ Defense
+repIntel|🕵️ Intel
+repTreasury|💰 Treasury
+repPeople|🗳️ People · poll {s}
+repNews|📰 Developments
+repWorld|🌍 Around the world
+repQuiet|A quiet month.
+repDip|🤝 Diplomacy
+repWin|conquered · +{m}
+repLoss|repelled
+repCas|{x} lost
+repLost|region lost
+repHeld|attack repelled
+repPrep|{n} > {r} attack being prepared
+cont2|Continue
+overWin|👑 World domination!
+overLose|You lost power
+ruled|Time in power
+monthsYrs|{x} months ({y} years)
+territory|Territory
+newGame|New game
+welcome|Welcome, leader
+help1|Each turn is one month. Make your decisions, then press <b>End Month</b>. A report follows.
+help2|Tap a neighboring region > <b>campaign order</b>. Up to 3 per month: a soldier can't be in two places.
+help3|The <b>People</b> tab has campaigns for each group: newspapers reach retirees, social media reaches the young.
+help4|First election at month 48. Below 50% you lose. If army loyalty collapses, a coup follows.
+help5|Tap a country to form an <b>alliance</b>, send gifts or aid. Allies of countries you attack will hold a grudge.
+help6|For the first 5 months every move shows its effects.
+start|Start
+settings|⚙️ Settings
+language|Language
+music|Music
+musicSoon|Music coming soon
+volume|Music volume
+close|Close
+menu|Menu
+mainMenu|Back to main menu (game is saved)
+endGame|End game
+endQ|Are you sure you want to end the game? The save will be deleted.
+endYes|Yes, end it
+ports|⚓ Ports
+portNote|A port lets you attack by sea. Naval campaigns are 25% less successful than land ones and odds fall with distance. Every extra port (conquered land too) adds 8% naval power, lets you land closer to distant coasts and brings fishing. You can attack a coastal neighbor by land and sea at once.
+buildPort|⚓ Build port
+portBuilding|⚓ Under construction: {x} mo
+portReady|⚓ Port ready
+noCoast|No coastline: you cannot build a port.
+coastal|🌊 Coastal
+landlocked|Landlocked
+portTitle|⚓ Port in {r}
+portC1|Costs {m}
+portC2|Construction takes {x} months
+portC3|You can attack coastal countries by sea
+portC4|Monthly upkeep
+portDone|⚓ Port construction started in {r}
+cg|🚤 Coast guard
+cgNote|Cuts the success chance of attacks from the sea by a third and halves their losses and loot.
+cgBuy|Set up · {m}
+cgHave|Active ✓
+cgTitle|🚤 Coast guard package
+cgC1|Costs {m}
+cgC2|Sea attacks against you lose a third of their success chance
+cgC3|Losses and loot from sea attacks are halved
+cgC4|Monthly upkeep
+cgDone|🚤 Coast guard set up
+seaTargets|🌊 Sea targets
+seaNote|from your ports, with 75% of ready troops
+noSeaTargets|No ready naval base. Build one on your coast in Army > Bases.
+navalCard|🌊 Naval campaign
+seaDist|Distance
+kmFmt|~{x} km
+seaPen|Sea penalty
+distMul|Distance factor
+cgPen|Target has coast guard
+landWould|By land it would be
+co_sea|You need a ready port to reach this coast.
+L_intelSea|🕵️ Intel: {n} is preparing a sea landing on {r}!
+ordNaval|🌊 Sea landing: 25% less successful than land, distance and coast guard lower the odds
+navalTag|🌊 sea
+lootLine|{m}
+savedGames|📂 Saved games
+newGameBtn|+ New game
+slotsTitle|Saved games
+slotCount|{x}/3 saves
+noSlots|No saved games yet.
+slotsFull|You can have at most 3 saved games. Delete one first to start a new game.
+toSlots|Go to saved games
+delTitle|🗑️ Delete save
+delQ|Delete the {n} save? This cannot be undone.
+delYes|Yes, delete
+lastPlayed|Last played: {v}
+setupTitle|New game
+next|Continue ▸
+pickTitle|Choose your country
+takeoverBtn|Take command
+pickHint|Tap a country to highlight it. Pinch to zoom, drag to pan.
+tutStart|📘 Start tutorial
+tutSkip|Skip tutorial ✕
+ok|OK

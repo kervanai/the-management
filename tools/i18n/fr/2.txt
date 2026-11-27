@@ -1,0 +1,84 @@
+tut_intro|["📘 Tutoriel","Je vais te présenter chaque partie de l'écran et ce que chaque décision te rapporte ou te coûte. Appuie sur <b>OK</b> après chaque étape. Tu peux passer le tutoriel en haut à droite."]
+tut_money|["💰 Trésor","Les caisses de l'État. Le chiffre en dessous est le <b>net mensuel</b> : revenus moins dépenses. Vert, le trésor grossit ; rouge, il fond.<br>▼ Sous zéro, tu paies des intérêts, l'inflation monte et, à la limite d'endettement, les soldats ne sont plus payés : 3 mois impayés signifient un coup d'État."]
+tut_sup|["🗳️ Soutien","Ta part de voix prévue. En dessous : les mois avant l'élection.<br>▲ 50% ou plus à l'élection : réélu.<br>▼ Sous 50% : tu perds le pouvoir et la partie s'arrête."]
+tut_army|["🪖 Armée","Tes soldats et leur loyauté.<br>▲ Une grande armée donne de la puissance d'attaque et de défense.<br>▼ Chaque soldat est un travailleur en moins et une solde à payer. Une loyauté sous 20% pendant 2 mois risque un coup d'État."]
+tut_pop|["👥 Population","Population totale et nombre de régions que tu contrôles. L'armée fait partie de la population. Les conquêtes ajoutent des régions."]
+tut_bell|["📣 Notifications","Tout ce qui t'arrive et arrive au monde : guerres, annexions, alliances, aides, crises. Le chiffre rouge compte les messages importants non lus."]
+tut_gear|["⚙️ Paramètres","Langue, musique et volume. Tu peux relancer le tutoriel ici."]
+tut_name|["🏳️ Menu du pays","Touche le nom de ton pays pour revenir au menu principal (la partie est sauvegardée) ou terminer la partie."]
+tut_turn|["▸ Fin du mois","Chaque tour dure un mois. Appuie ici une fois toutes tes décisions prises. Campagnes, économie, élections et événements mondiaux sont résolus, puis un rapport mensuel s'affiche. À gauche : troupes prêtes et ordres en attente."]
+tut_s_pop|["🏛️ Composition de la population","Les <b>travailleurs</b> rapportent de l'argent par l'impôt et la production. <b>Jeunes/étudiants</b> et <b>retraités</b> ne travaillent pas mais coûtent en éducation et en retraites. Les <b>soldats</b> sont pris sur la main-d'œuvre : plus d'armée, moins de revenus. Les <b>incontrôlés</b> ne paient pas d'impôts et inquiètent les travailleurs."]
+tut_s_dip|["🤝 Diplomatie","Ton alliance et ses membres.<br>▲ Les alliés ne t'attaquent jamais, envoient troupes, armes et argent en cas de danger et renforcent ta défense.<br>▼ Quitter une alliance fâche les anciens alliés. Touche un pays sur la carte pour proposer une alliance ou envoyer un cadeau."]
+tut_s_adm|["📋 Gouvernement","L'<b>efficacité</b> baisse à mesure que ton territoire et la population conquise grandissent : les revenus chutent. Un faible <b>contrôle de l'État</b> pousse les régions conquises à se révolter et à faire sécession. L'<b>inflation</b> ronge ton argent."]
+tut_s_traits|["⭐ Traits du pays","Les atouts (vert) et handicaps (rouge) de ton pays. Tous les pays sont équilibrés à difficulté égale : les traits façonnent ton style de jeu, pas la difficulté."]
+tut_b_bal|["👛 Bilan mensuel","Revenus, dépenses et net. Déplace les curseurs ci-dessous et ces chiffres se mettent à jour aussitôt, pour voir le résultat avant de décider."]
+tut_b_tax|["💸 Taux d'imposition","▲ L'augmenter accroît les revenus.<br>▼ Les travailleurs se fâchent. Au-delà de 30%, l'économie ralentit aussi : chaque point en plus rapporte moins.<br>Le baisser plaît aux travailleurs mais réduit les revenus."]
+tut_b_wel|["👷 Protection sociale","▲ Augmente l'approbation des travailleurs et réduit le risque de grève.<br>▼ Avec autant de travailleurs, c'est l'un des postes les plus chers du budget."]
+tut_b_edu|["🎓 Éducation","▲ Jeunes et étudiants sont plus contents. À long terme, la productivité et les revenus augmentent.<br>▼ Coûte de l'argent maintenant. Sous 100%, les étudiants peuvent manifester."]
+tut_b_pen|["👴 Retraites","▲ Les retraités sont plus contents, et les retraités votent davantage.<br>▼ Très coûteux dans les pays vieillissants. En plus, l'inflation fâche les retraités."]
+tut_b_pay|["🪖 Solde militaire","▲ La loyauté de l'armée monte, le risque de coup d'État baisse.<br>▼ Avec une grande armée, ce poste grimpe vite."]
+tut_b_adm|["🏛️ Administration et sécurité","▲ Au-delà de 100%, la population incontrôlée diminue vite et rejoint les contribuables. Le contrôle de l'État et l'efficacité montent, le risque de révolte dans les régions conquises baisse.<br>▼ Coûte de l'argent. Si tu le réduis, les régions conquises peuvent faire sécession."]
+tut_p_ap|["🗳️ Approbation","L'approbation des quatre groupes et le sondage électoral. Les flèches montrent la tendance. Armée sous 20% pendant 2 mois = coup d'État ; sondage sous 50% à l'élection = défaite."]
+tut_p_camp|["📣 Campagnes","Chaque campagne vise un groupe différent : les journaux touchent les retraités, les réseaux sociaux les jeunes, un accord syndical les travailleurs, un défilé l'armée. Chaque carte indique qui est touché, le coût et la durée.<br>▼ Coûte de l'argent et impose un délai. La censure de la presse est bon marché mais fâche les jeunes."]
+tut_a_sol|["🪖 Recruter / démobiliser","Saisis un nombre, appuie sur <b>+</b> pour recruter ou <b>-</b> pour démobiliser.<br>▲ Recruter augmente la puissance d'attaque et de défense.<br>▼ Coût de formation, solde mensuelle et moins de travailleurs. Étudiants et retraités ne peuvent pas servir. Les démobilisés redeviennent travailleurs, mais l'armée est un peu froissée."]
+tut_a_mod|["⭐ Modernisation","Transforme le nombre choisi de soldats réguliers en élite.<br>▲ L'élite est 1,5x plus forte, remonte le moral et est démobilisée en dernier.<br>▼ Cher, et la solde de l'élite est 40% plus élevée. Un soldat ne peut être modernisé qu'une fois."]
+tut_a_ind|["🏭 Industrie de défense","Cinq types d'équipement, 10 niveaux chacun. Chaque niveau ajoute un pourcentage à l'attaque et/ou à la défense.<br>▼ Chaque niveau coûte plus cher et ajoute un entretien mensuel."]
+tut_a_port|["⚓ Ports et garde-côtes","Si tu as une côte, construis un port : après 3 mois tu pourras attaquer par la mer. Les campagnes navales réussissent 25% moins souvent que les terrestres, et les chances baissent vite avec la distance.<br>🚤 Les garde-côtes réduisent d'un tiers les chances des attaques maritimes contre toi et divisent par deux leurs pertes et leur butin."]
+tut_a_sea|["🌊 Cibles maritimes","Côtes que tu peux atteindre depuis tes ports, avec la distance et les chances estimées. Même un pays très faible est difficile à prendre de loin."]
+tut_a_thr|["🚨 Menaces","La force de tes voisins face à toi. Si un pays prépare une attaque, une alerte du renseignement arrive d'abord et il s'affiche ici en rouge.<br>▲ 🛡️ La mobilisation double la défense de cette région pendant 2 mois. Si les chances de l'ennemi sont faibles, il recule.<br>▼ La mobilisation coûte de l'argent."]
+tut_a_ord|["⚔️ Ordres de campagne","Jusqu'à 3 campagnes par mois. Un soldat ne peut pas être à deux endroits : les troupes envoyées quittent ta réserve. Les batailles ont lieu quand tu appuies sur « Fin du mois ».<br>▼ Les troupes en campagne ne défendent pas ce mois-là ; la moitié des survivants sera fatiguée le mois suivant."]
+tut_a_tgt|["🎯 Cibles","Voisins que tu peux attaquer : population, défenseurs, armée totale, butin estimé et chances de victoire.<br>▲ La victoire rapporte la région et un butin pris dans le trésor du pays.<br>▼ Le pays et ses alliés t'en voudront et frapperont dès qu'ils pourront."]
+tut_m_tabs|["🪙 Minerais","Or, diamant, argent et cuivre. L'or et le diamant sont les plus précieux (ils peuvent s'échanger la place), puis l'argent, puis le cuivre. Cet ordre ne change jamais."]
+tut_m_res|["📈 Cours et échanges","Cours du minerai choisi, ta réserve, sa valeur et la production mensuelle. Le graphique montre les derniers mois.<br>▲ Vendre rapporte de l'argent. Les minerais ignorent l'inflation : c'est un filet de sécurité.<br>▼ Les grosses ventes font baisser les cours mondiaux. Les cours réagissent aux guerres et aux crises."]
+tut_m_hold|["💼 Tes réserves","Valeur totale de tous tes minerais. La moitié des réserves d'un pays conquis devient la tienne."]
+tut_m_cur|["💵 Monnaie","La valeur de ta monnaie et l'inflation.<br>▲ Imprimer de l'argent rapporte aussitôt 3 mois de revenus.<br>▼ L'inflation monte, les coûts augmentent, les retraités se fâchent. À n'utiliser qu'en dernier recours."]
+tut_end|["✅ Tu es prêt","Touche une région sur la carte pour ordonner une campagne, former une alliance ou construire un port. Pendant les 5 premiers mois, chaque action affiche aussi ses effets. Prends tes décisions et appuie sur <b>Fin du mois</b>. Bonne chance !"]
+tabFinance|Finances
+fin_title|Revenus et dépenses
+fin_income|💵 Revenus
+fin_expense|💸 Dépenses
+fin_net|Net mensuel
+fin_hist|📈 Net des derniers mois
+fin_mine|⛏️ Production minière (va aux réserves, pas aux revenus)
+fin_big|Ta plus grosse dépense : {g} ({s})
+fin_tip|Utilise Budget > Investissements économiques pour augmenter durablement les revenus de l'agriculture, du tourisme et des exportations.
+inc_tax|👷 Impôts
+inc_agri|🌾 Agriculture
+inc_tour|🏖️ Tourisme
+inc_exp|🚢 Exportations (transporteurs étrangers)
+cost_edu|🎓 Éducation
+cost_pen|👴 Retraites
+cost_wel|👷 Protection sociale
+cost_army|🪖 Solde de l'armée
+cost_admin|🏛️ Administration
+cost_eq|🏭 Entretien des équipements
+cost_port|⚓ Entretien ports et aéroports
+cost_cg|🚤 Garde-côtes
+cost_interest|💳 Intérêts de la dette
+invTitle|📈 Investissements économiques
+invNote|Chaque niveau augmente de 25% les revenus du secteur (10 niveaux max). Les niveaux élevés coûtent plus et sont plus longs à rentabiliser.
+inv_agri|Investissement agricole
+inv_tour|Investissement touristique
+inv_exp|Soutien à l'export
+invNow|Actuel {m}/mois
+invNext|+{m}/mois
+invPayback|rentabilisé en ~{x} m
+invMax|Max
+invTitleC|{i} {n} > niveau {x}
+invC1|Coûte {m}
+invC2|Revenus mensuels +{m} (permanents)
+invC3|Rentabilisé en environ {x} mois
+invDone|{i} {n} niveau {x}
+reqBtn|🙏 Demander de l'aide
+reqTitle|🙏 Demander de l'aide à {n}
+reqType|De quoi as-tu besoin ?
+req_money|💰 Argent
+req_troops|🪖 Troupes
+reqAmt|Montant
+reqCap|{n} peut donner au plus {v}
+reqChance|Chances d'acceptation
+reqV0|Acceptera très probablement
+reqV1|Pourrait accepter
+reqV2|Refusera probablement
+reqV3|Refusera presque sûrement
+reqSend|Envoyer la demande

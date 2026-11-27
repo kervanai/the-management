@@ -1,0 +1,237 @@
+reqNote|每个盟友每年只能请求一次援助。请求过大过频会损害关系；要得太多，盟友可能解除联盟，今后的结盟提议也会遭到冷遇。
+reqNone|该盟友目前没有这类资源可以提供。
+reqCd|{x}个月后可再次请求。
+L_reqOkM|🤝 {n}同意了：送来{m}资金。
+L_reqOkT|🤝 {n}同意了：派来{x}名士兵。
+L_reqOkR|🤝 {n}同意了：送来{v}吨{g}。
+L_reqNo|✋ {n}拒绝了你的援助请求。
+modeLbl|游戏模式
+mode_bal|⚖️ 平衡
+mode_real|🌍 写实
+mode_bal_d|所有国家难度相同：经济、军队和国库都按各国规模平衡。
+mode_real_d|真实人口、真实军队和真实黄金储备。有的国家开局富裕安全，有的负债累累、四面受敌。选择时会显示每个国家的难度。
+tut_finance|["🏦 财政","查看钱从哪里来、到哪里去。收入：税收、农业、旅游和出口。支出：工资、军队、行政、维护和利息。每一行显示月度金额及占比，最大的支出显示在顶部。"]
+tut_inv|["📈 经济投资","▲ 投资农业、旅游和出口，每级可使该行业收入永久提高25%。卡片会显示多少个月回本。<br>▼ 每级都比上一级更贵。如果正在亏损，先平衡支出再投资。"]
+tabDev|发展
+pjCount|{x}个项目
+commTitle|📦 大宗商品价格
+verLbl|版本{v}
+pj_irr|灌溉渠
+pj_mech|农业机械
+pj_green|温室
+pj_fdind|食品工业
+pj_fish|捕鱼船队
+pj_solar|太阳能与风电场
+pj_hydro|水坝与水电站
+pj_nuke|核电站
+pj_hosp|医院网络
+pj_vacc|疫苗接种计划
+pj_insur|全民医保
+pj_school|学校建设
+pj_univ|大学
+pj_voc|职业学校
+pj_road|高速公路网
+pj_rail|铁路
+pj_grid|电网
+pj_house|保障性住房
+pj_urban|城市更新
+pj_arms|兵工厂
+pj_ammo|弹药厂
+pj_lab|国防研发中心
+pj_garr|驻军与哨所
+pc_agri|农业
+pc_sea|海洋
+pc_en|能源
+pc_hlt|卫生
+pc_edu|教育
+pc_inf|基础设施
+pc_hou|住房
+pc_def|国防
+pc_ctl|控制
+ef_prod|产出+{s}
+ef_agri|农业收入+{s}
+ef_food|粮食+{s}
+ef_en|能源+{s}
+ef_enr|能源+{s}
+ef_rp|科研+{v}/月
+ef_ind|工业等级+1
+ef_ammo|弹药+{v}/月
+ef_ctrl|控制力+{s}
+ef_def|防御+{s}
+ef_dev|发展水平提高
+ef_grow|人口增长
+ef_plague|抵御疫情
+ef_fdi|吸引投资者
+rq_dev|发展水平不足
+rq_coast|需要海岸
+rq_port|需要先建港口
+rq_river|没有合适的河流
+rq_rp|需要60科研点
+rq_univ|请先建一所大学
+rq_conq|仅限被征服地区
+rq_auto|自治地区不需要
+rq_own|不是你的地区
+rq_have|已建成
+rq_one|每国数量有限
+rq_occ|被占领地区无法进行
+pjTitle|🏗️ 投资
+pjNote|项目建成后开始运作，效果逐步提升。每月需支付维护费。
+pjMonths|⏱ {x}个月
+pjPay|约{x}个月回本
+pjBuilding|🚧 建设中：{x}个月
+pjRamp|✓ 运行中 · 效果{s}
+pjAsk|{i} {v} > {r}
+pjC1|花费{m}
+pjC2|建设{x}个月，{y}个月后达到全部效果
+pjC3|每月维护费{m}
+pjC4|预计收益约{m}/月
+pjStarted|{i} {v}已开工
+pjNone|此类别中没有合适的项目。
+pjHere|该地区的项目
+foodTitle|🌾 粮食安全
+foodProd|本月产量
+foodCons|月消耗量
+foodStock|库存
+foodMonths|{v}个月
+foodEx|出口
+foodIm|进口
+foodTarget|库存目标
+foodTargetD|目标越高越能防范饥荒和封锁，但需要进口来填满。目标较低则会卖出余粮。
+foodSeason|季节
+seasonHi|🌾 收获季
+seasonLo|❄️ 冬季：产量低
+seasonMid|🌱 普通季节
+foodOk|✅ 粮食安全良好
+foodWarn|⚠️ 库存即将耗尽
+foodBad|🚨 饥荒
+foodPx|国际粮价
+selfSuf|自给率
+monthsU|个月
+enTitle|⚡ 能源
+enInd|能源独立度
+enImp|进口账单
+enExp|出口收入
+enShortS|🚨 能源短缺：产出下降
+oilPx|国际油价
+enNote|任何缺口都按国际油价进口。发电站可降低依赖，盈余则出口。
+rpTitle|🔬 科研
+rpPts|科研点
+rpBonus|科技加成
+rpNote|大学和研发中心产出科研点。科技可提升进攻和防御；60点解锁核电站。
+portEcoTitle|⚓ 港口与贸易
+portLv|{x}级
+portUpBtn|{x}级 · {m}
+portUping|🚧 {x}级：{y}个月
+portInc|关税 + 过境收入
+fleet|🚢 商船队
+fleetNote|没有船队时港口只能利用40%的容量。每个港口等级需要1艘船。
+fleetBuy|购买船只 · {m}
+fleetUse|容量利用率
+straitInc|海峡过境
+blkWarn|🚨 封锁：敌方海军切断了你的海上贸易
+taCount|贸易协定
+noPortYet|你还没有商港。
+portUpTitle|⚓ {r}港 > {x}级
+portUpC1|花费{m}
+portUpC2|需要{x}个月
+portUpC3|关税收入提高（2级：×2.2 · 3级：×3.6）
+portUpC4|每级需要多一艘船，并增加维护费
+fleetTitle|🚢 新商船
+fleetC1|花费{m}
+fleetC2|港口容量利用率提高
+fleetC3|每月维护费{m}
+fleetC4|船只可能在海战中损失
+sugTitle|💡 推荐投资
+sugNote|回本最快的项目。也可以点击某个地区在那里建设。
+pjActive|🚧 进行中的项目
+pjDoneList|✓ 已完成的项目
+pjNoneYet|还没有项目。
+debtTitle|🏦 债务与信用评级
+ratingLbl|信用评级
+debtStock|债券债务
+debtRate|平均利率
+mktRateL|新债利率
+worldRate|全球利率
+debtServ|每月利息
+bondLim|借款上限
+issue|发行债券
+repay|偿还
+issueTitle|🏦 发行债券
+issueC1|国库+{m}
+issueC2|年利率{s} · 每月{m}
+issueC3|债务收入比上升，评级可能下调
+repayTitle|🏦 偿还债务
+repayC1|花费{m}
+repayC2|每月利息减少{m}
+repayC3|评级改善
+ratingNote|评级取决于债务收入比、赤字、通胀、战争、发展水平和还款记录。评级越差，新债和透支越贵。
+defaulted|🚨 违约：无法进入市场
+wbTitle|🏛️ 世界银行发展贷款
+wbNote|相当于3个月收入，年利率1.5%，60个月还清。条件：教育≥100%且工人福利≥90%。违反条件则贷款转为市场利率债务。
+wbBtn|申请 · +{m}
+wbNo|仅限发展中国家（评级≥CCC，每24个月一次）
+wbActive|进行中 · 剩余{m} · 条件{v}
+imfTitle|🆘 IMF危机贷款
+imfNote|相当于4个月收入，年利率3%，36个月还清。紧缩：工人福利和养老金最高90%，行政最高110%。工人和退休者不满6个月。
+imfBtn|申请 · +{m}
+imfNo|仅在国库为负或评级为B及以下时可用
+imfActive|进行中 · 剩余{m} · 紧缩进行中
+condOk|已满足 ✓
+condBad|已违反 ⚠️
+wbAsk|🏛️ 世界银行贷款
+wbC1|国库+{m}
+wbC2|每月还款约{m}，共60个月
+wbC3|教育不得低于100%，工人福利不得低于90%
+imfAsk|🆘 IMF协议
+imfC1|国库+{m}
+imfC2|每月还款约{m}，共36个月
+imfC3|紧缩：工人福利和养老金最高90%
+imfC4|👷👴 工人和退休者不满6个月
+fdiL|外国投资（产出）
+fdiNote|稳定、评级、教育和基础设施能吸引外资。战争和危机会吓跑投资者。
+revMix|收入结构
+imfCapNote|IMF条件：最高{s}
+inc_port|⚓ 港口与过境
+inc_food|🌾 粮食出口
+inc_energy|🛢️ 能源出口
+inc_arms|🏭 军火出口
+inc_trib|👑 附庸国贡金
+cost_food|🌾 粮食进口
+cost_energy|🛢️ 能源进口
+cost_proj|🏗️ 项目维护
+cost_debt|🏦 债券利息
+cost_loan|🏛️ 贷款还款
+cost_fleet|🚚 车辆维护（卡车、船只、飞机）
+cost_integ|🤝 整合
+cost_trib|👑 贡金
+ammoTitle|💥 弹药
+ammoStock|库存
+ammoNote|每场战斗都会消耗弹药。低于1个单位时，进攻和防御最低降至55%。弹药厂可提高产量和容量。
+ammoBuy|购买1单位 · {m}
+ammoTitleC|💥 购买弹药
+ammoC1|花费{m}
+ammoC2|库存+1（最多{x}）
+ammoLowW|⚠️ 弹药告急：战力×{v}
+ammoProd|月产量
+indLine|国防工业等级
+indNote|兵工厂使装备更便宜（每级-6%），带来军火出口收入，并降低战时进口加价。
+warSur|⚠️ 战时进口加价：装备+{x}%
+garrLine|驻防占用的部队
+lootLbl|💰 战利品
+lootOn|夺取其部分国库，控制力从25%起步
+lootOff|不劫掠：控制力从45%起步，怨恨更少
+occTitle|🏳️ 地区状态
+occ0|军事占领
+occ1|军事管理
+occ2|自治区
+occHarv|税收征收率
+occGarr|需要驻军
+occNote|占领 > 军事管理（驻军或控制力≥55%）> 自治或整合。整合后的地区完全归你所有。
+autoBtn|🕊️ 自治
+integBtn|🤝 整合
+satBtn|👑 附庸
+autoTitle|🕊️ 给予{r}自治
+autoC1|叛乱风险几乎消失，控制力升至85%
+autoC2|税收征收率60%，无需驻军
+autoC3|该地区防御减弱（×0.6）
+integTitle|🤝 整合{r}

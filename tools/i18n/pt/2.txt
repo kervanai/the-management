@@ -1,0 +1,84 @@
+tut_intro|["📘 Tutorial","Vou te mostrar cada parte da tela e o que cada decisão te dá ou te custa. Toque em <b>OK</b> após cada passo. Você pode pular o tutorial no canto superior direito."]
+tut_money|["💰 Tesouro","Os cofres do Estado. O número abaixo é o <b>líquido mensal</b>: receitas menos despesas. Verde significa que o tesouro cresce; vermelho, que derrete.<br>▼ Abaixo de zero você paga juros, a inflação sobe e, no limite da dívida, os soldados ficam sem salário: 3 meses sem pagamento significam golpe."]
+tut_sup|["🗳️ Apoio","Sua fatia prevista de votos. Abaixo: meses até a eleição.<br>▲ 50% ou mais na eleição: reeleito.<br>▼ Abaixo de 50%: você perde o poder e o jogo termina."]
+tut_army|["🪖 Exército","Seus soldados e a lealdade deles.<br>▲ Um exército grande significa poder de ataque e defesa.<br>▼ Cada soldado é um trabalhador a menos e um salário a pagar. Lealdade abaixo de 20% por 2 meses arrisca golpe."]
+tut_pop|["👥 População","População total e número de regiões que você controla. O exército faz parte da população. Conquistas somam regiões."]
+tut_bell|["📣 Notificações","Tudo o que acontece com você e com o mundo: guerras, anexações, alianças, ajuda, crises. O número vermelho conta as importantes não lidas."]
+tut_gear|["⚙️ Configurações","Idioma, música e volume. Aqui você pode reiniciar o tutorial."]
+tut_name|["🏳️ Menu do país","Toque no nome do seu país para voltar ao menu principal (o jogo é salvo) ou encerrar o jogo."]
+tut_turn|["▸ Encerrar mês","Cada turno é um mês. Toque aqui depois de tomar todas as decisões. Campanhas, economia, eleições e eventos mundiais são resolvidos e então aparece um relatório mensal. À esquerda: tropas prontas e ordens pendentes."]
+tut_s_pop|["🏛️ Composição da população","Os <b>trabalhadores</b> geram dinheiro com impostos e produção. <b>Jovens/estudantes</b> e <b>aposentados</b> não trabalham, mas custam educação e aposentadorias. Os <b>soldados</b> saem da força de trabalho: exército maior, receita menor. Pessoas <b>fora de controle</b> não pagam impostos e inquietam os trabalhadores."]
+tut_s_dip|["🤝 Diplomacia","Sua aliança e seus membros.<br>▲ Aliados nunca te atacam, enviam tropas, armas e dinheiro no perigo e reforçam sua defesa.<br>▼ Sair de uma aliança irrita os ex-aliados. Toque num país no mapa para propor aliança ou enviar um presente."]
+tut_s_adm|["📋 Governo","A <b>eficiência</b> cai conforme seu território e a população conquistada crescem: a receita cai. <b>Controle estatal</b> baixo deixa as regiões conquistadas se revoltarem e se separarem. A <b>inflação</b> corrói seu dinheiro."]
+tut_s_traits|["⭐ Características do país","Vantagens (verde) e desvantagens (vermelho) do seu país. Todos os países foram equilibrados com a mesma dificuldade: as características moldam seu estilo, não a dificuldade."]
+tut_b_bal|["👛 Balanço mensal","Receitas, despesas e líquido. Mova os controles abaixo e os números se atualizam na hora, para você ver o resultado antes de decidir."]
+tut_b_tax|["💸 Alíquota de imposto","▲ Aumentar eleva a receita.<br>▼ Os trabalhadores se irritam. Acima de 30% a economia também desacelera, então cada ponto extra rende menos.<br>Baixar agrada os trabalhadores, mas corta receita."]
+tut_b_wel|["👷 Bem-estar do trabalhador","▲ Aumenta a aprovação dos trabalhadores e reduz o risco de greve.<br>▼ Com tantos trabalhadores, é uma das linhas mais caras do orçamento."]
+tut_b_edu|["🎓 Educação","▲ Jovens e estudantes ficam mais felizes. A longo prazo, sobem a produtividade e a receita.<br>▼ Custa dinheiro agora. Abaixo de 100% os estudantes podem protestar."]
+tut_b_pen|["👴 Aposentadorias","▲ Os aposentados ficam mais felizes, e aposentados votam mais.<br>▼ Muito caro em países envelhecidos. Além disso, a inflação irrita os aposentados."]
+tut_b_pay|["🪖 Soldo","▲ A lealdade do exército sobe e o risco de golpe cai.<br>▼ Com um exército grande, essa linha cresce rápido."]
+tut_b_adm|["🏛️ Administração e segurança","▲ Acima de 100%, a população fora de controle cai rápido e vira contribuinte. Controle estatal e eficiência sobem, e o risco de revolta nas regiões conquistadas cai.<br>▼ Custa dinheiro. Se cortar, as regiões conquistadas podem se separar."]
+tut_p_ap|["🗳️ Aprovação","Aprovação dos quatro grupos e a pesquisa eleitoral. As setas mostram para onde a aprovação vai. Exército abaixo de 20% por 2 meses significa golpe; pesquisa abaixo de 50% na eleição significa derrota."]
+tut_p_camp|["📣 Campanhas","Cada campanha mira um grupo diferente: jornais alcançam aposentados, redes sociais os jovens, um acordo sindical os trabalhadores, um desfile o exército. Cada cartão mostra quem afeta, custo e duração.<br>▼ Custa dinheiro e tem tempo de espera. A censura à imprensa é barata, mas irrita os jovens."]
+tut_a_sol|["🪖 Recrutar / dispensar","Digite um número e toque em <b>+</b> para recrutar ou <b>-</b> para dispensar.<br>▲ Recrutar aumenta o poder de ataque e defesa.<br>▼ Custo de treinamento, soldo mensal e menos trabalhadores. Estudantes e aposentados não podem servir. Dispensados voltam como trabalhadores, mas o exército fica um pouco chateado."]
+tut_a_mod|["⭐ Modernização","Transforma o número escolhido de soldados comuns em elite.<br>▲ A elite é 1,5x mais forte, eleva o moral e é dispensada por último.<br>▼ Caro, e o soldo da elite é 40% maior. Um soldado só pode ser modernizado uma vez."]
+tut_a_ind|["🏭 Indústria de defesa","Cinco tipos de equipamento, com 10 níveis cada. Cada nível soma uma porcentagem ao ataque e/ou à defesa.<br>▼ Cada nível custa mais e soma manutenção mensal."]
+tut_a_port|["⚓ Portos e guarda costeira","Se você tem litoral, construa um porto: após 3 meses poderá atacar pelo mar. Campanhas navais têm 25% menos sucesso que as terrestres e as chances caem rápido com a distância.<br>🚤 A guarda costeira reduz em um terço as chances de ataques pelo mar contra você e corta pela metade suas perdas e saques."]
+tut_a_sea|["🌊 Alvos marítimos","Litorais que você alcança a partir dos seus portos, com distância e chances estimadas. Até um país muito fraco e distante é difícil de tomar por causa da distância."]
+tut_a_thr|["🚨 Ameaças","A força dos seus vizinhos contra você. Se um país prepara um ataque, primeiro chega um alerta de inteligência e ele aparece aqui em vermelho.<br>▲ 🛡️ A mobilização dobra a defesa daquela região por 2 meses. Se as chances do inimigo forem ruins, ele recua.<br>▼ Mobilizar custa dinheiro."]
+tut_a_ord|["⚔️ Ordens de campanha","Até 3 campanhas por mês. Um soldado não pode estar em dois lugares: as tropas enviadas saem da sua reserva pronta. As batalhas acontecem ao tocar em «Encerrar mês».<br>▼ Tropas em campanha não defendem naquele mês; metade dos sobreviventes fica cansada no mês seguinte."]
+tut_a_tgt|["🎯 Alvos","Vizinhos que você pode atacar: população, defensores, exército total, saque estimado e chance de vitória.<br>▲ A vitória traz a região e saque do tesouro daquele país.<br>▼ O país e seus aliados vão guardar rancor e atacar quando puderem."]
+tut_m_tabs|["🪙 Minérios","Ouro, diamante, prata e cobre. Ouro e diamante são os mais valiosos (podem trocar de lugar), depois a prata e então o cobre. Essa ordem nunca se quebra."]
+tut_m_res|["📈 Preço e comércio","Preço do minério escolhido, sua reserva, o valor dela e a produção mensal. O gráfico mostra os últimos meses.<br>▲ Vender traz dinheiro. Minérios ignoram a inflação, então são uma rede de segurança.<br>▼ Grandes vendas derrubam os preços mundiais. Os preços reagem a guerras e crises."]
+tut_m_hold|["💼 Suas reservas","Valor total de todos os seus minérios. Metade das reservas de um país conquistado passa a ser sua."]
+tut_m_cur|["💵 Moeda","O valor do seu dinheiro e a inflação.<br>▲ Imprimir dinheiro traz na hora 3 meses de receita.<br>▼ A inflação sobe, os custos aumentam e os aposentados se irritam. Use como último recurso."]
+tut_end|["✅ Você está pronto","Toque numa região do mapa para ordenar uma campanha, formar uma aliança ou construir um porto. Nos primeiros 5 meses cada jogada também mostra seus efeitos. Tome suas decisões e toque em <b>Encerrar mês</b>. Boa sorte!"]
+tabFinance|Finanças
+fin_title|Receitas e despesas
+fin_income|💵 Receitas
+fin_expense|💸 Despesas
+fin_net|Líquido mensal
+fin_hist|📈 Líquido dos últimos meses
+fin_mine|⛏️ Produção mineral (vai para as reservas, não para a receita)
+fin_big|Sua maior despesa: {g} ({s})
+fin_tip|Use Orçamento > Investimentos econômicos para aumentar de forma permanente a receita de agricultura, turismo e exportação.
+inc_tax|👷 Impostos
+inc_agri|🌾 Agricultura
+inc_tour|🏖️ Turismo
+inc_exp|🚢 Exportações (transportadoras estrangeiras)
+cost_edu|🎓 Educação
+cost_pen|👴 Aposentadorias
+cost_wel|👷 Bem-estar do trabalhador
+cost_army|🪖 Soldo
+cost_admin|🏛️ Administração
+cost_eq|🏭 Manutenção de equipamentos
+cost_port|⚓ Manutenção de portos e aeroportos
+cost_cg|🚤 Guarda costeira
+cost_interest|💳 Juros da dívida
+invTitle|📈 Investimentos econômicos
+invNote|Cada nível aumenta em 25% a receita do setor (máx. 10 níveis). Níveis mais altos custam mais e demoram mais a se pagar.
+inv_agri|Investimento agrícola
+inv_tour|Investimento em turismo
+inv_exp|Apoio à exportação
+invNow|Agora {m}/mês
+invNext|+{m}/mês
+invPayback|se paga em ~{x} m
+invMax|Máx.
+invTitleC|{i} {n} > nível {x}
+invC1|Custa {m}
+invC2|Receita mensal +{m} (permanente)
+invC3|Se paga em cerca de {x} meses
+invDone|{i} {n} nível {x}
+reqBtn|🙏 Pedir ajuda
+reqTitle|🙏 Pedir ajuda a {n}
+reqType|Do que você precisa?
+req_money|💰 Dinheiro
+req_troops|🪖 Tropas
+reqAmt|Quantidade
+reqCap|{n} pode dar no máximo {v}
+reqChance|Chance de aceitar
+reqV0|Muito provável que aceite
+reqV1|Pode aceitar
+reqV2|Provavelmente vai recusar
+reqV3|Quase certo que vai recusar
+reqSend|Enviar pedido

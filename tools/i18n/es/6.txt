@@ -1,0 +1,50 @@
+routeNote|La lista empieza por la ruta más rentable. Los importes entran en tu tesoro al terminar el viaje. 🤝 aliado, 📜 acuerdo comercial; números: tus barcos allí / límite.
+voyMo|{x} m
+noDest|No hay destino adecuado.
+shipSent|🚢 Barco zarpó hacia {n} ({x} m)
+L_shipOut|🚢 Tu buque mercante zarpó hacia {n} ({x} m).
+L_shipBack|🚢 Tu barco volvió de {n} con {m}.
+L_facDone|{i} {v} listo: {r}.
+L_facUp|{i} {v} alcanzó el nivel {x}: {r}.
+goLogi|🚢 Logística
+goBases|🏯 Bases
+navEdgeL|Ventaja naval
+bsPower|⚖️ Poder naval y aéreo
+navScore|Puntuación naval
+airScore|Puntuación aérea
+airAtt|Bonificación de ataque
+airDef|Bonificación de defensa
+bsRivals|Vecinos fuertes:
+bsNote|Cada instalación permite 1 acción de unidades al mes (una unidad nueva o una mejora); cada tipo de base permite 1 acción de instalaciones al mes (una base nueva o una mejora).
+bsLand|🏯 Bases terrestres
+noBase|Aún no hay bases de este tipo.
+bsLandNote|Las bases terrestres aumentan cuántas tropas pueden desplegarse en esa región y su defensa (8% por nivel). Construye bases en regiones conquistadas para mantener allí grandes guarniciones.
+bsNav|🛳️ Bases navales
+bsNavNote|Necesitas al menos una base naval lista para atacar por mar. El número y el nivel de tus buques de guerra determinan las probabilidades de desembarco, la fuerza de los bloqueos y la defensa costera.
+bsAir|🛩️ Bases aéreas
+bsAirNote|Los cazas suman al multiplicador de ataque y defensa en cada batalla terrestre (hasta +90% / +70%). El nivel de los cazas aumenta su aportación.
+tut_dev_logi|["🚢 Logística y exportaciones","Tus exportaciones van por tres canales: 🚚 camiones a vecinos terrestres, 🚢 barcos por mar y ✈️ aviones de carga por aire. Sin transportistas propios, los bienes se venden más baratos mediante transportistas extranjeros.<br>Una costa larga permite muchos puertos; los niveles de puertos y aeropuertos fijan la capacidad de barcos y aviones. Cada mes tienes 1 acción de puertos y 1 de aeropuertos."]
+tut_a_bases|["🏯 Bases militares","Construye bases terrestres, navales y aéreas. Las terrestres fijan cuántas tropas puede albergar una región, las navales alojan buques de guerra y las aéreas, cazas. Los ataques por mar necesitan una base naval. Cada base permite 1 acción de unidades al mes."]
+eqAirMoved|✈️ El poder aéreo viene ahora de los cazas en Bases.
+L_reqSent|📨 Tu petición de ayuda a {n} se entregó; la respuesta llega a final de mes.
+L_reqVoid|✋ {n} ya no es tu aliado; tu petición de ayuda caducó.
+reqSentToast|📨 Petición enviada a {n}. Verás la respuesta en las notificaciones a final de mes.
+reqPending|⏳ Tu petición a este aliado espera respuesta (final de mes).
+reqPendingS|esperando respuesta
+L_surprise|⚡ ¡Ataque sorpresa! {n} golpeó {r} sin ningún aviso de inteligencia.
+L_jointAtk|⚔️ ¡{x} aliados de {n} se unieron al ataque con sus propias tropas!
+recCapL|Este mes puedes reclutar hasta {x}
+disCapL|Se pueden licenciar hasta {x}
+recCapNote|El límite mensual depende del tamaño del ejército y de la población en edad de trabajar; los ejércitos pequeños pueden crecer proporcionalmente más rápido. Estudiantes y jubilados no pueden servir.
+bn:Atlantic Defense Pact|Pacto de Defensa del Atlántico
+bn:Eurasian Security Organization|Organización de Seguridad Euroasiática
+bn:Gulf Energy Council|Consejo Energético del Golfo
+bn:Southeast Asian Union|Unión del Sudeste Asiático
+bn:Southern Cone Market|Mercado del Cono Sur
+bn:Pacific Defense Treaty|Tratado de Defensa del Pacífico
+bn:Eastern Pact|Pacto del Este
+bn:West African Community|Comunidad de África Occidental
+bn:Southern African Community|Comunidad de África Austral
+bn:Sahel Alliance|Alianza del Sahel
+bn:Bolivarian Alliance|Alianza Bolivariana
+bn:North African Energy Union|Unión Energética del Norte de África

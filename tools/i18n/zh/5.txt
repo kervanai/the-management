@@ -1,0 +1,200 @@
+depReserve|本土预备队
+depNote|驻扎部队以全部战力守卫该地区，但不能出征。本土预备队只能部分支援远方和被征服的地区：兵力少的地区容易遭受攻击。军事基地（投资 > 国防）可取消容量限制。
+depSet|应用
+depMoveC|运输费用{m}
+depAsk|🪖 在{r}部署
+depAskC1|驻扎部队{x} > {y}
+depAskC2|该地区防御随之变化；驻扎部队不能出征
+depList|🗺️ 部署
+depListNote|点击地区以在那里驻军。百分比表示你最强的邻国若进攻该地区的胜算。
+pj_base|军事基地
+recCapN|本月训练容量：最多{x}名新兵
+trainN|{x}名士兵训练中（2个月后就绪）
+eqOnce|本月已购买
+modCapN|本月最多可现代化{x}名士兵
+invRampNow|效果提升中
+invRampC|效果在6个月内逐步显现
+invNoteC|每级使该行业收入提高6%（最多30级），6个月后达到全部效果。小步慢走、花费低：等级越高花费越大。
+goalLbl|出征目标
+goalConq|⚔️ 征服
+goalCol|⛓️ 殖民
+colNote|不夺取领土：获胜后该国成为你的殖民地，向你缴纳其收入的22%。世界对此不满：所有国家对你的看法变差，结盟更难，你遭受攻击的可能性上升。殖民地的反抗会随时间增强。
+colInc|预计殖民地收入
+co_col|该国已是你的殖民地。
+colRes|反抗{s}
+colRelease|🔓 释放
+colTitle|⛓️ 殖民地
+colRepL|殖民名声
+colRelT|🔓 释放{n}
+colRelC1|殖民地收入终止
+colRelC2|世界对你的看法略有好转
+ordCol|⛓️ 目标为殖民：不夺取领土，该国每月缴纳贡金
+colRepWarn|🌍 所有国家对你的看法变差（-8），结盟概率下降，遇袭风险上升
+colOfYou|⛓️ 你的殖民地 · 反抗{s}
+L_colony|⛓️ {n}现在是你的殖民地：其收入的22%将流向你。世界作出反应。
+L_colRevolt|🔥 你的殖民地{n}揭竿而起，宣布独立！它正与你交战。
+L_colFree|🔓 你释放了殖民地{n}。
+inc_col|⛓️ 殖民地收入
+cost_col|⛓️ 殖民贡金
+atkModeLbl|进攻路线
+mode_land|🛡️ 陆路
+mode_sea|🌊 海路
+mode_both|⚔️ 陆海并进
+bothNote|钳形攻势：60%部队走陆路，40%走海路；两线施压可增加12%战力。
+portBonus|港口网络与舰队加成
+navalTagBoth|⚔️ 陆+海
+colTag|⛓️ 殖民
+L_allyDump|💔 {n}受够了你没完没了的援助请求，解除了联盟。其他国家也对你心存戒备。
+reqStrain|联盟紧张度
+ledTitle|📒 月度收支历史
+ledStart|月初国库
+ledEnd|月末国库
+ledInc|经常性收入
+ledCost|经常性支出
+ledOne|一次性交易
+ledOth|事件及其他
+ledNone|还没有结束的月份。第一个月结束后会显示在这里。
+one_proj|🏗️ 项目建设
+one_inv|📈 行业投资
+one_recruit|🪖 征兵
+one_modern|⭐ 现代化
+one_eq|🏭 装备
+one_port|⚓ 港口
+one_cg|🚤 海岸警卫队
+one_fleet|🚢 舰队
+one_ammo|💥 弹药
+one_media|📣 宣传活动
+one_gift|🎁 礼物
+one_aid|🚚 送出的援助
+one_aidIn|🤝 收到的援助
+one_mob|🛡️ 动员
+one_print|💵 印钞
+one_market|🪙 矿产交易
+one_bond|🏦 债券
+one_loan|🏛️ 贷款（世行/IMF）
+one_war|⚔️ 出征、战利品、防御
+one_event|📰 事件
+one_peace|🕊️ 和平款项
+one_deploy|🪖 部队运输
+tut_b_cbr|["🏦 政策利率","央行利率每月最多调整1个百分点。<br>▲ 高利率可降低通胀、吸引外资，并让退休者满意。<br>▼ 但会拖慢经济、推高债务成本，并激怒工人和年轻人。"]
+tut_a_dep|["🗺️ 部署","拥有多个地区时，可以把部队分散到各地。驻扎部队以全部战力守卫所在地区，但不能出征。<br>▼ 在被征服地区留兵太少，就容易遭受攻击。军事基地可让你随意驻军。"]
+musicOn|背景音乐
+musicNone|尚未添加音乐
+fac_sol|太阳能电站
+fac_wnd|风电场
+fac_hyd|水电站
+fac_nuc|核电站
+pwTitle|⚡ 发电站
+pwOut|电站发电量（占需求比例）
+pwMine|你的电站
+pwNew|新电站
+pwBuild|建造
+pwPer|每级能源+{s}
+pbLine|约{x}个月回本
+cost_pwr|⚡ 电站维护
+catRuleP|每月只能进行1项电站操作：新建一座或升级一座。
+fupC3_sol|发电量增加：能源进口减少或出口增加
+fupC3_wnd|发电量增加：能源进口减少或出口增加
+fupC3_hyd|发电量增加：能源进口减少或出口增加
+fupC3_nuc|发电量大幅增加
+pwNote|发电站可满足部分能源需求：进口账单下降，独立度上升；发电超过需求时，余量用于出口。太阳能在赤道附近效果最好，风电适合沿海。水电需要河流和肥沃土地；核电昂贵且建设慢，但发电量大。所有电站长期都能回本，只是速度不同。
+themeLbl|🎨 颜色主题
+th_blue|蓝色
+th_red|红色
+th_green|绿色
+th_brown|棕色
+lgQEffL|对海运出口和港口收入的影响
+dseg_logi|🚢 物流
+dseg_res|🌾 资源
+dseg_proj|🏗️ 项目
+aseg_ordu|🪖 军队
+aseg_us|🏯 基地
+aseg_sefer|🎯 出征
+fac_port|港口
+fac_apt|机场
+fac_lnd|陆军基地
+fac_nav|海军基地
+fac_afb|空军基地
+u_ship|商船
+u_cargo|货机
+u_war|军舰
+u_jet|战斗机
+fq_buildN|⏳ 建设中：{x}个月
+fq_upN|⏳ {x}级：{y}个月
+fq_build|建设中
+fq_up|升级中
+fq_maxlv|最高等级
+fq_month|本月已使用
+fq_unit|该设施本月已操作过
+fq_full|容量已满
+fq_max|该地区已达上限
+fq_noRoom|没有地区有空间建造新设施。
+lvTo|{x}级
+catDone|本月 ✓
+catFree|本月可操作1次
+catRule|每类每月只能操作1次：新建一个设施或升级一个设施。
+unitRule|每个设施每月可进行1次单位操作：新增一个单位或升级一个单位。
+inc_xl|🚚 陆路出口
+inc_xs|🚢 海运出口
+inc_xa|✈️ 空运出口
+cost_bases|🏯 军事基地
+one_fac|🏗️ 设施（港口、机场、基地）
+one_units|🚢 船只与飞机
+one_trucks|🚚 卡车
+lgTitle|📦 出口
+lgSeaAvg|在海上船只的平均值
+lgPot|出口潜力
+lgPortQ|港口质量
+lgNote|你无法自己运输的货物，通过外国承运商以其潜力的55%出售。卡车、船只和货机可扩大出口；与盟友和贸易协定伙伴的贸易收益更高。
+lgPorts|⚓ 港口
+lgPortNote|海岸线越长，可建港口越多。港口等级提高船只容量。港口还带来服务和关税收入；优良港口（地中海、北海、东亚）收入更高。
+lgShips|🚢 商船
+atSea|在海上
+autoShip|自动航线
+autoShipOn|空闲船只会自动走最赚钱的航线
+autoShipOff|由你为每艘船选择航线
+voyLeft|{x}个月后返回
+shipIdle|⚓ 在港等待
+routePick|选择航线
+noShips|还没有商船。在你的港口购买一艘。
+shipNote|船只出航后在返航时带回收入：近处国家3个月，中距离6个月，远处12个月。远方市场每月收益略高。可同时向盟友派4艘、向贸易协定伙伴派3艘、向其他国家派1艘。
+lgLandlocked|你没有海岸线。海上贸易需要沿海地区。
+lgAir|🛫 机场
+noAptYet|你还没有机场。
+lgTourB|旅游提振
+lgAirNote|机场比港口更贵。每级提高货机容量和旅游收入。货机每月都有收入；货机等级越高载量越大。
+lgTrucks|🚚 卡车
+trkRoom|本月最多可购买{x}辆卡车
+noLandNb|你没有陆上邻国（或与所有邻国交战/被禁运），所以卡车无法出口。
+trkNote|卡车只能向陆上邻国出口；不需要港口或机场，但运量小。卡车上限随陆上邻国数量以及公路/铁路项目而增加。
+fupTitle|⬆ {v} · {r}：{x}级
+fupC2|建设：{x}个月
+fupC3_port|更多船只容量和港口收入
+fupC3_apt|更多货机容量和旅游收入
+fupC3_lnd|可驻扎更多部队，地区防御更强
+fupC3_nav|更多军舰容量
+fupC3_afb|更多战斗机容量
+fupDone|⬆ {v}开始升级
+ubuyTitle|+ {v}
+ubuyC_ship|执行贸易航行，增加海运出口
+ubuyC_cargo|每月带来空运出口收入
+ubuyC_war|增强海军实力：海上进攻、防御和封锁
+ubuyC_jet|增强空中力量：进攻和防御倍率
+ubuyDone|+ 已购买{v}
+uupTitle|⬆ {v}：{x}级
+uupC_cargo|载得更多，赚得更多
+uupC_war|在舰队中更强
+uupC_jet|增加更多空中力量
+uupDone|⬆ {v}已升级
+fnewTitle|+ 新建{v} · {r}
+fnewC_port|商船容量和港口收入
+fnewC_apt|货机容量和旅游收入
+fnewC_lnd|驻军容量和地区防御
+fnewC_nav|军舰容量；可进行海上进攻
+fnewC_afb|战斗机容量
+fnewDone|+ {v}已开工：{r}
+trkTitle|+{x}辆卡车
+trkC2|对陆上邻国出口增加
+trkC3|本月最多{x}辆卡车
+trkDone|+已购买{x}辆卡车
+routeTitle|🚢 选择航线

@@ -1,0 +1,237 @@
+reqNote|Tu ne peux demander de l'aide à chaque allié qu'une fois par an. Les demandes importantes et fréquentes usent la relation ; si tu demandes trop, ton allié peut rompre l'alliance et les futures offres d'alliance seront accueillies froidement.
+reqNone|Cet allié n'a rien de ce type à céder pour le moment.
+reqCd|Tu pourras redemander dans {x} mois.
+L_reqOkM|🤝 {n} a accepté : {m} envoyés.
+L_reqOkT|🤝 {n} a accepté : {x} soldats envoyés.
+L_reqOkR|🤝 {n} a accepté : {v} tonnes de {g} envoyées.
+L_reqNo|✋ {n} a refusé ta demande d'aide.
+modeLbl|Mode de jeu
+mode_bal|⚖️ Équilibré
+mode_real|🌍 Réaliste
+mode_bal_d|Tous les pays ont la même difficulté : économie, armée et trésor sont adaptés à la taille de chaque pays.
+mode_real_d|Populations réelles, armées réelles et réserves d'or réelles. Certains pays démarrent riches et en sécurité, d'autres endettés et menacés. La difficulté de chaque pays s'affiche au moment du choix.
+tut_finance|["🏦 Finances","Vois d'où vient ton argent et où il va. Revenus : impôts, agriculture, tourisme et exportations. Dépenses : salaires, armée, administration, entretien et intérêts. Chaque ligne indique son montant mensuel et sa part du total, et ta plus grosse dépense est affichée en haut."]
+tut_inv|["📈 Investissements économiques","▲ Investir dans l'agriculture, le tourisme et l'export augmente durablement les revenus du secteur de 25% par niveau. La carte indique en combien de mois c'est rentabilisé.<br>▼ Chaque niveau coûte plus que le précédent. Si tu perds de l'argent, équilibre d'abord les dépenses, puis investis."]
+tabDev|Développement
+pjCount|{x} projets
+commTitle|📦 Cours des matières premières
+verLbl|Version {v}
+pj_irr|Canaux d'irrigation
+pj_mech|Machines agricoles
+pj_green|Serres
+pj_fdind|Industrie agroalimentaire
+pj_fish|Flotte de pêche
+pj_solar|Parc solaire et éolien
+pj_hydro|Barrage et centrale hydroélectrique
+pj_nuke|Centrale nucléaire
+pj_hosp|Réseau hospitalier
+pj_vacc|Programme de vaccination
+pj_insur|Assurance maladie universelle
+pj_school|Construction d'écoles
+pj_univ|Université
+pj_voc|Lycée professionnel
+pj_road|Réseau autoroutier
+pj_rail|Chemin de fer
+pj_grid|Réseau électrique
+pj_house|Logements sociaux
+pj_urban|Rénovation urbaine
+pj_arms|Usine d'armement
+pj_ammo|Usine de munitions
+pj_lab|Centre de R&D défense
+pj_garr|Garnison et avant-postes
+pc_agri|Agriculture
+pc_sea|Mer
+pc_en|Énergie
+pc_hlt|Santé
+pc_edu|Éducation
+pc_inf|Infrastructures
+pc_hou|Logement
+pc_def|Défense
+pc_ctl|Contrôle
+ef_prod|Production +{s}
+ef_agri|Revenus agricoles +{s}
+ef_food|Nourriture +{s}
+ef_en|Énergie +{s}
+ef_enr|Énergie +{s}
+ef_rp|Recherche +{v}/mois
+ef_ind|Niveau industriel +1
+ef_ammo|Munitions +{v}/mois
+ef_ctrl|Contrôle +{s}
+ef_def|Défense +{s}
+ef_dev|Le développement progresse
+ef_grow|Croissance démographique
+ef_plague|Résistance aux épidémies
+ef_fdi|Attire les investisseurs
+rq_dev|Pas assez développé
+rq_coast|Nécessite une côte
+rq_port|Nécessite d'abord un port
+rq_river|Aucun fleuve adapté
+rq_rp|Nécessite 60 points de recherche
+rq_univ|Construis d'abord une université
+rq_conq|Régions conquises uniquement
+rq_auto|Inutile dans les régions autonomes
+rq_own|Ce n'est pas ta région
+rq_have|Déjà construit
+rq_one|Limité par pays
+rq_occ|Impossible dans une région occupée
+pjTitle|🏗️ Investissements
+pjNote|Les projets fonctionnent après la construction et leur effet monte progressivement. L'entretien est payé chaque mois.
+pjMonths|⏱ {x} m
+pjPay|rentabilisé ~{x} m
+pjBuilding|🚧 En construction : {x} m
+pjRamp|✓ En service · effet {s}
+pjAsk|{i} {v} > {r}
+pjC1|Coûte {m}
+pjC2|Construction {x} m, plein effet après {y} m
+pjC3|Entretien mensuel {m}
+pjC4|Rendement estimé ~{m}/mois
+pjStarted|{i} {v} : construction lancée
+pjNone|Aucun projet adapté dans cette catégorie.
+pjHere|Projets dans cette région
+foodTitle|🌾 Sécurité alimentaire
+foodProd|Production du mois
+foodCons|Consommation mensuelle
+foodStock|Stock
+foodMonths|{v} mois
+foodEx|Exportations
+foodIm|Importations
+foodTarget|Objectif de stock
+foodTargetD|Un objectif plus élevé protège de la famine et des blocus, mais le remplir demande des importations. Un objectif plus bas vend les surplus.
+foodSeason|Saison
+seasonHi|🌾 Saison des récoltes
+seasonLo|❄️ Hiver : faible production
+seasonMid|🌱 Saison normale
+foodOk|✅ Sécurité alimentaire assurée
+foodWarn|⚠️ Le stock s'épuise
+foodBad|🚨 FAMINE
+foodPx|Prix mondial de la nourriture
+selfSuf|Autosuffisance
+monthsU|m
+enTitle|⚡ Énergie
+enInd|Indépendance énergétique
+enImp|Facture d'importation
+enExp|Revenus d'exportation
+enShortS|🚨 Pénurie d'énergie : la production baisse
+oilPx|Prix mondial du pétrole
+enNote|Tout déficit est importé au prix mondial du pétrole. Les centrales réduisent la dépendance ; les surplus sont exportés.
+rpTitle|🔬 Recherche
+rpPts|Points de recherche
+rpBonus|Bonus technologique
+rpNote|Les universités et centres de R&D produisent de la recherche. La technologie renforce l'attaque et la défense ; 60 points débloquent les centrales nucléaires.
+portEcoTitle|⚓ Ports et commerce
+portLv|Niveau {x}
+portUpBtn|Niv. {x} · {m}
+portUping|🚧 Niveau {x} : {y} m
+portInc|Recettes douanières + transit
+fleet|🚢 Flotte marchande
+fleetNote|Sans flotte, seuls 40% de la capacité du port sont utilisés. Chaque niveau de port nécessite 1 navire.
+fleetBuy|Acheter un navire · {m}
+fleetUse|Capacité utilisée
+straitInc|Transit par le détroit
+blkWarn|🚨 BLOCUS : une flotte ennemie coupe ton commerce maritime
+taCount|Accords commerciaux
+noPortYet|Tu n'as pas encore de port marchand.
+portUpTitle|⚓ Port de {r} > niveau {x}
+portUpC1|Coûte {m}
+portUpC2|Prend {x} mois
+portUpC3|Les recettes douanières augmentent (niveau 2 : ×2,2 · niveau 3 : ×3,6)
+portUpC4|Chaque niveau nécessite un navire de plus et ajoute de l'entretien
+fleetTitle|🚢 Nouveau navire marchand
+fleetC1|Coûte {m}
+fleetC2|L'utilisation du port augmente
+fleetC3|Entretien mensuel {m}
+fleetC4|Les navires peuvent être perdus en bataille navale
+sugTitle|💡 Investissements suggérés
+sugNote|Les projets les plus vite rentabilisés. Tu peux aussi toucher une région pour y construire.
+pjActive|🚧 Projets en cours
+pjDoneList|✓ Projets terminés
+pjNoneYet|Aucun projet pour l'instant.
+debtTitle|🏦 Dette et notation
+ratingLbl|Note de crédit
+debtStock|Dette obligataire
+debtRate|Taux moyen
+mktRateL|Taux de la nouvelle dette
+worldRate|Taux mondial
+debtServ|Intérêts mensuels
+bondLim|Plafond d'emprunt
+issue|Émettre des obligations
+repay|Rembourser
+issueTitle|🏦 Émission obligataire
+issueC1|Trésor +{m}
+issueC2|Taux annuel {s} · mensuel {m}
+issueC3|Le ratio dette/revenus monte, ta note peut baisser
+repayTitle|🏦 Remboursement de la dette
+repayC1|Coûte {m}
+repayC2|Les intérêts mensuels baissent de {m}
+repayC3|Ta note s'améliore
+ratingNote|La note dépend du ratio dette/revenus, du déficit, de l'inflation, des guerres, du développement et de l'historique de paiement. Une mauvaise note renchérit la nouvelle dette et le découvert.
+defaulted|🚨 DÉFAUT : plus d'accès aux marchés
+wbTitle|🏛️ Prêt de développement de la Banque mondiale
+wbNote|3 mois de revenus à 1,5% par an, remboursés sur 60 mois. Condition : éducation ≥ 100% et protection sociale ≥ 90%. En cas de manquement, le prêt devient une dette au taux du marché.
+wbBtn|Demander · +{m}
+wbNo|Pays en développement uniquement (note ≥ CCC, tous les 24 mois)
+wbActive|Actif · reste {m} · condition {v}
+imfTitle|🆘 Prêt de crise du FMI
+imfNote|4 mois de revenus à 3% par an, remboursés sur 36 mois. Austérité : protection sociale et retraites à 90% maximum, administration à 110% maximum. Travailleurs et retraités mécontents pendant 6 mois.
+imfBtn|Demander · +{m}
+imfNo|Seulement avec un trésor négatif ou une note B ou inférieure
+imfActive|Actif · reste {m} · austérité en cours
+condOk|respectée ✓
+condBad|non respectée ⚠️
+wbAsk|🏛️ Prêt de la Banque mondiale
+wbC1|Trésor +{m}
+wbC2|Mensualité ~{m} pendant 60 mois
+wbC3|L'éducation ne peut pas passer sous 100%, ni la protection sociale sous 90%
+imfAsk|🆘 Accord avec le FMI
+imfC1|Trésor +{m}
+imfC2|Mensualité ~{m} pendant 36 mois
+imfC3|Austérité : protection sociale et retraites à 90% maximum
+imfC4|👷👴 Travailleurs et retraités mécontents pendant 6 mois
+fdiL|Investissements étrangers (production)
+fdiNote|La stabilité, la note, l'éducation et les infrastructures attirent les investissements étrangers. La guerre et les crises font fuir les investisseurs.
+revMix|Structure des revenus
+imfCapNote|Condition du FMI : au maximum {s}
+inc_port|⚓ Ports et transit
+inc_food|🌾 Exportations alimentaires
+inc_energy|🛢️ Exportations d'énergie
+inc_arms|🏭 Exportations d'armes
+inc_trib|👑 Tribut des satellites
+cost_food|🌾 Importations alimentaires
+cost_energy|🛢️ Importations d'énergie
+cost_proj|🏗️ Entretien des projets
+cost_debt|🏦 Intérêts obligataires
+cost_loan|🏛️ Échéances de prêts
+cost_fleet|🚚 Entretien des véhicules (camions, navires, avions)
+cost_integ|🤝 Intégration
+cost_trib|👑 Tribut
+ammoTitle|💥 Munitions
+ammoStock|Stock
+ammoNote|Chaque bataille consomme des munitions. Sous 1 unité, l'attaque et la défense tombent jusqu'à 55%. Une usine de munitions augmente la production et la capacité.
+ammoBuy|Acheter 1 unité · {m}
+ammoTitleC|💥 Achat de munitions
+ammoC1|Coûte {m}
+ammoC2|Stock +1 (max {x})
+ammoLowW|⚠️ Munitions critiques : puissance ×{v}
+ammoProd|Production mensuelle
+indLine|Niveau de l'industrie de défense
+indNote|Les usines d'armement réduisent le coût des équipements (-6% par niveau), rapportent des exportations d'armes et réduisent la surtaxe d'importation en temps de guerre.
+warSur|⚠️ Surtaxe d'importation de guerre : équipement +{x}%
+garrLine|Troupes immobilisées en garnison
+lootLbl|💰 Butin
+lootOn|Prendre une part de leur trésor, contrôle de départ 25%
+lootOff|Pas de pillage : contrôle de départ 45%, moins de rancune
+occTitle|🏳️ Statut de la région
+occ0|Occupation militaire
+occ1|Administration militaire
+occ2|Région autonome
+occHarv|Prélèvement fiscal
+occGarr|Garnison nécessaire
+occNote|Occupation > administration militaire (garnison ou contrôle ≥ 55%) > autonomie ou intégration. Une région intégrée t'appartient pleinement.
+autoBtn|🕊️ Autonomie
+integBtn|🤝 Intégrer
+satBtn|👑 Satellite
+autoTitle|🕊️ Autonomie pour {r}
+autoC1|Le risque de révolte disparaît presque, le contrôle monte à 85%
+autoC2|Prélèvement fiscal 60%, pas de garnison
+autoC3|La défense de la région s'affaiblit (×0,6)
+integTitle|🤝 Intégrer {r}

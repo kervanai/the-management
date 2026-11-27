@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Management · Logo atölyesi</title>
+<!-- Oyundaki harita ve açılış ekranının yazı tipiyle (Gelasio ≈ Georgia) logo üretir. Bu dosyayı tarayıcıda aç, ayarları değiştir, PNG/SVG indir. -->
+<script src="../../src/data/map.js"></script>
+<script src="font-data.js"></script>
+<style>
+ body{margin:0;background:#0b1626;color:#ebe7df;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+ header{padding:18px 20px 6px}h1{margin:0;font-size:20px}p{color:#98a4b7;margin:6px 0}
+ .ctl{display:flex;flex-wrap:wrap;gap:12px;padding:8px 20px 14px;align-items:center}
+ .ctl label{display:flex;gap:6px;align-items:center;font-size:13px;color:#98a4b7}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:0 20px 30px}
+ .v{background:#112038;border:1px solid #263a5a;border-radius:16px;padding:12px}
+ .v h3{margin:0 0 8px;font-size:14px}.v .prev{width:100%;aspect-ratio:1;border-radius:22%;overflow:hidden;background:#000}
+ .v.wide .prev{aspect-ratio:3/1;border-radius:12px;background:repeating-conic-gradient(#1a2a44 0 25%,#13213a 0 50%) 0 0/24px 24px}
+ .v .prev svg{width:100%;height:100%;display:block}
+ .small{display:flex;gap:10px;align-items:end;margin-top:10px}.small div{border-radius:22%;overflow:hidden}
+ button{background:#356aa8;border:1px solid #4a82c4;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+ .btns{display:flex;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>The Management · Logo atölyesi</h1>
+<p>Arka planda oyunun dünya haritası, önünde açılış ekranındaki "The Management" yazısı. Renkleri değiştir, beğendiğini indir. Uygulama ikonu için 1024×1024 PNG (köşeleri iOS kendisi yuvarlar).</p></header>
+<div class="ctl">
+ <label>Zemin <input type="color" id="c1" value="#1d3459"> <input type="color" id="c2" value="#060c16"></label>
+ <label>Harita <input type="color" id="cm" value="#9db4d3"> <input type="range" id="om" min="0.05" max="0.8" step="0.01" value="0.28"></label>
+ <label>Yazı <input type="color" id="ct" value="#d5dae2"></label>
+ <label>Haritanın merkezi <input type="range" id="mx" min="300" max="1300" step="10" value="820"></label>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const FONT=`@font-face{font-family:G;src:url(data:font/ttf;base64,${FONT_B64}) format("truetype");font-weight:400 700}`;
+const $=s=>document.querySelector(s);
+const mapPaths=MAP.map(m=>m.d).join('');
+function bg(o,W,H){return `<defs><radialGradient id="g" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${o.c1}"/><stop offset="1" stop-color="${o.c2}"/></radialGradient>
+ <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${W/80}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>${FONT}</style></defs><rect width="${W}" height="${H}" fill="url(#g)"/>`;}
+function world(o,W,H,scale,cx,cy){const s=scale;return `<g transform="translate(${W/2-o.mx*s},${cy-410*s}) scale(${s})" fill="${o.cm}" fill-opacity="${o.om}"><path d="${mapPaths}"/></g>`;}
+function title(o,W,y,size,glow){return `<g font-family="G" text-anchor="middle" fill="${o.ct}" ${glow?'filter="url(#glow)"':''}>
+ <text x="${W/2}" y="${y-size*0.78}" font-size="${size*0.3}" font-weight="600" letter-spacing="${size*0.18}" dx="${size*0.09}">THE</text>
+ <text x="${W/2}" y="${y}" font-size="${size}" font-weight="700" textLength="${Math.min(W*0.86,size*5.6)}" lengthAdjust="spacingAndGlyphs">Management</text></g>`;}
+const VARIANTS={
+ klasik:{t:'1 · Klasik (açılış ekranı gibi)',W:1024,H:1024,svg:o=>`${bg(o,1024,1024)}${world(o,1024,1024,1.25,0,512)}${title(o,1024,600,168,true)}`},
+ kure:{t:'2 · Küre içinde harita',W:1024,H:1024,svg:o=>`${bg(o,1024,1024)}<defs><clipPath id="c"><circle cx="512" cy="470" r="380"/></clipPath><radialGradient id="sh" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+   <circle cx="512" cy="470" r="384" fill="none" stroke="${o.cm}" stroke-opacity=".35" stroke-width="3"/><g clip-path="url(#c)">${world({...o,om:Math.min(0.9,o.om*1.8)},1024,1024,1.0,0,470)}<circle cx="512" cy="470" r="380" fill="url(#sh)"/></g>${title(o,1024,760,150,true)}`},
+ monogram:{t:'3 · Monogram (küçük boyutta en okunaklı)',W:1024,H:1024,svg:o=>`${bg(o,1024,1024)}${world(o,1024,1024,1.25,0,512)}<g font-family="G" text-anchor="middle" fill="${o.ct}" filter="url(#glow)">
+   <text x="512" y="300" font-size="92" font-weight="600" letter-spacing="58" dx="29">THE</text><text x="512" y="820" font-size="620" font-weight="700">M</text></g>`},
+ yazi:{t:'4 · Yazı logosu (şeffaf, açılış ekranı ve mağaza görselleri için)',W:2400,H:800,wide:true,svg:o=>`<defs><style>${FONT}</style></defs>${title(o,2400,560,300,false)}`},
+};
+function opts(){return {c1:$('#c1').value,c2:$('#c2').value,cm:$('#cm').value,om:+$('#om').value,ct:$('#ct').value,mx:+$('#mx').value};}
+function svgOf(k){const V=VARIANTS[k];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${V.W} ${V.H}" width="${V.W}" height="${V.H}">${V.svg(opts())}</svg>`;}
+function render(){
+  $('#grid').innerHTML=Object.entries(VARIANTS).map(([k,V])=>`<div class="v ${V.wide?'wide':''}"><h3>${V.t}</h3><div class="prev">${svgOf(k)}</div>
+   ${V.wide?'':`<div class="small">${[180,120,60,40].map(z=>`<div style="width:${z/2}px;height:${z/2}px">${svgOf(k)}</div>`).join('')}<span style="font-size:12px;color:#98a4b7">ana ekran boyutları</span></div>`}
+   <div class="btns"><button data-png="${k}">PNG indir</button><button data-svg="${k}">SVG indir</button></div></div>`).join('');
+  document.querySelectorAll('.small svg').forEach(s=>{s.removeAttribute('width');s.removeAttribute('height');s.style.width='100%';s.style.height='100%';});
+  document.querySelectorAll('[data-svg]').forEach(b=>b.onclick=()=>dl(new Blob([svgOf(b.dataset.svg)],{type:'image/svg+xml'}),`the-management-${b.dataset.svg}.svg`));
+  document.querySelectorAll('[data-png]').forEach(b=>b.onclick=()=>png(b.dataset.png));
+}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function png(k){const V=VARIANTS[k],img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=V.W;c.height=V.H;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>dl(b,`the-management-${k}.png`),'image/png');};
+  img.src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svgOf(k))));}
+document.querySelectorAll('.ctl input').forEach(i=>i.oninput=render);
+render();
+</script>
+</body>
+</html>

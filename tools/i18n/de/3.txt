@@ -1,0 +1,237 @@
+reqNote|Du kannst jeden Verbündeten nur einmal im Jahr um Hilfe bitten. Große und häufige Bitten belasten die Beziehung; verlangst du zu viel, kann dein Verbündeter das Bündnis beenden, und künftige Bündnisangebote werden kühl aufgenommen.
+reqNone|Dieser Verbündete hat davon gerade nichts übrig.
+reqCd|Du kannst in {x} Monaten erneut fragen.
+L_reqOkM|🤝 {n} hat zugestimmt: {m} Geld gesendet.
+L_reqOkT|🤝 {n} hat zugestimmt: {x} Soldaten gesendet.
+L_reqOkR|🤝 {n} hat zugestimmt: {v} Tonnen {g} gesendet.
+L_reqNo|✋ {n} hat deine Bitte um Hilfe abgelehnt.
+modeLbl|Spielmodus
+mode_bal|⚖️ Ausgewogen
+mode_real|🌍 Realistisch
+mode_bal_d|Jedes Land ist gleich schwer: Wirtschaft, Armee und Kasse sind an die Größe jedes Landes angepasst.
+mode_real_d|Echte Bevölkerungen, echte Armeen und echte Goldreserven. Manche Länder starten reich und sicher, andere verschuldet und bedroht. Die Schwierigkeit jedes Landes wird bei der Wahl angezeigt.
+tut_finance|["🏦 Finanzen","Sieh, woher dein Geld kommt und wohin es geht. Einnahmen: Steuern, Landwirtschaft, Tourismus und Export. Ausgaben: Gehälter, Armee, Verwaltung, Unterhalt und Zinsen. Jede Zeile zeigt ihren Monatsbetrag und Anteil, und deine größte Ausgabe steht oben."]
+tut_inv|["📈 Wirtschaftsinvestitionen","▲ Investitionen in Landwirtschaft, Tourismus und Export erhöhen die Einnahmen des Sektors dauerhaft um 25% pro Stufe. Die Karte zeigt, nach wie vielen Monaten sie sich amortisieren.<br>▼ Jede Stufe kostet mehr als die vorige. Verlierst du Geld, gleiche zuerst die Ausgaben aus und investiere dann."]
+tabDev|Ausbau
+pjCount|{x} Projekte
+commTitle|📦 Rohstoffpreise
+verLbl|Version {v}
+pj_irr|Bewässerungskanäle
+pj_mech|Landmaschinen
+pj_green|Gewächshäuser
+pj_fdind|Lebensmittelindustrie
+pj_fish|Fischereiflotte
+pj_solar|Solar- & Windpark
+pj_hydro|Staudamm & Wasserkraftwerk
+pj_nuke|Kernkraftwerk
+pj_hosp|Kliniknetz
+pj_vacc|Impfprogramm
+pj_insur|Allgemeine Krankenversicherung
+pj_school|Schulbau
+pj_univ|Universität
+pj_voc|Berufsschule
+pj_road|Autobahnnetz
+pj_rail|Eisenbahn
+pj_grid|Stromnetz
+pj_house|Sozialwohnungen
+pj_urban|Stadterneuerung
+pj_arms|Rüstungsfabrik
+pj_ammo|Munitionsfabrik
+pj_lab|Rüstungsforschungszentrum
+pj_garr|Garnison & Außenposten
+pc_agri|Landwirtschaft
+pc_sea|Meer
+pc_en|Energie
+pc_hlt|Gesundheit
+pc_edu|Bildung
+pc_inf|Infrastruktur
+pc_hou|Wohnen
+pc_def|Verteidigung
+pc_ctl|Kontrolle
+ef_prod|Produktion +{s}
+ef_agri|Agrareinnahmen +{s}
+ef_food|Nahrung +{s}
+ef_en|Energie +{s}
+ef_enr|Energie +{s}
+ef_rp|Forschung +{v}/Mon.
+ef_ind|Industriestufe +1
+ef_ammo|Munition +{v}/Mon.
+ef_ctrl|Kontrolle +{s}
+ef_def|Verteidigung +{s}
+ef_dev|Entwicklung wächst
+ef_grow|Bevölkerungswachstum
+ef_plague|Seuchenresistenz
+ef_fdi|Zieht Investoren an
+rq_dev|Nicht entwickelt genug
+rq_coast|Braucht eine Küste
+rq_port|Braucht zuerst einen Hafen
+rq_river|Kein geeigneter Fluss
+rq_rp|Braucht 60 Forschungspunkte
+rq_univ|Baue zuerst eine Universität
+rq_conq|Nur in eroberten Regionen
+rq_auto|In autonomen Regionen nicht nötig
+rq_own|Nicht deine Region
+rq_have|Bereits gebaut
+rq_one|Pro Land begrenzt
+rq_occ|In einer besetzten Region nicht möglich
+pjTitle|🏗️ Investitionen
+pjNote|Projekte wirken nach dem Bau und ihre Wirkung steigt allmählich. Der Unterhalt wird jeden Monat bezahlt.
+pjMonths|⏱ {x} Mon.
+pjPay|amortisiert ~{x} Mon.
+pjBuilding|🚧 Im Bau: {x} Mon.
+pjRamp|✓ Aktiv · Wirkung {s}
+pjAsk|{i} {v} > {r}
+pjC1|Kostet {m}
+pjC2|Bau {x} Mon., volle Wirkung nach {y} Mon.
+pjC3|Monatlicher Unterhalt {m}
+pjC4|Geschätzter Ertrag ~{m}/Mon.
+pjStarted|{i} {v}: Bau begonnen
+pjNone|Kein passendes Projekt in dieser Kategorie.
+pjHere|Projekte in dieser Region
+foodTitle|🌾 Ernährungssicherheit
+foodProd|Produktion diesen Monat
+foodCons|Monatlicher Verbrauch
+foodStock|Vorrat
+foodMonths|{v} Monate
+foodEx|Exporte
+foodIm|Importe
+foodTarget|Vorratsziel
+foodTargetD|Ein höheres Ziel schützt vor Hunger und Blockaden, braucht aber Importe. Ein niedrigeres verkauft Überschüsse.
+foodSeason|Jahreszeit
+seasonHi|🌾 Erntezeit
+seasonLo|❄️ Winter: geringe Produktion
+seasonMid|🌱 Normale Saison
+foodOk|✅ Ernährung gesichert
+foodWarn|⚠️ Vorrat wird knapp
+foodBad|🚨 HUNGERSNOT
+foodPx|Weltmarktpreis Nahrung
+selfSuf|Selbstversorgung
+monthsU|Mon.
+enTitle|⚡ Energie
+enInd|Energieunabhängigkeit
+enImp|Importrechnung
+enExp|Exporteinnahmen
+enShortS|🚨 Energiemangel: Produktion sinkt
+oilPx|Weltölpreis
+enNote|Ein Defizit wird zum Weltölpreis importiert. Kraftwerke senken die Abhängigkeit; Überschüsse werden exportiert.
+rpTitle|🔬 Forschung
+rpPts|Forschungspunkte
+rpBonus|Technologiebonus
+rpNote|Universitäten und Forschungszentren erzeugen Forschung. Technologie stärkt Angriff und Verteidigung; 60 Punkte schalten Kernkraftwerke frei.
+portEcoTitle|⚓ Häfen & Handel
+portLv|Stufe {x}
+portUpBtn|St. {x} · {m}
+portUping|🚧 Stufe {x}: {y} Mon.
+portInc|Zoll- + Transiteinnahmen
+fleet|🚢 Handelsflotte
+fleetNote|Ohne Flotte werden nur 40% der Hafenkapazität genutzt. Jede Hafenstufe braucht 1 Schiff.
+fleetBuy|Schiff kaufen · {m}
+fleetUse|Kapazitätsauslastung
+straitInc|Meerengen-Transit
+blkWarn|🚨 BLOCKADE: dein Seehandel wird von einer feindlichen Flotte abgeschnitten
+taCount|Handelsabkommen
+noPortYet|Du hast noch keinen Handelshafen.
+portUpTitle|⚓ Hafen {r} > Stufe {x}
+portUpC1|Kostet {m}
+portUpC2|Dauert {x} Monate
+portUpC3|Zolleinnahmen steigen (Stufe 2: ×2,2 · Stufe 3: ×3,6)
+portUpC4|Jede Stufe braucht ein weiteres Schiff und erhöht den Unterhalt
+fleetTitle|🚢 Neues Handelsschiff
+fleetC1|Kostet {m}
+fleetC2|Hafenauslastung steigt
+fleetC3|Monatlicher Unterhalt {m}
+fleetC4|Schiffe können in Seeschlachten verloren gehen
+sugTitle|💡 Empfohlene Investitionen
+sugNote|Die am schnellsten rentablen Projekte. Du kannst auch eine Region antippen, um dort zu bauen.
+pjActive|🚧 Laufende Projekte
+pjDoneList|✓ Fertige Projekte
+pjNoneYet|Noch keine Projekte.
+debtTitle|🏦 Schulden & Bonität
+ratingLbl|Bonität
+debtStock|Anleiheschulden
+debtRate|Durchschnittszins
+mktRateL|Zins für neue Schulden
+worldRate|Weltzins
+debtServ|Monatliche Zinsen
+bondLim|Kreditlimit
+issue|Anleihen ausgeben
+repay|Tilgen
+issueTitle|🏦 Anleiheemission
+issueC1|Kasse +{m}
+issueC2|Jahreszins {s} · monatlich {m}
+issueC3|Schulden-Einnahmen-Quote steigt, deine Bonität kann sinken
+repayTitle|🏦 Schuldentilgung
+repayC1|Kostet {m}
+repayC2|Monatliche Zinsen sinken um {m}
+repayC3|Deine Bonität verbessert sich
+ratingNote|Die Bonität ergibt sich aus Schuldenquote, Defizit, Inflation, Kriegen, Entwicklung und Zahlungshistorie. Eine schlechte Bonität verteuert neue Schulden und Überziehung.
+defaulted|🚨 ZAHLUNGSAUSFALL: kein Marktzugang
+wbTitle|🏛️ Weltbank-Entwicklungskredit
+wbNote|3 Monatseinnahmen, 1,5% pro Jahr, Rückzahlung über 60 Monate. Bedingung: Bildung ≥ 100% und Arbeiterwohlfahrt ≥ 90%. Bei Verstoß wird der Kredit zu Schulden zu Marktzins.
+wbBtn|Beantragen · +{m}
+wbNo|Nur Entwicklungsländer (Bonität ≥ CCC, alle 24 Monate)
+wbActive|Aktiv · {m} offen · Bedingung {v}
+imfTitle|🆘 IWF-Krisenkredit
+imfNote|4 Monatseinnahmen, 3% pro Jahr, Rückzahlung über 36 Monate. Sparkurs: Arbeiterwohlfahrt und Renten höchstens 90%, Verwaltung höchstens 110%. Arbeiter und Rentner 6 Monate verärgert.
+imfBtn|Beantragen · +{m}
+imfNo|Nur bei negativer Kasse oder Bonität B oder schlechter
+imfActive|Aktiv · {m} offen · Sparkurs läuft
+condOk|erfüllt ✓
+condBad|verletzt ⚠️
+wbAsk|🏛️ Weltbank-Kredit
+wbC1|Kasse +{m}
+wbC2|Monatliche Rate ~{m} für 60 Monate
+wbC3|Bildung darf nicht unter 100%, Arbeiterwohlfahrt nicht unter 90% fallen
+imfAsk|🆘 IWF-Abkommen
+imfC1|Kasse +{m}
+imfC2|Monatliche Rate ~{m} für 36 Monate
+imfC3|Sparkurs: Arbeiterwohlfahrt und Renten höchstens 90%
+imfC4|👷👴 Arbeiter und Rentner 6 Monate verärgert
+fdiL|Auslandsinvestitionen (Produktion)
+fdiNote|Stabilität, Bonität, Bildung und Infrastruktur ziehen Auslandsinvestitionen an. Krieg und Krisen schrecken Investoren ab.
+revMix|Einnahmenmix
+imfCapNote|IWF-Bedingung: höchstens {s}
+inc_port|⚓ Häfen & Transit
+inc_food|🌾 Nahrungsexporte
+inc_energy|🛢️ Energieexporte
+inc_arms|🏭 Waffenexporte
+inc_trib|👑 Tribut von Vasallen
+cost_food|🌾 Nahrungsimporte
+cost_energy|🛢️ Energieimporte
+cost_proj|🏗️ Projektunterhalt
+cost_debt|🏦 Anleihezinsen
+cost_loan|🏛️ Kreditraten
+cost_fleet|🚚 Fahrzeugunterhalt (Lkw, Schiffe, Flugzeuge)
+cost_integ|🤝 Integration
+cost_trib|👑 Tribut
+ammoTitle|💥 Munition
+ammoStock|Vorrat
+ammoNote|Jede Schlacht verbraucht Munition. Unter 1 Einheit sinken Angriff und Verteidigung auf bis zu 55%. Eine Munitionsfabrik erhöht Produktion und Kapazität.
+ammoBuy|1 Einheit kaufen · {m}
+ammoTitleC|💥 Munitionskauf
+ammoC1|Kostet {m}
+ammoC2|Vorrat +1 (max. {x})
+ammoLowW|⚠️ Munition kritisch: Stärke ×{v}
+ammoProd|Monatliche Produktion
+indLine|Rüstungsindustrie-Stufe
+indNote|Rüstungsfabriken verbilligen Ausrüstung (-6% pro Stufe), bringen Waffenexporte und senken den Kriegsaufschlag auf Importe.
+warSur|⚠️ Kriegsaufschlag auf Importe: Ausrüstung +{x}%
+garrLine|In Garnisonen gebundene Truppen
+lootLbl|💰 Beute
+lootOn|Nimm einen Teil ihrer Kasse, Kontrolle startet bei 25%
+lootOff|Keine Plünderung: Kontrolle startet bei 45%, weniger Groll
+occTitle|🏳️ Status der Region
+occ0|Militärische Besatzung
+occ1|Militärverwaltung
+occ2|Autonome Region
+occHarv|Steuerertrag
+occGarr|Garnison nötig
+occNote|Besatzung > Militärverwaltung (Garnison oder Kontrolle ≥ 55%) > Autonomie oder Integration. Eine integrierte Region gehört vollständig dir.
+autoBtn|🕊️ Autonomie
+integBtn|🤝 Integrieren
+satBtn|👑 Vasall
+autoTitle|🕊️ Autonomie für {r}
+autoC1|Aufstandsrisiko verschwindet fast, Kontrolle steigt auf 85%
+autoC2|Steuerertrag 60%, keine Garnison nötig
+autoC3|Verteidigung der Region sinkt (×0,6)
+integTitle|🤝 {r} integrieren

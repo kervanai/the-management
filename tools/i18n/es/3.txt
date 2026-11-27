@@ -1,0 +1,237 @@
+reqNote|Solo puedes pedir ayuda a cada aliado una vez al año. Las peticiones grandes y frecuentes desgastan la relación; si pides demasiado, tu aliado puede romper la alianza y las futuras ofertas de alianza se recibirán con frialdad.
+reqNone|Este aliado no tiene nada de esto que ofrecer ahora mismo.
+reqCd|Podrás volver a pedir en {x} meses.
+L_reqOkM|🤝 {n} aceptó: envió {m} en dinero.
+L_reqOkT|🤝 {n} aceptó: envió {x} soldados.
+L_reqOkR|🤝 {n} aceptó: envió {v} toneladas de {g}.
+L_reqNo|✋ {n} rechazó tu petición de ayuda.
+modeLbl|Modo de juego
+mode_bal|⚖️ Equilibrado
+mode_real|🌍 Realista
+mode_bal_d|Todos los países tienen la misma dificultad: economía, ejército y tesoro se ajustan al tamaño de cada país.
+mode_real_d|Poblaciones reales, ejércitos reales y reservas de oro reales. Algunos países empiezan ricos y seguros; otros, endeudados y amenazados. La dificultad de cada país se muestra al elegirlo.
+tut_finance|["🏦 Finanzas","Mira de dónde viene tu dinero y adónde va. Ingresos: impuestos, agricultura, turismo y exportaciones. Gastos: salarios, ejército, administración, mantenimiento e intereses. Cada línea muestra su importe mensual y su peso en el total, y tu mayor gasto aparece arriba."]
+tut_inv|["📈 Inversiones económicas","▲ Invertir en agricultura, turismo y exportaciones aumenta de forma permanente los ingresos de ese sector un 25% por nivel. La tarjeta muestra en cuántos meses se amortiza.<br>▼ Cada nivel cuesta más que el anterior. Si pierdes dinero, equilibra primero los gastos y luego invierte."]
+tabDev|Desarrollo
+pjCount|{x} proyectos
+commTitle|📦 Precios de materias primas
+verLbl|Versión {v}
+pj_irr|Canales de riego
+pj_mech|Maquinaria agrícola
+pj_green|Invernaderos
+pj_fdind|Industria alimentaria
+pj_fish|Flota pesquera
+pj_solar|Parque solar y eólico
+pj_hydro|Presa y central hidroeléctrica
+pj_nuke|Central nuclear
+pj_hosp|Red hospitalaria
+pj_vacc|Programa de vacunación
+pj_insur|Seguro médico universal
+pj_school|Construcción de escuelas
+pj_univ|Universidad
+pj_voc|Escuela de formación profesional
+pj_road|Red de autopistas
+pj_rail|Ferrocarril
+pj_grid|Red eléctrica
+pj_house|Vivienda social
+pj_urban|Renovación urbana
+pj_arms|Fábrica de armas
+pj_ammo|Planta de munición
+pj_lab|Centro de I+D de defensa
+pj_garr|Guarnición y puestos
+pc_agri|Agricultura
+pc_sea|Mar
+pc_en|Energía
+pc_hlt|Salud
+pc_edu|Educación
+pc_inf|Infraestructura
+pc_hou|Vivienda
+pc_def|Defensa
+pc_ctl|Control
+ef_prod|Producción +{s}
+ef_agri|Ingresos agrícolas +{s}
+ef_food|Alimentos +{s}
+ef_en|Energía +{s}
+ef_enr|Energía +{s}
+ef_rp|Investigación +{v}/mes
+ef_ind|Nivel industrial +1
+ef_ammo|Munición +{v}/mes
+ef_ctrl|Control +{s}
+ef_def|Defensa +{s}
+ef_dev|Crece el desarrollo
+ef_grow|Crecimiento de la población
+ef_plague|Resistencia a epidemias
+ef_fdi|Atrae inversores
+rq_dev|Desarrollo insuficiente
+rq_coast|Necesita costa
+rq_port|Primero necesita un puerto
+rq_river|No hay un río adecuado
+rq_rp|Necesita 60 puntos de investigación
+rq_univ|Primero construye una universidad
+rq_conq|Solo en regiones conquistadas
+rq_auto|No es necesario en regiones autónomas
+rq_own|No es tu región
+rq_have|Ya construido
+rq_one|Limitado por país
+rq_occ|No es posible en una región ocupada
+pjTitle|🏗️ Inversiones
+pjNote|Los proyectos empiezan a funcionar tras la construcción y su efecto crece poco a poco. El mantenimiento se paga cada mes.
+pjMonths|⏱ {x} m
+pjPay|se amortiza ~{x} m
+pjBuilding|🚧 En construcción: {x} m
+pjRamp|✓ En marcha · efecto {s}
+pjAsk|{i} {v} > {r}
+pjC1|Cuesta {m}
+pjC2|Construcción {x} m, efecto completo tras {y} m
+pjC3|Mantenimiento mensual {m}
+pjC4|Rendimiento estimado ~{m}/mes
+pjStarted|{i} {v}: construcción iniciada
+pjNone|No hay ningún proyecto adecuado en esta categoría.
+pjHere|Proyectos en esta región
+foodTitle|🌾 Seguridad alimentaria
+foodProd|Producción de este mes
+foodCons|Consumo mensual
+foodStock|Reservas
+foodMonths|{v} meses
+foodEx|Exportaciones
+foodIm|Importaciones
+foodTarget|Objetivo de reservas
+foodTargetD|Un objetivo mayor protege del hambre y los bloqueos, pero llenarlo exige importar. Uno menor vende el excedente.
+foodSeason|Estación
+seasonHi|🌾 Temporada de cosecha
+seasonLo|❄️ Invierno: producción baja
+seasonMid|🌱 Temporada normal
+foodOk|✅ Seguridad alimentaria buena
+foodWarn|⚠️ Las reservas se agotan
+foodBad|🚨 HAMBRUNA
+foodPx|Precio mundial de los alimentos
+selfSuf|Autosuficiencia
+monthsU|m
+enTitle|⚡ Energía
+enInd|Independencia energética
+enImp|Factura de importación
+enExp|Ingresos por exportación
+enShortS|🚨 Escasez de energía: la producción cae
+oilPx|Precio mundial del petróleo
+enNote|Cualquier déficit se importa al precio mundial del petróleo. Las centrales reducen la dependencia; el excedente se exporta.
+rpTitle|🔬 Investigación
+rpPts|Puntos de investigación
+rpBonus|Bonificación tecnológica
+rpNote|Las universidades y los centros de I+D producen investigación. La tecnología mejora ataque y defensa; 60 puntos desbloquean las centrales nucleares.
+portEcoTitle|⚓ Puertos y comercio
+portLv|Nivel {x}
+portUpBtn|Niv. {x} · {m}
+portUping|🚧 Nivel {x}: {y} m
+portInc|Ingresos de aduanas + tránsito
+fleet|🚢 Flota mercante
+fleetNote|Sin flota solo se usa el 40% de la capacidad del puerto. Cada nivel de puerto necesita 1 barco.
+fleetBuy|Comprar barco · {m}
+fleetUse|Capacidad usada
+straitInc|Tránsito por el estrecho
+blkWarn|🚨 BLOQUEO: una armada enemiga corta tu comercio marítimo
+taCount|Acuerdos comerciales
+noPortYet|Aún no tienes puerto mercante.
+portUpTitle|⚓ Puerto de {r} > nivel {x}
+portUpC1|Cuesta {m}
+portUpC2|Tarda {x} meses
+portUpC3|Suben los ingresos aduaneros (nivel 2: ×2,2 · nivel 3: ×3,6)
+portUpC4|Cada nivel necesita un barco más y suma mantenimiento
+fleetTitle|🚢 Nuevo barco mercante
+fleetC1|Cuesta {m}
+fleetC2|Aumenta el uso de la capacidad del puerto
+fleetC3|Mantenimiento mensual {m}
+fleetC4|Los barcos pueden perderse en batallas navales
+sugTitle|💡 Inversiones sugeridas
+sugNote|Los proyectos que antes se amortizan. También puedes tocar una región para construir allí.
+pjActive|🚧 Proyectos en curso
+pjDoneList|✓ Proyectos terminados
+pjNoneYet|Aún no hay proyectos.
+debtTitle|🏦 Deuda y calificación
+ratingLbl|Calificación crediticia
+debtStock|Deuda en bonos
+debtRate|Tipo medio
+mktRateL|Tipo de la nueva deuda
+worldRate|Tipo mundial
+debtServ|Intereses mensuales
+bondLim|Límite de endeudamiento
+issue|Emitir bonos
+repay|Amortizar
+issueTitle|🏦 Emisión de bonos
+issueC1|Tesoro +{m}
+issueC2|Tipo anual {s} · mensual {m}
+issueC3|Sube la deuda sobre ingresos; tu calificación puede bajar
+repayTitle|🏦 Amortización de deuda
+repayC1|Cuesta {m}
+repayC2|Los intereses mensuales bajan {m}
+repayC3|Tu calificación mejora
+ratingNote|La calificación depende de la deuda sobre ingresos, el déficit, la inflación, las guerras, el desarrollo y el historial de pagos. Una mala calificación encarece la nueva deuda y los descubiertos.
+defaulted|🚨 IMPAGO: sin acceso a los mercados
+wbTitle|🏛️ Préstamo de desarrollo del Banco Mundial
+wbNote|3 meses de ingresos al 1,5% anual, a devolver en 60 meses. Condición: educación ≥ 100% y bienestar laboral ≥ 90%. Si la incumples, el préstamo pasa a deuda a tipo de mercado.
+wbBtn|Solicitar · +{m}
+wbNo|Solo países en desarrollo (calificación ≥ CCC, cada 24 meses)
+wbActive|Activo · quedan {m} · condición {v}
+imfTitle|🆘 Préstamo de crisis del FMI
+imfNote|4 meses de ingresos al 3% anual, a devolver en 36 meses. Austeridad: bienestar laboral y pensiones como máximo 90%, administración como máximo 110%. Trabajadores y jubilados enfadados durante 6 meses.
+imfBtn|Solicitar · +{m}
+imfNo|Solo con tesoro negativo o calificación B o inferior
+imfActive|Activo · quedan {m} · austeridad en curso
+condOk|cumplida ✓
+condBad|incumplida ⚠️
+wbAsk|🏛️ Préstamo del Banco Mundial
+wbC1|Tesoro +{m}
+wbC2|Cuota mensual ~{m} durante 60 meses
+wbC3|La educación no puede bajar del 100% ni el bienestar laboral del 90%
+imfAsk|🆘 Acuerdo con el FMI
+imfC1|Tesoro +{m}
+imfC2|Cuota mensual ~{m} durante 36 meses
+imfC3|Austeridad: bienestar laboral y pensiones como máximo 90%
+imfC4|👷👴 Trabajadores y jubilados enfadados durante 6 meses
+fdiL|Inversión extranjera (producción)
+fdiNote|La estabilidad, la calificación, la educación y la infraestructura atraen inversión extranjera. La guerra y las crisis espantan a los inversores.
+revMix|Composición de ingresos
+imfCapNote|Condición del FMI: como máximo {s}
+inc_port|⚓ Puertos y tránsito
+inc_food|🌾 Exportación de alimentos
+inc_energy|🛢️ Exportación de energía
+inc_arms|🏭 Exportación de armas
+inc_trib|👑 Tributo de satélites
+cost_food|🌾 Importación de alimentos
+cost_energy|🛢️ Importación de energía
+cost_proj|🏗️ Mantenimiento de proyectos
+cost_debt|🏦 Intereses de bonos
+cost_loan|🏛️ Cuotas de préstamos
+cost_fleet|🚚 Mantenimiento de vehículos (camiones, barcos, aviones)
+cost_integ|🤝 Integración
+cost_trib|👑 Tributo
+ammoTitle|💥 Munición
+ammoStock|Reservas
+ammoNote|Cada batalla gasta munición. Por debajo de 1 unidad, ataque y defensa caen hasta el 55%. Una planta de munición aumenta la producción y la capacidad.
+ammoBuy|Comprar 1 unidad · {m}
+ammoTitleC|💥 Compra de munición
+ammoC1|Cuesta {m}
+ammoC2|Reservas +1 (máx. {x})
+ammoLowW|⚠️ Munición crítica: poder ×{v}
+ammoProd|Producción mensual
+indLine|Nivel de la industria de defensa
+indNote|Las fábricas de armas abaratan el equipo (-6% por nivel), aportan ingresos por exportación de armas y reducen el recargo de importación en guerra.
+warSur|⚠️ Recargo de importación en guerra: equipo +{x}%
+garrLine|Tropas destinadas en guarniciones
+lootLbl|💰 Botín
+lootOn|Llévate parte de su tesoro; el control empieza en 25%
+lootOff|Sin saqueo: el control empieza en 45%, menos rencor
+occTitle|🏳️ Estado de la región
+occ0|Ocupación militar
+occ1|Administración militar
+occ2|Región autónoma
+occHarv|Recaudación fiscal
+occGarr|Guarnición necesaria
+occNote|Ocupación > administración militar (guarnición o control ≥ 55%) > autonomía o integración. Una región integrada pasa a ser totalmente tuya.
+autoBtn|🕊️ Autonomía
+integBtn|🤝 Integrar
+satBtn|👑 Satélite
+autoTitle|🕊️ Autonomía para {r}
+autoC1|El riesgo de revuelta casi desaparece; el control sube al 85%
+autoC2|Recaudación del 60%, sin guarnición
+autoC3|La defensa de la región se debilita (×0,6)
+integTitle|🤝 Integrar {r}

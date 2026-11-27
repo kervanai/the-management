@@ -1,0 +1,21 @@
+{
+  "name": "the-management",
+  "version": "4.4.1",
+  "private": true,
+  "description": "Dünya haritası üzerinde ülke yönetilen, çevrimdışı çalışan 2 boyutlu mobil strateji oyunu.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check && node tools/sim/smoke.mjs",
+    "dev": "node tools/serve.mjs",
+    "sim": "node tools/sim/run.mjs",
+    "smoke": "node tools/sim/smoke.mjs",
+    "roi": "node tools/sim/roi.mjs",
+    "i18n": "node tools/i18n/import.mjs",
+    "i18n:export": "node tools/i18n/export.mjs",
+    "i18n:names": "node tools/i18n/names.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

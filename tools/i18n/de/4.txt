@@ -1,0 +1,159 @@
+integC1|Schulen, Siedlungsanreize und öffentliche Dienste: {m} pro Monat
+integC2|Dauert etwa {x} Monate (schneller bei Kontrolle ≥ 55%)
+integC3|Separatistische Unruhen, wenn die Kontrolle unter 40% fällt
+integC4|Danach gehört die Region vollständig dir
+satTitle|👑 Vasallenstaat: {n}
+satC1|{x} Region(en) werden als {n} unabhängig, bleiben aber in deinem Bündnis
+satC2|Zahlt dir 12% seiner Einnahmen als Tribut
+satC3|Seine Armee unterstützt dich als Verbündeter
+satC4|Er spaltet sich ab, wenn die Loyalität sinkt
+integDoing|🤝 Integration: {s}
+taBtn|📜 Handelsabkommen
+taHave|📜 Handelsabkommen in Kraft
+taTitle|📜 Handelsabkommen mit {n}
+taC1|Annahmechance {s}
+taC2|Hafen- und Zolleinnahmen +3% für beide (bis zu 10 Abkommen)
+taC3|Bei Ablehnung kannst du 6 Monate nicht erneut fragen
+embBtn|🚫 Embargo
+embLift|✅ Embargo aufheben
+embTitle|🚫 Embargo gegen {n}
+embC1|Ihre Handelseinnahmen sinken um {x}%, ihre Nahrungs- und Energieimporte werden teurer
+embC2|Dein eigener Handel schrumpft um 3%
+embC3|{n} wird es dir übelnehmen (-35)
+embOn|🚫 Du verhängst ein Embargo
+embByThem|🚫 Sie verhängen ein Embargo gegen dich
+peaceBtn|🕊️ Friedensverhandlungen
+peaceTitle|🕊️ Frieden mit {n}
+peaceWhite|Weißer Frieden
+peaceRep|Reparationen fordern · {m}
+peaceLand|Land fordern · {r}
+peacePay|Reparationen zahlen · {m}
+peaceNote|Die Annahme hängt vom Kräfteverhältnis und der Kriegsmüdigkeit beider Seiten ab. Frieden bringt 24 Monate Waffenruhe; brichst du sie, strafen dich Welt und Märkte.
+truceLbl|🕊️ Waffenruhe: {x} Mon.
+peaceOfferT|🕊️ Friedensangebot
+peaceOfferTxt|{n} will den Krieg beenden.
+peaceOfferPay|{n} bietet {m} Reparationen für Frieden.
+peaceAccept|Annehmen
+peaceRefuse|Ablehnen
+vasBtn|👑 Schutz anbieten
+vasTitle|👑 Schutz für {n}
+vasC1|Annahmechance {s}
+vasC2|{n} wird dein Vasall: tritt deinem Bündnis bei, zahlt 12% seiner Einnahmen
+vasC3|Bei Ablehnung verschlechtern sich die Beziehungen
+dashTitle|📊 Kennzahlen
+powTitle|🌍 Kräfteverhältnis
+powRank|Dein Rang: {x}.
+warsTitle|⚔️ Kriege & Waffenruhen
+noWars|Du bist in keinem Krieg.
+wwLbl|Kriegsmüdigkeit
+satTitle2|👑 Vasallenstaaten
+satLoy|Loyalität {s}
+taTitle2|📜 Handelsabkommen
+embTitle2|🚫 Embargos
+coalName|Koalition gegen {n}
+bt_def|🛡️ Verteidigungspakt
+bt_eco|💱 Wirtschaftsunion
+bt_car|🛢️ Rohstoffkartell
+btNote_def|Greif ein Mitglied an und der ganze Pakt zieht in den Krieg.
+btNote_eco|Mitglieder handeln mehr und importieren günstiger.
+btNote_car|Mitglieder verdienen 15% mehr an Energieexporten.
+promTitle|🗳️ Wahlversprechen
+promNote|In den 12 Monaten vor der Wahl kannst du bis zu 2 Versprechen geben: die Zustimmung steigt im Wahlkampf. Wirst du wiedergewählt, musst du sie binnen 24 Monaten halten, sonst straft dich das Volk hart.
+pr_tax|Keine Steuererhöhungen
+pr_hosp|2 neue Krankenhäuser
+pr_edu|Bildungsbudget 120%+
+pr_jobs|3 Infrastruktur-/Jobprojekte
+pr_army|Sold 120%+
+promGive|Versprechen
+promMade|Versprochen
+promTrack|Läuft: noch {x} Mon.
+promOkS|auf Kurs ✓
+promBadS|noch nicht
+promWhen|Versprechen sind 12 Monate vor der Wahl möglich.
+E_plague2|🦠 Eine Epidemie zog vorüber: dank deiner Gesundheitsinvestitionen blieben die Verluste gering.
+L_pjDone|🏗️ {i} {v} fertiggestellt ({r}).
+L_portUp|⚓ Hafen {r} hat Stufe {x} erreicht.
+L_famine|🚨 HUNGERSNOT! Die Nahrungsvorräte sind aufgebraucht (Monat {x}). Arbeiter und Rentner sind wütend, die Bevölkerung schrumpft.
+L_famineEnd|🌾 Die Hungersnot ist vorbei.
+L_foodLow|⚠️ Nahrungsvorrat unter 1,2 Monaten. Erhöhe das Vorratsziel unter Ausbau > Nahrung oder investiere in Landwirtschaft.
+L_enShort|⚡ Energiemangel: nur {s} deines Bedarfs gedeckt, die Produktion sinkt.
+L_rateUp|📈 Deine Bonität ist gestiegen: {v}
+L_rateDown|📉 Deine Bonität ist gesunken: {v}
+L_wbDone|🏛️ Weltbank-Kredit vollständig zurückgezahlt.
+L_imfDone|🆘 IWF-Kredit abgeschlossen.
+L_wbWarn|⚠️ Warnung der Weltbank: Bildungs- oder Wohlfahrtsbedingung verletzt. Behebe es nächsten Monat, sonst wird der Kredit fällig gestellt.
+L_wbCall|🏛️ Die Weltbank hat den Kredit fällig gestellt: der Rest wurde zu Marktzinsen deinen Schulden zugeschlagen.
+L_default|🚨 ZAHLUNGSAUSFALL! Du konntest deine Schulden nicht bezahlen: 45% wurden erlassen, aber du verlierst für 36 Monate den Marktzugang und Hafeneinnahmen werden gepfändet.
+L_aiDefault|💸 {n} ist zahlungsunfähig.
+L_satBreak|💔 Dein Vasall {n} hat seine Unabhängigkeit erklärt!
+L_satBreakW|💔 {n} hat sich von {n2} losgesagt.
+L_separat|🔥 Separatistische Proteste in {r}: die Kontrolle sank.
+L_integDone|🤝 {r} ist vollständig integriert: jetzt Kernland.
+L_peaceOk|🕊️ Frieden mit {n} unterzeichnet. 24 Monate Waffenruhe.
+L_peaceNo|✋ {n} hat dein Friedensangebot abgelehnt.
+L_peaceOffer|🕊️ {n} will Frieden. Antworte im Staat-Tab.
+L_peaceOfferPay|🕊️ {n} bietet {m} Reparationen für Frieden (Staat-Tab).
+L_truceBrk|⚠️ WAFFENRUHE GEBROCHEN: du hast die Waffenruhe mit {n} gebrochen. Welt und Märkte reagieren.
+L_expelled|💔 Du wurdest wegen Bruchs einer Waffenruhe aus „{b}“ ausgeschlossen.
+L_defPact|🛡️ Der Verteidigungspakt „{b}“ greift: alle Mitglieder haben dir den Krieg erklärt!
+L_taOk|📜 Handelsabkommen mit {n} unterzeichnet.
+L_taNo|✋ {n} hat das Handelsabkommen abgelehnt.
+L_embMe|🚫 {n} hat ein Embargo gegen dich verhängt: Handel und Importe wurden schwieriger.
+L_embLift|✅ {n} hat sein Embargo aufgehoben.
+L_embYou|🚫 Du hast ein Embargo gegen {n} verhängt.
+L_embYouOff|✅ Du hast das Embargo gegen {n} aufgehoben.
+L_aiTrade|📜 {n} und {n2} haben ein Handelsabkommen unterzeichnet, {w}.
+L_aiProj|🏗️ {n} baut {i} {v}, {w}.
+L_dirOil|🛢️ ÖLKRISE! Ein Angebotsschock ließ die Preise explodieren.
+L_dirOilDown|🛢️ Ölpreise eingebrochen: Überangebot.
+L_dirRec|📉 GLOBALE REZESSION: die Weltwirtschaft schrumpft und die Zinsen steigen (8 Monate).
+L_dirFood|🌾 Globale Nahrungskrise: Dürre trieb die Weltpreise um 35% nach oben.
+L_dirCartel|🛢️ Das Energiekartell hat die Förderung gekürzt: Öl wurde teurer.
+L_dirRef|🧳 Flüchtlingswelle: {x} Menschen, die vor dem Krieg in {n} fliehen, kamen in dein Land.
+L_dirCoalMe|⚠️ Nachbarn, die deine Macht fürchten, haben „{b}“ gegen dich gegründet!
+L_dirCoal|🌍 {n} wurde zu stark: seine Nachbarn gründeten „{b}“.
+L_dirAid|🏛️ Internationale Institutionen kündigten ein Notpaket für das kollabierende {n} an.
+L_promDue|🗳️ Du musst deine Wahlversprechen binnen {x} Monaten halten.
+L_promOk|🗳️ Versprechen gehalten: „{v}“. Das Vertrauen der Bevölkerung stieg.
+L_promBad|🗳️ Versprechen gebrochen: „{v}“. Das Volk ist wütend!
+L_satNew|👑 {n} ist jetzt dein Vasallenstaat.
+L_vasNo|✋ {n} hat dein Schutzangebot abgelehnt.
+L_imfTake|🆘 IWF-Abkommen unterzeichnet: der Sparkurs beginnt.
+L_wbTake|🏛️ Weltbank-Entwicklungskredit bewilligt.
+why_en|um die Energieabhängigkeit zu senken
+why_food|für die Ernährungssicherheit
+why_def|um seine Verteidigung zu stärken
+why_ctl|um erobertes Land zu kontrollieren
+why_eco|um seine Wirtschaft auszubauen
+repEco|📦 Nahrung {f} · ⚡ Energie {e} · 🏦 Bonität {r}
+tut_s_dash|["📊 Kennzahlen","Der Puls deines Landes: Bonität, Nahrungsvorrat, Energieunabhängigkeit, Auslandsinvestitionen, Forschung, Munition und Kriegsmüdigkeit. Wird eine Kennzahl rot, ist eine Entscheidung fällig."]
+tut_fin_debt|["🏦 Schulden & Bonität","▲ Gib Anleihen aus, um Geld zu beschaffen; die Weltbank leiht günstig für Entwicklung, der IWF in der Krise.<br>▼ Zinsen fallen jeden Monat an. Schlechtere Bonität heißt höhere Zinsen; zahlst du nicht, droht der Zahlungsausfall: 36 Monate ohne Marktzugang."]
+tut_dev_food|["🌾 Ernährungssicherheit","Die Produktion folgt den Jahreszeiten: hoch zur Ernte, niedrig im Winter. Überschüsse werden exportiert, Defizite importiert.<br>▲ Ein höheres Vorratsziel schützt vor Hunger und Blockaden.<br>▼ Unter 0,6 Monaten Vorrat herrscht Hungersnot: Arbeiter und Rentner werden wütend, die Bevölkerung sinkt, Streiks und Aufstände folgen."]
+tut_dev_en|["⚡ Energie","Dein Energiedefizit wird zum Weltölpreis importiert; in einer Ölkrise vervielfacht sich die Rechnung. Überschüsse werden exportiert.<br>▲ Solar-, Staudamm- und Atomprojekte schaffen Unabhängigkeit.<br>▼ Begrenzt eine Blockade die Importe, sinkt die Produktion."]
+tut_dev_pj|["🏗️ Investitionen","Krankenhäuser, Universitäten, Straßen, Bewässerung, Fabriken... Jedes Projekt wird in einer Region gebaut, braucht Zeit und wirkt allmählich. Hier wird die schnellste Amortisation vorgeschlagen.<br>▼ Jedes Projekt hat monatlichen Unterhalt. Geduld: Erträge reifen in 1–3 Jahren."]
+tut_a_ammo|["💥 Munition","Jeder Feldzug und jede Verteidigung verbraucht Munition. Geht sie aus, halbiert sich die Kraft deiner Armee fast.<br>▲ Kurze, schnelle Kriege sind ein Plan.<br>▼ Ein langer Krieg ohne Munitionsfabrik oder Zukäufe ist eine Katastrophe."]
+sp_slogan|Führe deine Nation. Lenke die Welt.
+sp_sub|Jeden Monat eine Entscheidung, jede Entscheidung ein Vermächtnis.
+sp_play|▶ Spielen
+cxLbl|Spielstil
+cx_s|🎈 Locker
+cx_c|🧠 Detailliert
+cx_s_d|Steuern, Budget, Volk, Armee, Bündnisse, Häfen, Flughäfen und Stützpunkte. Keine Nahrung, Energie, Projekte, Schulden, Zinsen oder Stationierung; jeder Zug wirkt schnell und stark.
+cx_c_d|Alle Systeme aktiv: Nahrung, Energie, Projekte, Schulden und Bonität, Leitzins, Stationierung und Stützpunkte. Züge wirken klein und summieren sich allmählich; Rekrutierung und Ausrüstung sind pro Monat begrenzt. Jeder Monat verlangt mehr Entscheidungen.
+perYr| /Jahr
+cbrTitle|🏦 Leitzins
+cbrNeutral|neutral {s}
+cbrInf|Wirkung auf Inflation
+cbrGrow|Wirkung auf Wirtschaft
+cbrDebt|Zins für neue Schulden
+cbrApL|Wirkung auf Zustimmung
+cbrNote|Zentralbankzins. Du kannst ihn um höchstens ±1 Punkt pro Monat ändern (Bereich 0,5%–20%).
+cbrE1|Erhöhst du ihn, sinkt die Inflation, Auslandsinvestitionen kommen, Rentner (Sparer) freuen sich; aber die Wirtschaft bremst, Kredite werden teuer, Arbeiter und Jugend (Kreditnehmer) werden wütend.
+cbrE2|Senkst du ihn, zieht die Wirtschaft an und Schulden werden billiger; aber die Inflation steigt und die Ersparnisse der Rentner schmelzen.
+cbrTitleC|🏦 Leitzins: {a} > {b}
+depTitle|🪖 Stationierte Truppen
+depNow|Hier stationierte Truppen
+depCap|Kapazität
+depCapInf|unbegrenzt (Stützpunkt)
+depLocal|Verteidigen die Region
+depRisk|Angriffsrisiko

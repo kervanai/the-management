@@ -1,0 +1,159 @@
+integC1|学校、定居激励和公共服务：每月{m}
+integC2|约需{x}个月（控制力≥55%时更快）
+integC3|控制力低于40%时会出现分离主义动乱
+integC4|完成后该地区完全归你所有
+satTitle|👑 附庸国：{n}
+satC1|{x}个地区以{n}之名独立，但仍留在你的联盟中
+satC2|向你缴纳其收入的12%作为贡金
+satC3|其军队作为盟友支援你
+satC4|忠诚度下降时会脱离
+integDoing|🤝 整合中：{s}
+taBtn|📜 贸易协定
+taHave|📜 贸易协定生效中
+taTitle|📜 与{n}的贸易协定
+taC1|接受概率{s}
+taC2|双方港口和关税收入+3%（最多10项协定）
+taC3|若被拒绝，6个月内不能再提
+embBtn|🚫 禁运
+embLift|✅ 解除禁运
+embTitle|🚫 对{n}禁运
+embC1|对方贸易收入下降{x}%，粮食和能源进口变贵
+embC2|你自己的贸易缩减3%
+embC3|{n}会对你不满（-35）
+embOn|🚫 你对其禁运
+embByThem|🚫 对方对你禁运
+peaceBtn|🕊️ 和谈
+peaceTitle|🕊️ 与{n}议和
+peaceWhite|白色和平
+peaceRep|索要赔款 · {m}
+peaceLand|索要领土 · {r}
+peacePay|支付赔款 · {m}
+peaceNote|对方是否接受取决于力量对比和双方的厌战情绪。和平带来24个月停战；若违约，世界和市场都会惩罚你。
+truceLbl|🕊️ 停战：{x}个月
+peaceOfferT|🕊️ 议和提议
+peaceOfferTxt|{n}希望结束战争。
+peaceOfferPay|{n}提出支付{m}赔款以求和平。
+peaceAccept|接受
+peaceRefuse|拒绝
+vasBtn|👑 提供保护
+vasTitle|👑 保护{n}
+vasC1|接受概率{s}
+vasC2|{n}成为你的附庸：加入你的联盟，缴纳其收入的12%
+vasC3|若被拒绝，关系恶化
+dashTitle|📊 指标
+powTitle|🌍 力量对比
+powRank|你的排名：第{x}。
+warsTitle|⚔️ 战争与停战
+noWars|你没有处于战争中。
+wwLbl|厌战情绪
+satTitle2|👑 附庸国
+satLoy|忠诚度{s}
+taTitle2|📜 贸易协定
+embTitle2|🚫 禁运
+coalName|反{n}联盟
+bt_def|🛡️ 防务条约
+bt_eco|💱 经济联盟
+bt_car|🛢️ 资源卡特尔
+btNote_def|攻击任一成员，整个条约都会参战。
+btNote_eco|成员间贸易更多，进口更便宜。
+btNote_car|成员的能源出口收入增加15%。
+promTitle|🗳️ 竞选承诺
+promNote|选举前12个月内最多可做出2项承诺：竞选期间支持率上升。若连任，须在24个月内兑现，否则民众会严厉惩罚你。
+pr_tax|不加税
+pr_hosp|2所新医院
+pr_edu|教育预算120%以上
+pr_jobs|3个基建/就业项目
+pr_army|军饷120%以上
+promGive|承诺
+promMade|已承诺
+promTrack|跟踪中：剩余{x}个月
+promOkS|进展顺利 ✓
+promBadS|尚未达成
+promWhen|选举前12个月开放承诺。
+E_plague2|🦠 一场疫情过去了：得益于你的医疗投资，损失很小。
+L_pjDone|🏗️ {i} {v}已竣工（{r}）。
+L_portUp|⚓ {r}港升至{x}级。
+L_famine|🚨 饥荒！粮食库存耗尽（第{x}个月）。工人和退休者很愤怒，人口在减少。
+L_famineEnd|🌾 饥荒结束了。
+L_foodLow|⚠️ 粮食库存不足1.2个月。在 发展 > 粮食 中提高库存目标，或投资农业。
+L_enShort|⚡ 能源短缺：仅满足{s}的需求，产出下降。
+L_rateUp|📈 你的信用评级上调：{v}
+L_rateDown|📉 你的信用评级下调：{v}
+L_wbDone|🏛️ 世界银行贷款已全部还清。
+L_imfDone|🆘 IMF贷款已结清。
+L_wbWarn|⚠️ 世界银行警告：教育或福利条件被违反。下个月改正，否则将收回贷款。
+L_wbCall|🏛️ 世界银行收回贷款：余额按市场利率计入你的债务。
+L_default|🚨 违约！你无法偿还债务：45%被免除，但你将36个月无法进入市场，港口收入被扣押。
+L_aiDefault|💸 {n}债务违约。
+L_satBreak|💔 你的附庸国{n}宣布独立！
+L_satBreakW|💔 {n}摆脱了{n2}。
+L_separat|🔥 {r}爆发分离主义抗议：控制力下降。
+L_integDone|🤝 {r}已完全整合：现为核心领土。
+L_peaceOk|🕊️ 与{n}签署和约。停战24个月。
+L_peaceNo|✋ {n}拒绝了你的议和提议。
+L_peaceOffer|🕊️ {n}希望和平。请在“国家”页回复。
+L_peaceOfferPay|🕊️ {n}提出支付{m}赔款以求和平（“国家”页）。
+L_truceBrk|⚠️ 撕毁停战：你违反了与{n}的停战协议。世界和市场作出反应。
+L_expelled|💔 你因撕毁停战被逐出“{b}”。
+L_defPact|🛡️ “{b}”防务条约生效：所有成员对你宣战！
+L_taOk|📜 与{n}签署了贸易协定。
+L_taNo|✋ {n}拒绝了贸易协定。
+L_embMe|🚫 {n}对你实施禁运：贸易和进口变得更难。
+L_embLift|✅ {n}解除了禁运。
+L_embYou|🚫 你对{n}实施了禁运。
+L_embYouOff|✅ 你解除了对{n}的禁运。
+L_aiTrade|📜 {n}与{n2}签署了贸易协定，{w}。
+L_aiProj|🏗️ {n}正在建设{i} {v}，{w}。
+L_dirOil|🛢️ 石油危机！供应冲击令油价飙升。
+L_dirOilDown|🛢️ 油价暴跌：供应过剩。
+L_dirRec|📉 全球衰退：世界经济萎缩，利率上升（8个月）。
+L_dirFood|🌾 全球粮食危机：旱灾使国际粮价上涨35%。
+L_dirCartel|🛢️ 能源卡特尔减产：石油变贵了。
+L_dirRef|🧳 难民潮：{x}名逃离{n}战火的人来到你的国家。
+L_dirCoalMe|⚠️ 畏惧你实力的邻国组建了“{b}”来对抗你！
+L_dirCoal|🌍 {n}变得过于强大：其邻国组建了“{b}”。
+L_dirAid|🏛️ 国际机构宣布为濒临崩溃的{n}提供紧急援助。
+L_promDue|🗳️ 你必须在{x}个月内兑现竞选承诺。
+L_promOk|🗳️ 承诺已兑现：“{v}”。公众信任上升。
+L_promBad|🗳️ 承诺未兑现：“{v}”。民众怒不可遏！
+L_satNew|👑 {n}现在是你的附庸国。
+L_vasNo|✋ {n}拒绝了你的保护提议。
+L_imfTake|🆘 已与IMF签署协议：紧缩开始。
+L_wbTake|🏛️ 世界银行发展贷款已获批。
+why_en|以降低能源依赖
+why_food|以保障粮食安全
+why_def|以加强国防
+why_ctl|以控制征服的土地
+why_eco|以发展经济
+repEco|📦 粮食{f} · ⚡ 能源{e} · 🏦 评级{r}
+tut_s_dash|["📊 指标","国家的脉搏：信用评级、粮食库存、能源独立度、外国投资、科研、弹药和厌战情绪。某项指标变红就需要做出决定。"]
+tut_fin_debt|["🏦 债务与信用评级","▲ 发行债券筹集资金；世界银行为发展提供低息贷款，IMF在危机时放贷。<br>▼ 每月都要付利息。评级越低利率越高；还不上就会违约：36个月无法进入市场。"]
+tut_dev_food|["🌾 粮食安全","产量随季节变化：收获季高，冬季低。余粮出口，缺口进口。<br>▲ 更高的库存目标可防范饥荒和封锁。<br>▼ 库存低于0.6个月即发生饥荒：工人和退休者不满，人口下降，罢工和叛乱接踵而至。"]
+tut_dev_en|["⚡ 能源","能源缺口按国际油价进口；石油危机时账单会成倍增加。余电出口。<br>▲ 太阳能、水坝和核电项目带来独立。<br>▼ 若封锁限制进口，产出会下降。"]
+tut_dev_pj|["🏗️ 投资","医院、大学、道路、灌溉、工厂……每个项目都建在某个地区，需要时间，效果逐步显现。这里推荐回本最快的项目。<br>▼ 每个项目都有每月维护费。耐心点：收益需要1-3年才能成熟。"]
+tut_a_ammo|["💥 弹药","每次出征和防御都会消耗弹药。弹药耗尽，军队战力几乎减半。<br>▲ 速战速决是个好计划。<br>▼ 没有弹药厂也不采购就打持久战，是一场灾难。"]
+sp_slogan|领导你的国家，左右世界。
+sp_sub|每月一个决定，每个决定都是传承。
+sp_play|▶ 开始游戏
+cxLbl|玩法风格
+cx_s|🎈 轻松
+cx_c|🧠 深度
+cx_s_d|税收、预算、民众、军队、联盟、港口、机场和基地。没有粮食、能源、项目、债务、利息和部署；每个操作见效快、力度大。
+cx_c_d|全部系统开启：粮食、能源、项目、债务与评级、政策利率、部署和基地。操作效果小，逐步累积；征兵和装备每月有上限。每个月需要更多决定。
+perYr| /年
+cbrTitle|🏦 政策利率
+cbrNeutral|中性{s}
+cbrInf|对通胀的影响
+cbrGrow|对经济的影响
+cbrDebt|新债利率
+cbrApL|对支持度的影响
+cbrNote|央行利率。每月最多调整±1个百分点（范围0.5%–20%）。
+cbrE1|加息会降低通胀、吸引外资，退休者（储户）满意；但经济放缓、借贷变贵，工人和年轻人（借款人）会不满。
+cbrE2|降息会加快经济、降低债务成本；但通胀上升，退休者的储蓄缩水。
+cbrTitleC|🏦 政策利率：{a} > {b}
+depTitle|🪖 驻扎部队
+depNow|此处驻扎的部队
+depCap|容量
+depCapInf|无限（基地）
+depLocal|守卫该地区
+depRisk|遇袭风险

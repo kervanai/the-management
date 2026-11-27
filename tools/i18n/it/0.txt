@@ -1,0 +1,238 @@
+months|["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"]
+units|{"T":"Bln","B":"Mld","M":"Mln","K":"K"}
+g_w|Lavoratori
+g_s|Giovani/Studenti
+g_r|Pensionati
+g_a|Esercito
+d0|Facile
+d0d|Bot prudenti che raramente ti attaccano. Tesoro iniziale più grande.
+d1|Normale
+d1d|Bot opportunisti: ammassano truppe prima di colpire le tue regioni deboli, portano i loro alleati e alcuni preparativi sfuggono alla tua intelligence.
+d2|Difficile
+d2d|Bot aggressivi che si armano in fretta. Se sembri debole ti assalgono; la maggior parte degli attacchi non la vedrai arrivare.
+eq_inf|Armi di fanteria
+eq_tank|Flotta di carri armati
+eq_air|Caccia
+eq_ad|Difesa aerea
+eq_mis|Sistemi missilistici
+res_gold|Oro
+res_silver|Argento
+res_diamond|Diamante
+res_copper|Rame
+u_t|tonnellate
+u_kct|mila carati
+u_kt|mila tonnellate
+m_gaz|Titoli dei giornali
+m_gaz_d|I pensionati leggono i giornali.
+m_sos|Campagna sui social
+m_sos_d|Il modo per raggiungere i giovani.
+m_tv|Programmi TV
+m_tv_d|Li guardano tutti, soprattutto i lavoratori.
+m_mit|Grande comizio
+m_mit_d|Porta lavoratori e giovani in piazza.
+m_ikr|Bonus festivo
+m_ikr_d|Pagamento una tantum ai pensionati.
+m_bur|Borse di studio
+m_bur_d|Contributi e alloggi per gli studenti.
+m_sen|Accordo sindacale
+m_sen_d|Pone fine subito agli scioperi.
+m_kon|Case popolari
+m_kon_d|Effetto duraturo ma costoso.
+m_ula|Trasporto pubblico gratuito
+m_ula_d|Per studenti e pensionati.
+m_gec|Parata militare
+m_gec_d|Lusinga l'orgoglio dell'esercito.
+m_pri|Premio all'esercito
+m_pri_d|Lealtà rapida ma breve.
+m_san|Bavaglio alla stampa
+m_san_d|Quasi tutti i gruppi si ammorbidiscono, i giovani si arrabbiano.
+Kontrol Dışı Nüfus|["Popolazione fuori controllo","Parte della popolazione ignora lo Stato: non paga tasse, non riceve servizi e agita i lavoratori."]
+Çorak Topraklar|["Terre aride","Pochissima terra coltivabile, bassa produttività dei lavoratori."]
+Yaşlanan Nüfus|["Popolazione anziana","Molti pensionati: le pensioni schiacciano il bilancio, pochi possono combattere."]
+Bürokratik Hantallık|["Burocrazia pesante","Gestire lo Stato costa caro."]
+Etnik Bölünmüşlük|["Divisioni etniche","Controllo statale più debole."]
+Zayıf Altyapı|["Infrastrutture deboli","Bassa produzione per lavoratore."]
+Savunmasız Sınırlar|["Confini esposti","Difesa più debole del 30%."]
+Dışa Bağımlı Ekonomi|["Economia dipendente","Colpita dalle crisi molto più spesso."]
+Yüksek Devlet Maliyeti|["Stato costoso","Anche un piccolo Stato è caro: costi amministrativi fissi raddoppiati."]
+Az Nüfus|["Popolazione ridotta","Difficile formare eserciti e trovare lavoratori."]
+Verimli Topraklar|["Terre fertili","Abbondante terra coltivabile ricca."]
+Finans Merkezi|["Centro finanziario","Produzione per lavoratore molto alta."]
+Turizm Cenneti|["Paradiso turistico","Entrate turistiche fisse indipendenti dalla popolazione."]
+Stratejik Liman|["Porto strategico","Entrate commerciali +25%."]
+Zengin Maden Yatakları|["Miniere ricche","Produzione mineraria x2,5."]
+Genç ve Dinamik Nüfus|["Popolazione giovane","Crescita rapida, pochi pensionati."]
+Savaşçı Gelenek|["Tradizione guerriera","Morale dell'esercito +15%, costo dei soldati -15%."]
+Doğal Kale|["Fortezza naturale","Terreno montuoso: difesa +45%."]
+Güçlü Devlet Geleneği|["Forte tradizione statale","Controllo totale, amministrazione economica."]
+bt0|Patto di {L}
+bt1|Unione del {D}
+bt2|Alleanza del {D}
+bt3|Confederazione del {D}
+bt4|Accordo di {L}
+bt5|Organizzazione di Difesa del {D}
+dirN|Nord
+dirS|Sud
+dirW|Ovest
+dirE|Est
+dirC|Centro
+dirNW|Nord-Ovest
+dirNE|Nord-Est
+dirSW|Sud-Ovest
+dirSE|Sud-Est
+L_start|Hai preso il comando di {n}. Prime elezioni: {d}.
+L_pxUp|📈 Il prezzo di {g} è schizzato alle stelle!
+L_pxDown|📉 Il mercato di {g} è crollato!
+L_conquer|⚔️ VITTORIA: {r} conquistata ({n}). Bottino {m}.
+L_elim|🏳️ {n} è entrato nella storia.
+L_defeat|⚔️ SCONFITTA: attacco a {r} respinto, {x} soldati persi.
+L_rebelMe|🔥 RIVOLTA! {r} è insorta e si è separata come {n}.
+L_rebel|🔥 {r} si è ribellata a {n}.
+L_cancel1|✋ {n} ha annullato l'attacco a {r}.
+L_cancel2|✋ {n} ha trovato le tue difese troppo forti e ha annullato l'attacco a {r}.
+L_invaded|🔥 {n} ha occupato la tua regione {r}!
+L_repelled|🛡️ {n} ha attaccato {r}. Il tuo esercito l'ha respinto!
+L_intel|🕵️ Intelligence: {n} si prepara ad attaccare {r}! Potrebbe colpire il mese prossimo.
+L_aiConq|⚔️ {n} ha strappato {r} a {n2}.
+L_aiAnnex|🏳️ {n} ha annesso completamente {n2}.
+L_aiFail|🛡️ {n} ha attaccato {n2} ma è stato respinto.
+L_loy1|⚠️ La lealtà dell'esercito è scesa sotto il 20%! Un altro mese così e potrebbe esserci un golpe.
+L_unpaid1|⚠️ Tesoro al limite del debito: i soldati non sono stati pagati! (1/3)
+L_unpaid2|🚨 Soldati non pagati da 2 mesi! Un golpe il mese prossimo è molto probabile. (2/3)
+L_strike|✊ Sciopero generale! I lavoratori hanno fermato la produzione: entrate -25% per 2 mesi.
+L_poll|🗳️ Mancano {x} mesi alle elezioni. Sondaggio: {s}% (serve il 50%).
+L_elWin|🗳️ VITTORIA ELETTORALE! Rieletto con il {s}%. Prossime elezioni tra 48 mesi.
+E_drought|🌵 Siccità! Entrate -15% per 3 mesi.
+E_harvest|🌾 Raccolto record: entrate +12% per 3 mesi.
+E_mine|⛏️ Trovato un nuovo filone di minerale in {r}!
+E_plague|🦠 Epidemia: la popolazione è calata dello 0,7%.
+E_fx|📉 Crisi valutaria! La tua moneta ha perso il 6%, i pensionati sono furiosi.
+E_strike|✊ I sindacati scioperano: approvazione dei lavoratori e produzione in calo per 4 mesi. (Popolo > Accordo sindacale)
+E_students|🎓 Boicottaggio universitario: gli studenti protestano contro il bilancio dell'istruzione.
+E_invest|💼 Ondata di investimenti esteri: nel tesoro sono entrati 1,5 mesi di entrate.
+E_drill|🎖️ Un'esercitazione riuscita ha alzato il morale dell'esercito.
+E_corrupt|💸 Scandalo di corruzione! Sono spariti circa 0,8 mesi di entrate.
+E_tour|🏖️ Stagione turistica da record.
+L_blocNew|🤝 {n} e {n2} hanno fondato una nuova alleanza: «{b}».
+L_blocJoin|🤝 {n} è entrato in «{b}».
+L_blocLeave|💔 {n} ha lasciato «{b}».
+L_blocEnd|💔 «{b}» si è sciolta.
+L_aidTroops|🚚 {n} ha inviato {x} soldati al suo alleato {n2}.
+L_aidMoney|💰 {n} ha inviato {m} di aiuti al suo alleato {n2}.
+L_aidEq|🚚 {n} ha inviato supporto in {e} al suo alleato {n2}.
+L_aidGold|🪙 {n} ha inviato {x} tonnellate d'oro al suo alleato {n2}.
+L_allyOk|🤝 {n} ha accettato! Ora fai parte di «{b}».
+L_allyNo|✋ {n} ha rifiutato la tua offerta di alleanza.
+L_gift|🎁 {n} ha accettato volentieri il tuo dono.
+L_left|💔 Hai lasciato «{b}».
+L_grudge|😠 {n} e i suoi alleati ti serbano rancore per il tuo attacco.
+L_youAid|🚚 Hai inviato aiuti al tuo alleato {n}.
+O_wiped|Il tuo paese è stato cancellato dalla carta geografica.
+O_coup|L'esercito ha perso fiducia in te. Sei stato rovesciato da un golpe.
+O_unpaid|L'esercito non pagato si è ribellato, ha assaltato il palazzo e ti ha deposto.
+O_elect|Hai perso le elezioni con il {s}%. Il popolo ha scelto un altro leader.
+O_win|Il mondo intero è sotto il tuo dominio! Hai costruito il più grande impero della storia.
+O_quit|Hai terminato la partita.
+tagline|Governa il mondo
+cont|▶ Continua la partita salvata
+optSize|Numero di paesi
+optDiff|Difficoltà
+optPick|Scegli il tuo paese
+nCountries|{x} paesi
+size50|Pochi paesi ma grandi: tutti partono con più regioni, le guerre sono enormi.
+size100|Mondo di medie dimensioni.
+size200|200 paesi indipendenti, la partita più lunga.
+fairNote|Tutti i paesi sono bilanciati con la stessa difficoltà. I tratti cambiano lo stile di gioco, non la difficoltà.
+search|Cerca paese…
+regions|regioni: {x}
+back|Indietro
+takeover|Prendi il comando
+startPop|Popolazione
+startTreasury|Tesoro iniziale
+startRev|Entrate mensili
+startNet|Netto mensile
+startArmy|Esercito
+startNb|Paesi confinanti
+startBloc|Alleanza
+none|Nessuna
+startRes|Riserve minerarie
+startProd|Produzione mineraria mensile
+traits|Tratti
+location|Posizione sulla mappa
+hTreasury|Tesoro
+hSupport|Consenso
+hArmy|Esercito
+hPop|Abitanti
+perMo|/mese
+toElection|voto: {x} m
+loyalty|lealtà {s}
+endMonth|Fine mese ▸
+ordersInfo|⚔️ {x}/3 ordini di campagna
+ready|Truppe pronte
+tired|stanche
+tapRegion|Tocca una regione > dai un ordine
+threatInfo|🚨 {x} minaccia/e di attacco!
+threatHint|Prepara le difese nella scheda Esercito
+tabState|Stato
+tabBudget|Bilancio
+tabPeople|Popolo
+tabArmy|Esercito
+tabMarket|Mercato
+consTitle|Cosa farà questa mossa:
+confirmQ|Confermi?
+cancel|Annulla
+confirm|Conferma
+tutNote|📘 Tutorial: nei primi 5 mesi ogni mossa mostra i suoi effetti.
+tutOff|Disattiva i suggerimenti del tutorial
+tutOffDone|Suggerimenti del tutorial disattivati.
+tutEnd|📘 Periodo tutorial finito. Le mosse ora si applicano senza conferma.
+budgetDelta|Bilancio mensile: {a} (nuovo netto {b})
+apUp|{g}: il consenso sale nel tempo (+{x})
+apDown|{g}: il consenso scende nel tempo ({x})
+smallEffect|Effetto ridotto
+taxSlow|Tasse oltre il 30% rallentano l'economia
+admUp|La popolazione fuori controllo cala in fretta (più contribuenti), il controllo statale sale, il rischio di rivolta scende
+admDown|Il controllo si indebolisce, sale il rischio di rivolta nelle regioni conquistate
+eduUp|La produttività dei lavoratori cresce nel lungo periodo
+popCard|Popolazione
+worker|Lavoratori
+youth|Giovani/Studenti
+retiree|Pensionati
+soldier|Soldati
+uncontrolled|Fuori controllo
+admin|Governo
+regionCount|Regioni
+efficiency|Efficienza del governo
+control|Controllo statale
+inflation|Inflazione annua
+countryTraits|Tratti del paese
+diplo|Diplomazia
+yourBloc|La tua alleanza
+noBloc|Non fai parte di alcuna alleanza. Tocca un paese per proporne una.
+leaveBloc|Lascia l'alleanza
+worldBlocs|Alleanze mondiali
+members|{x} membri
+pol_tax|Aliquota fiscale
+pol_wel|Welfare dei lavoratori
+pol_edu|Istruzione
+pol_pen|Pensioni
+pol_pay|Paga dei soldati
+pol_adm|Amministrazione e sicurezza
+pold_tax|👷 Tasse alte irritano i lavoratori
+pold_wel|👷 Lavoratori
+pold_edu|🎓 Giovani + produttività a lungo termine
+pold_pen|👴 Pensionati
+pold_pay|🪖 Lealtà dell'esercito
+pold_adm|Controllo, efficienza, prevenzione delle rivolte
+monthly|Bilancio mensile
+income|Entrate
+expense|Uscite
+net|Netto
+policies|Politiche
+approval|Consenso
+poll|Sondaggio {s}
+peopleNote|{x} mesi alle elezioni · sotto il 50% perdi · esercito sotto il 20% per 2 mesi rischia un golpe
+campaigns|Campagne
+campNote|costo = quota delle entrate mensili
+lasts|dura {x} m
+active|● Attiva: {x} m

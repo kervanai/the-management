@@ -1,0 +1,159 @@
+integC1|Écoles, incitations à l'installation et services publics : {m} par mois
+integC2|Prend environ {x} mois (plus rapide avec un contrôle ≥ 55%)
+integC3|Agitation séparatiste si le contrôle passe sous 40%
+integC4|Une fois terminé, la région t'appartient pleinement
+satTitle|👑 État satellite : {n}
+satC1|{x} région(s) deviennent indépendantes sous le nom de {n} mais restent dans ton alliance
+satC2|Te verse 12% de ses revenus en tribut
+satC3|Son armée te soutient en tant qu'allié
+satC4|Il fait sécession si sa loyauté baisse
+integDoing|🤝 Intégration : {s}
+taBtn|📜 Accord commercial
+taHave|📜 Accord commercial en vigueur
+taTitle|📜 Accord commercial avec {n}
+taC1|Chances d'acceptation {s}
+taC2|Revenus portuaires et douaniers +3% pour les deux (jusqu'à 10 accords)
+taC3|En cas de refus, impossible de redemander pendant 6 mois
+embBtn|🚫 Embargo
+embLift|✅ Lever l'embargo
+embTitle|🚫 Embargo contre {n}
+embC1|Leurs revenus commerciaux baissent de {x}%, leurs importations de nourriture et d'énergie coûtent plus cher
+embC2|Ton propre commerce se réduit de 3%
+embC3|{n} t'en voudra (-35)
+embOn|🚫 Tu leur imposes un embargo
+embByThem|🚫 Ils t'imposent un embargo
+peaceBtn|🕊️ Table de paix
+peaceTitle|🕊️ Paix avec {n}
+peaceWhite|Paix blanche
+peaceRep|Exiger des réparations · {m}
+peaceLand|Exiger un territoire · {r}
+peacePay|Payer des réparations · {m}
+peaceNote|L'acceptation dépend du rapport de force et de la lassitude de guerre des deux camps. La paix apporte une trêve de 24 mois ; romps-la et le monde comme les marchés te puniront.
+truceLbl|🕊️ Trêve : {x} m
+peaceOfferT|🕊️ Offre de paix
+peaceOfferTxt|{n} veut mettre fin à la guerre.
+peaceOfferPay|{n} propose {m} de réparations en échange de la paix.
+peaceAccept|Accepter
+peaceRefuse|Refuser
+vasBtn|👑 Offrir sa protection
+vasTitle|👑 Protection pour {n}
+vasC1|Chances d'acceptation {s}
+vasC2|{n} devient ton satellite : rejoint ton alliance et verse 12% de ses revenus
+vasC3|En cas de refus, les relations se dégradent
+dashTitle|📊 Indicateurs
+powTitle|🌍 Rapport de force
+powRank|Ton rang : {x}.
+warsTitle|⚔️ Guerres et trêves
+noWars|Tu n'es pas en guerre.
+wwLbl|Lassitude de guerre
+satTitle2|👑 États satellites
+satLoy|loyauté {s}
+taTitle2|📜 Accords commerciaux
+embTitle2|🚫 Embargos
+coalName|Coalition contre {n}
+bt_def|🛡️ Pacte de défense
+bt_eco|💱 Union économique
+bt_car|🛢️ Cartel des ressources
+btNote_def|Attaque un membre et tout le pacte entre en guerre.
+btNote_eco|Les membres commercent davantage et importent moins cher.
+btNote_car|Les membres gagnent 15% de plus sur les exportations d'énergie.
+promTitle|🗳️ Promesses électorales
+promNote|Dans les 12 mois avant l'élection, tu peux faire jusqu'à 2 promesses : le soutien monte pendant la campagne. Si tu es réélu, tu dois les tenir sous 24 mois, sinon le peuple te punira durement.
+pr_tax|Pas de hausse d'impôts
+pr_hosp|2 nouveaux hôpitaux
+pr_edu|Budget de l'éducation 120%+
+pr_jobs|3 projets d'infrastructure/emploi
+pr_army|Solde militaire 120%+
+promGive|Promettre
+promMade|Promis
+promTrack|Suivi : reste {x} m
+promOkS|en bonne voie ✓
+promBadS|pas encore
+promWhen|Les promesses s'ouvrent 12 mois avant l'élection.
+E_plague2|🦠 Une épidémie est passée : grâce à tes investissements en santé, les pertes sont restées faibles.
+L_pjDone|🏗️ {i} {v} terminé ({r}).
+L_portUp|⚓ Le port de {r} a atteint le niveau {x}.
+L_famine|🚨 FAMINE ! Les stocks de nourriture sont épuisés (mois {x}). Travailleurs et retraités sont furieux, la population baisse.
+L_famineEnd|🌾 La famine est terminée.
+L_foodLow|⚠️ Stock de nourriture sous 1,2 mois. Relève l'objectif dans Développement > Nourriture ou investis dans l'agriculture.
+L_enShort|⚡ Pénurie d'énergie : seuls {s} de tes besoins sont couverts, la production baisse.
+L_rateUp|📈 Ta note de crédit a monté : {v}
+L_rateDown|📉 Ta note de crédit a baissé : {v}
+L_wbDone|🏛️ Prêt de la Banque mondiale entièrement remboursé.
+L_imfDone|🆘 Prêt du FMI clôturé.
+L_wbWarn|⚠️ Avertissement de la Banque mondiale : la condition sur l'éducation ou la protection sociale n'est pas respectée. Corrige-le le mois prochain, sinon le prêt sera exigé.
+L_wbCall|🏛️ La Banque mondiale a exigé le remboursement : le solde a été ajouté à ta dette au taux du marché.
+L_default|🚨 DÉFAUT ! Tu n'as pas pu payer tes dettes : 45% ont été effacés, mais tu perds l'accès aux marchés pendant 36 mois et les revenus portuaires sont saisis.
+L_aiDefault|💸 {n} a fait défaut sur sa dette.
+L_satBreak|💔 Ton satellite {n} a déclaré son indépendance !
+L_satBreakW|💔 {n} s'est affranchi de {n2}.
+L_separat|🔥 Manifestations séparatistes à {r} : le contrôle a baissé.
+L_integDone|🤝 {r} est entièrement intégrée : c'est désormais un territoire central.
+L_peaceOk|🕊️ Paix signée avec {n}. Trêve de 24 mois.
+L_peaceNo|✋ {n} a refusé ton offre de paix.
+L_peaceOffer|🕊️ {n} veut la paix. Réponds depuis l'onglet État.
+L_peaceOfferPay|🕊️ {n} propose {m} de réparations pour la paix (onglet État).
+L_truceBrk|⚠️ TRÊVE ROMPUE : tu as rompu la trêve avec {n}. Le monde et les marchés réagissent.
+L_expelled|💔 Tu as été exclu de « {b} » pour avoir rompu une trêve.
+L_defPact|🛡️ Le pacte de défense « {b} » s'active : tous ses membres t'ont déclaré la guerre !
+L_taOk|📜 Accord commercial signé avec {n}.
+L_taNo|✋ {n} a refusé l'accord commercial.
+L_embMe|🚫 {n} t'a imposé un embargo : commerce et importations sont plus difficiles.
+L_embLift|✅ {n} a levé son embargo.
+L_embYou|🚫 Tu as imposé un embargo à {n}.
+L_embYouOff|✅ Tu as levé l'embargo contre {n}.
+L_aiTrade|📜 {n} et {n2} ont signé un accord commercial, {w}.
+L_aiProj|🏗️ {n} construit {i} {v}, {w}.
+L_dirOil|🛢️ CRISE PÉTROLIÈRE ! Un choc d'offre a fait flamber les prix.
+L_dirOilDown|🛢️ Les cours du pétrole se sont effondrés : surabondance de l'offre.
+L_dirRec|📉 RÉCESSION MONDIALE : l'économie mondiale se contracte et les taux montent (8 mois).
+L_dirFood|🌾 Crise alimentaire mondiale : la sécheresse a fait grimper les prix mondiaux de 35%.
+L_dirCartel|🛢️ Le cartel de l'énergie a réduit sa production : le pétrole est plus cher.
+L_dirRef|🧳 Vague de réfugiés : {x} personnes fuyant la guerre en {n} sont arrivées dans ton pays.
+L_dirCoalMe|⚠️ Des voisins qui craignent ta puissance ont formé « {b} » contre toi !
+L_dirCoal|🌍 {n} est devenu trop fort : ses voisins ont formé « {b} ».
+L_dirAid|🏛️ Les institutions internationales ont annoncé un plan d'urgence pour {n}, en plein effondrement.
+L_promDue|🗳️ Tu dois tenir tes promesses électorales d'ici {x} mois.
+L_promOk|🗳️ Promesse tenue : « {v} ». La confiance publique a progressé.
+L_promBad|🗳️ Promesse non tenue : « {v} ». Le peuple est furieux !
+L_satNew|👑 {n} est désormais ton État satellite.
+L_vasNo|✋ {n} a refusé ton offre de protection.
+L_imfTake|🆘 Accord avec le FMI signé : l'austérité commence.
+L_wbTake|🏛️ Prêt de développement de la Banque mondiale approuvé.
+why_en|pour réduire sa dépendance énergétique
+why_food|pour sa sécurité alimentaire
+why_def|pour renforcer sa défense
+why_ctl|pour contrôler les terres conquises
+why_eco|pour développer son économie
+repEco|📦 Nourriture {f} · ⚡ Énergie {e} · 🏦 Note {r}
+tut_s_dash|["📊 Indicateurs","Le pouls de ton pays : note de crédit, stock de nourriture, indépendance énergétique, investissements étrangers, recherche, munitions et lassitude de guerre. Un indicateur qui vire au rouge appelle une décision."]
+tut_fin_debt|["🏦 Dette et notation","▲ Émets des obligations pour lever des fonds ; la Banque mondiale prête à bas coût pour le développement, le FMI prête en cas de crise.<br>▼ Les intérêts se paient chaque mois. Une note plus basse signifie des taux plus élevés ; si tu ne paies pas, c'est le défaut : 36 mois sans accès aux marchés."]
+tut_dev_food|["🌾 Sécurité alimentaire","La production suit les saisons : forte à la récolte, faible en hiver. Les surplus sont exportés, les déficits importés.<br>▲ Un objectif de stock plus élevé protège de la famine et des blocus.<br>▼ Sous 0,6 mois de stock, c'est la famine : travailleurs et retraités se fâchent, la population baisse, grèves et révoltes suivent."]
+tut_dev_en|["⚡ Énergie","Ton déficit énergétique est importé au prix mondial du pétrole ; en cas de crise pétrolière, la facture se multiplie. Les surplus sont exportés.<br>▲ Les projets solaires, hydrauliques et nucléaires créent l'indépendance.<br>▼ Si un blocus limite les importations, la production baisse."]
+tut_dev_pj|["🏗️ Investissements","Hôpitaux, universités, routes, irrigation, usines... Chaque projet se construit dans une région, prend du temps et monte en puissance progressivement. Le plus vite rentabilisé est suggéré ici.<br>▼ Chaque projet a un entretien mensuel. Patience : les rendements mûrissent en 1 à 3 ans."]
+tut_a_ammo|["💥 Munitions","Chaque campagne et chaque défense consomment des munitions. À court, la puissance de ton armée est presque divisée par deux.<br>▲ Des guerres courtes et rapides, c'est un plan.<br>▼ Une longue guerre sans usine de munitions ni achats est un désastre."]
+sp_slogan|Dirige ta nation. Façonne le monde.
+sp_sub|Chaque mois une décision, chaque décision un héritage.
+sp_play|▶ Jouer
+cxLbl|Style de jeu
+cx_s|🎈 Détente
+cx_c|🧠 Détaillé
+cx_s_d|Impôts, budget, peuple, armée, alliances, ports, aéroports et bases. Pas de nourriture, d'énergie, de projets, de dette, d'intérêts ni de déploiement ; chaque action agit vite et fort.
+cx_c_d|Tous les systèmes actifs : nourriture, énergie, projets, dette et notation, taux directeur, déploiement et bases. Les actions ont de petits effets qui s'accumulent ; recrutement et équipement limités par mois. Chaque mois demande plus de décisions.
+perYr| /an
+cbrTitle|🏦 Taux directeur
+cbrNeutral|neutre {s}
+cbrInf|Effet sur l'inflation
+cbrGrow|Effet sur l'économie
+cbrDebt|Taux de la nouvelle dette
+cbrApL|Effet sur l'approbation
+cbrNote|Taux de la banque centrale. Tu peux le bouger d'au plus ±1 point par mois (plage 0,5%–20%).
+cbrE1|Si tu le montes, l'inflation baisse, les investissements étrangers arrivent, les retraités (épargnants) sont contents ; mais l'économie ralentit, l'emprunt coûte cher, et travailleurs et jeunes (emprunteurs) se fâchent.
+cbrE2|Si tu le baisses, l'économie accélère et la dette coûte moins cher ; mais l'inflation monte et l'épargne des retraités fond.
+cbrTitleC|🏦 Taux directeur : {a} > {b}
+depTitle|🪖 Troupes stationnées
+depNow|Troupes stationnées ici
+depCap|Capacité
+depCapInf|illimitée (base)
+depLocal|Défendent la région
+depRisk|Risque d'attaque

@@ -1,0 +1,50 @@
+routeNote|The list starts with the most profitable route. Values are paid into your treasury when the voyage ends. 🤝 ally, 📜 trade deal; numbers: your ships there / limit.
+voyMo|{x} mo
+noDest|No suitable destination.
+shipSent|🚢 Ship set sail for {n} ({x} mo)
+L_shipOut|🚢 Your merchant ship set sail for {n} ({x} mo).
+L_shipBack|🚢 Your ship returned from {n} with {m}.
+L_facDone|{i} {v} ready: {r}.
+L_facUp|{i} {v} reached level {x}: {r}.
+goLogi|🚢 Logistics
+goBases|🏯 Bases
+navEdgeL|Naval edge
+bsPower|⚖️ Naval & air power
+navScore|Navy score
+airScore|Air score
+airAtt|Attack bonus
+airDef|Defence bonus
+bsRivals|Strong neighbours:
+bsNote|Each facility allows 1 unit action per month (a new unit or one unit upgrade); each base type allows 1 facility action per month (a new base or a base upgrade).
+bsLand|🏯 Army bases
+noBase|No base of this type yet.
+bsLandNote|Army bases raise how many troops can be stationed in that region and its defence (8% per level). Build bases in conquered regions to station large garrisons there.
+bsNav|🛳️ Naval bases
+bsNavNote|You need at least one ready naval base to attack by sea. The number and level of your warships set the odds of landings, blockade strength and coastal defence.
+bsAir|🛩️ Air bases
+bsAirNote|Fighter jets add to the attack and defence multiplier in every land battle (up to +90% / +70%). Jet level raises their contribution.
+tut_dev_logi|["🚢 Logistics & exports","Your exports run through three channels: 🚚 trucks to land neighbours, 🚢 ships by sea and ✈️ cargo planes by air. Without your own carriers, goods sell cheaper through foreign carriers.<br>A long coastline lets you build many ports; port and airport levels set ship and plane capacity. Each month you get 1 port action and 1 airport action."]
+tut_a_bases|["🏯 Military bases","Build army, naval and air bases. Army bases set how many troops a region can hold, naval bases hold warships and air bases hold fighters. Sea attacks need a naval base. Each base allows 1 unit action per month."]
+eqAirMoved|✈️ Air power now comes from fighter jets in Bases.
+L_reqSent|📨 Your aid request to {n} was delivered; the answer comes at the end of the month.
+L_reqVoid|✋ {n} is no longer your ally; your aid request lapsed.
+reqSentToast|📨 Request sent to {n}. You will see the answer in notifications at the end of the month.
+reqPending|⏳ Your request to this ally is awaiting an answer (end of month).
+reqPendingS|awaiting answer
+L_surprise|⚡ Surprise attack! {n} struck {r} without any intelligence warning.
+L_jointAtk|⚔️ {x} of {n}'s allies joined the attack with their own troops!
+recCapL|You can recruit up to {x} this month
+disCapL|Up to {x} can be discharged
+recCapNote|The monthly limit depends on your army size and working-age population; small armies can grow proportionally faster. Students and retirees cannot serve.
+bn:Atlantic Defense Pact|Atlantic Defense Pact
+bn:Eurasian Security Organization|Eurasian Security Organization
+bn:Gulf Energy Council|Gulf Energy Council
+bn:Southeast Asian Union|Southeast Asian Union
+bn:Southern Cone Market|Southern Cone Market
+bn:Pacific Defense Treaty|Pacific Defense Treaty
+bn:Eastern Pact|Eastern Pact
+bn:West African Community|West African Community
+bn:Southern African Community|Southern African Community
+bn:Sahel Alliance|Sahel Alliance
+bn:Bolivarian Alliance|Bolivarian Alliance
+bn:North African Energy Union|North African Energy Union

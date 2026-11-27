@@ -1,0 +1,238 @@
+months|["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]
+units|{"T":"万亿","B":"十亿","M":"百万","K":"千"}
+g_w|工人
+g_s|青年/学生
+g_r|退休者
+g_a|军队
+d0|简单
+d0d|谨慎的电脑对手，很少进攻你。初始国库更多。
+d1|普通
+d1d|投机型电脑对手：先集结兵力再攻打你的薄弱地区，还会拉上盟友，部分备战行动会躲过你的情报。
+d2|困难
+d2d|好战且扩军迅速的电脑对手。你一示弱就会扑上来；大多数进攻你都无法提前察觉。
+eq_inf|步兵武器
+eq_tank|坦克部队
+eq_air|战斗机
+eq_ad|防空系统
+eq_mis|导弹系统
+res_gold|黄金
+res_silver|白银
+res_diamond|钻石
+res_copper|铜
+u_t|吨
+u_kct|千克拉
+u_kt|千吨
+m_gaz|报纸头条
+m_gaz_d|退休者爱看报纸。
+m_sos|社交媒体宣传
+m_sos_d|接触年轻人的途径。
+m_tv|电视节目
+m_tv_d|人人都看，工人最多。
+m_mit|大型集会
+m_mit_d|把工人和青年带到广场。
+m_ikr|节日补贴
+m_ikr_d|向退休者一次性发放。
+m_bur|奖学金
+m_bur_d|为学生提供补助和宿舍。
+m_sen|工会协议
+m_sen_d|立即结束罢工。
+m_kon|保障性住房
+m_kon_d|效果持久但昂贵。
+m_ula|免费公共交通
+m_ula_d|面向学生和退休者。
+m_gec|阅兵
+m_gec_d|满足军队的荣誉感。
+m_pri|军队奖金
+m_pri_d|忠诚来得快去得也快。
+m_san|新闻管制
+m_san_d|多数群体态度缓和，年轻人则会愤怒。
+Kontrol Dışı Nüfus|["失控人口","部分人口无视国家：不纳税、不享受服务，还让工人不安。"]
+Çorak Topraklar|["贫瘠土地","耕地极少，工人生产率低。"]
+Yaşlanan Nüfus|["人口老龄化","退休者众多：养老金压垮预算，能打仗的人很少。"]
+Bürokratik Hantallık|["官僚臃肿","治理国家开销很大。"]
+Etnik Bölünmüşlük|["民族分裂","国家控制力较弱。"]
+Zayıf Altyapı|["基础设施薄弱","人均产出低。"]
+Savunmasız Sınırlar|["边境暴露","防御减弱30%。"]
+Dışa Bağımlı Ekonomi|["依附型经济","更容易遭受危机冲击。"]
+Yüksek Devlet Maliyeti|["国家运行成本高","即使小国也很昂贵：固定行政成本翻倍。"]
+Az Nüfus|["人口稀少","难以组建军队，也难找到工人。"]
+Verimli Topraklar|["肥沃土地","大量优质耕地。"]
+Finans Merkezi|["金融中心","人均产出极高。"]
+Turizm Cenneti|["旅游天堂","无论人口多少，都有固定旅游收入。"]
+Stratejik Liman|["战略港口","贸易收入+25%。"]
+Zengin Maden Yatakları|["富饶矿藏","采矿产量x2.5。"]
+Genç ve Dinamik Nüfus|["人口年轻","增长迅速，退休者少。"]
+Savaşçı Gelenek|["尚武传统","军队士气+15%，士兵成本-15%。"]
+Doğal Kale|["天然要塞","山地地形：防御+45%。"]
+Güçlü Devlet Geleneği|["强大的国家传统","完全控制，行政成本低。"]
+bt0|{L}公约
+bt1|{D}联盟
+bt2|{D}同盟
+bt3|{D}邦联
+bt4|{L}协定
+bt5|{D}防务组织
+dirN|北方
+dirS|南方
+dirW|西方
+dirE|东方
+dirC|中部
+dirNW|西北
+dirNE|东北
+dirSW|西南
+dirSE|东南
+L_start|你接管了{n}。首次选举：{d}。
+L_pxUp|📈 {g}价格暴涨！
+L_pxDown|📉 {g}市场崩盘！
+L_conquer|⚔️ 胜利：攻占{r}（{n}）。战利品{m}。
+L_elim|🏳️ {n}已成为历史。
+L_defeat|⚔️ 失败：进攻{r}被击退，损失{x}名士兵。
+L_rebelMe|🔥 叛乱！{r}起义并独立为{n}。
+L_rebel|🔥 {r}起兵反抗{n}。
+L_cancel1|✋ {n}取消了对{r}的进攻。
+L_cancel2|✋ {n}认为你的防御太强，取消了对{r}的进攻。
+L_invaded|🔥 {n}占领了你的地区{r}！
+L_repelled|🛡️ {n}进攻{r}，被你的军队击退！
+L_intel|🕵️ 情报：{n}正准备进攻{r}！可能下个月就动手。
+L_aiConq|⚔️ {n}从{n2}手中夺取了{r}。
+L_aiAnnex|🏳️ {n}完全吞并了{n2}。
+L_aiFail|🛡️ {n}进攻{n2}，但被击退。
+L_loy1|⚠️ 军队忠诚度跌破20%！再这样一个月可能发生政变。
+L_unpaid1|⚠️ 国库已达债务上限：士兵军饷未发！（1/3）
+L_unpaid2|🚨 士兵已2个月未领军饷！下个月极可能发生政变。（2/3）
+L_strike|✊ 大罢工！工人停产：收入-25%，持续2个月。
+L_poll|🗳️ 距选举还有{x}个月。民调：{s}%（需要50%）。
+L_elWin|🗳️ 赢得选举！以{s}%连任。下次选举在48个月后。
+E_drought|🌵 旱灾！收入-15%，持续3个月。
+E_harvest|🌾 大丰收：收入+12%，持续3个月。
+E_mine|⛏️ 在{r}发现了新矿脉！
+E_plague|🦠 疫情：人口减少0.7%。
+E_fx|📉 货币危机！本币贬值6%，退休者很愤怒。
+E_strike|✊ 工会罢工：工人支持度和产出下降4个月。（民众 > 工会协议）
+E_students|🎓 大学罢课：学生抗议教育预算。
+E_invest|💼 外资涌入：国库增加1.5个月的收入。
+E_drill|🎖️ 一次成功的演习提振了军队士气。
+E_corrupt|💸 腐败丑闻！约0.8个月的收入不翼而飞。
+E_tour|🏖️ 旅游旺季创纪录。
+L_blocNew|🤝 {n}与{n2}组建了新联盟：“{b}”。
+L_blocJoin|🤝 {n}加入了“{b}”。
+L_blocLeave|💔 {n}退出了“{b}”。
+L_blocEnd|💔 “{b}”已解散。
+L_aidTroops|🚚 {n}向盟友{n2}派出{x}名士兵。
+L_aidMoney|💰 {n}向盟友{n2}援助了{m}。
+L_aidEq|🚚 {n}向盟友{n2}提供了{e}支援。
+L_aidGold|🪙 {n}向盟友{n2}送去{x}吨黄金。
+L_allyOk|🤝 {n}同意了！你现在加入了“{b}”。
+L_allyNo|✋ {n}拒绝了你的结盟提议。
+L_gift|🎁 {n}欣然接受了你的礼物。
+L_left|💔 你退出了“{b}”。
+L_grudge|😠 {n}及其盟友因你的进攻而怀恨在心。
+L_youAid|🚚 你向盟友{n}送去了援助。
+O_wiped|你的国家已从地图上消失。
+O_coup|军队对你失去信心。你在政变中被推翻。
+O_unpaid|拿不到军饷的军队发动兵变，攻入总统府将你赶下台。
+O_elect|你以{s}%的得票率落选。人民选择了另一位领导人。
+O_win|全世界都在你的统治之下！你建立了史上最伟大的帝国。
+O_quit|你结束了游戏。
+tagline|统治世界
+cont|▶ 继续已保存的游戏
+optSize|国家数量
+optDiff|难度
+optPick|选择你的国家
+nCountries|{x}个国家
+size50|国家少但面积大：每个国家开局都有多个地区，战争规模大。
+size100|中等规模的世界。
+size200|200个独立国家，游戏时间最长。
+fairNote|所有国家的难度都已平衡。特性改变的是玩法风格，而不是难度。
+search|搜索国家…
+regions|地区：{x}
+back|返回
+takeover|接管指挥
+startPop|人口
+startTreasury|初始国库
+startRev|月收入
+startNet|月净收入
+startArmy|军队
+startNb|邻国
+startBloc|联盟
+none|无
+startRes|矿产储量
+startProd|月采矿产量
+traits|特性
+location|地图位置
+hTreasury|国库
+hSupport|支持率
+hArmy|军队
+hPop|人口
+perMo|/月
+toElection|{x}个月后选举
+loyalty|忠诚度{s}
+endMonth|结束本月 ▸
+ordersInfo|⚔️ {x}/3 出征命令
+ready|待命部队
+tired|疲惫
+tapRegion|点击地区 > 下达命令
+threatInfo|🚨 {x}个进攻威胁！
+threatHint|在“军队”页准备防御
+tabState|国家
+tabBudget|预算
+tabPeople|民众
+tabArmy|军队
+tabMarket|市场
+consTitle|此举的效果：
+confirmQ|确认吗？
+cancel|取消
+confirm|确认
+tutNote|📘 教程：前5个月每项操作都会显示其效果。
+tutOff|关闭教程提示
+tutOffDone|已关闭教程提示。
+tutEnd|📘 教程阶段结束。操作现在无需确认即可生效。
+budgetDelta|月度预算：{a}（新净额{b}）
+apUp|{g}：支持度随时间上升（+{x}）
+apDown|{g}：支持度随时间下降（{x}）
+smallEffect|效果较小
+taxSlow|税率超过30%会拖慢经济
+admUp|失控人口迅速减少（纳税人增多），国家控制力上升，叛乱风险下降
+admDown|控制力减弱，被征服地区叛乱风险上升
+eduUp|工人生产率长期提升
+popCard|人口
+worker|工人
+youth|青年/学生
+retiree|退休者
+soldier|士兵
+uncontrolled|失控
+admin|政府
+regionCount|地区
+efficiency|政府效率
+control|国家控制力
+inflation|年通胀率
+countryTraits|国家特性
+diplo|外交
+yourBloc|你的联盟
+noBloc|你不在任何联盟中。点击一个国家来提议结盟。
+leaveBloc|退出联盟
+worldBlocs|世界联盟
+members|{x}个成员
+pol_tax|税率
+pol_wel|工人福利
+pol_edu|教育
+pol_pen|养老金
+pol_pay|军饷
+pol_adm|行政与安全
+pold_tax|👷 高税收会激怒工人
+pold_wel|👷 工人
+pold_edu|🎓 青年 + 长期生产率
+pold_pen|👴 退休者
+pold_pay|🪖 军队忠诚度
+pold_adm|控制力、效率、防止叛乱
+monthly|月度收支
+income|收入
+expense|支出
+net|净额
+policies|政策
+approval|支持度
+poll|民调{s}
+peopleNote|距选举{x}个月 · 低于50%落选 · 军队忠诚度连续2个月低于20%有政变风险
+campaigns|宣传活动
+campNote|费用 = 月收入的一部分
+lasts|持续{x}个月
+active|● 进行中：{x}个月

@@ -1,0 +1,135 @@
+# Değişiklik günlüğü
+
+## v4.4.1
+
+**Güncelleme**
+- Web sürümünde yeni sürüm artık hemen gelir: sayfa önbellek atlanarak istenir, yeni servis çalışanı devreye girince sayfa bir kez kendiliğinden yenilenir; netlify.toml ana sayfa için önbelleği kapatır.
+
+**Menü ve sekmeler**
+- Alt menü 7 sekmeden 5'e indi: Devlet, Bütçe, Finans, Kalkınma, Ordu.
+- Devlet sekmesi iki bölüm: **Yönetim** (eski Devlet içeriği) ve **Halk**.
+- Finans sekmesi iki bölüm: **Hazine** (eski Finans içeriği) ve **Piyasa**.
+- Ordu sekmesinin ilk bölümünün adı **Askeriye** (Askeriye | Üsler | Sefer).
+- Eski sekme adları kodda hâlâ çalışır (`openTab('people')` Devlet > Halk'ı, `openTab('market')` Finans > Piyasa'yı açar). Eğitim adımları yeni bölümlere taşındı.
+
+**Gazete**
+- Bildirimler artık **Gazete**: başlıktaki düğme gazete ikonlu. İçinde iki gazete var: oyuncunun ülkesinin gazetesi (örneğin "Türkiye Gazetesi"; oyuncuyu ilgilendiren haberler) ve **Dünya Gazetesi** (diğer bütün haberler). Gazete görünümü: başlık, sayı ve tarih satırı, aylara göre bölümler, her sayının manşeti.
+
+**Ay sonu onayı**
+- "Ayı Bitir"e basınca onay penceresi açılır. "Bir daha sorma" ile kapatılabilir; Ayarlar > "Ayı bitirmeden önce sor" ile geri açılır.
+
+**Görseller**
+- Haritadaki ve ülke seçimindeki +/−/merkez düğmeleri kaldırıldı (iki parmakla yakınlaştırma ve fare tekerleği çalışır).
+- Kart, pencere ve alt başlıklarda ikon yok (Politika faizi, Borç ve kredi notu, Gelirler, Giderler, IMF, Dünya Bankası vb.). Üs türü başlıkları (Kara, Deniz, Hava üsleri) ikonlu kalır.
+- Yeni ikonlar: Finans için para (banknot), asker için yıldızlı miğfer (halk memnuniyeti, asker alma ekranı, asker maaşları), Sefer için kılıcını kaldırmış süvari, hava üsleri ve savaş uçakları için savaş uçağı, ayarlar için düzgün bir çark, gazete.
+- Kaydırıcı değer balonu (politika faizi vb.) kahverengi zemin, beyaz ve ince yazı.
+
+**Düzeltmeler**
+- Eğitim, başlığı emojili kartları (Göstergeler, Gelirler, Tehditler…) bulamıyordu (v4.4 ikon dönüşümünden sonra); artık eşleşme emojiden bağımsız.
+- Gece modunda yapışkan bölüm seçicinin arkasından içerik görünüyordu.
+
+## v4.4.0
+
+**Başlangıç ve kayıt**
+- Oyuncunun ülkesi dış ilişkilere sıfırdan başlar: hiçbir ittifakta değildir, kimseyle savaşta değildir, ambargo veya ticaret anlaşması yoktur, bütün ülkelerin görüşü nötrdür (0). Dünyadaki diğer ittifaklar yerinde kalır; oyuncu ülke bir ittifakın kurucusuysa ittifak başka bir üyeyle devam eder (`freshStart`, engine/diplomacy.js).
+- Otomatik kayıt görünür oldu: her ay sonunda kayıt alınır ve başlıkta kısa bir "✓ Kaydedildi" işareti çıkar. Uygulama arka plana alınınca ya da kapanırken de kaydedilir. Kayıt başarısız olursa (depolama dolu/kapalı) bir kez uyarı verilir.
+- Ana menüde en üstte **Devam et**: en son oynanan kayıt bayrağı, tarihi ve zorluğuyla tek dokunuşla açılır.
+
+**Piyasa**
+- Piyasa sıfırdan başlamaz: altın, gümüş, elmas, bakır (ve arka planda gıda/petrol) her yeni oyunda oyunun kendi fiyat süreciyle üretilmiş rastgele 12 aylık geçmişle açılır. Geçmiş bugünkü fiyata oturur; başlangıç fiyatları ve oyun dengesi değişmez.
+- Fiyat grafiği yenilendi: ay adları, fiyat ekseni, en yüksek/en düşük ve 12 aylık değişim; "Son 12 ay / Tümü" seçimi. Maden görselleri aynı kaldı.
+
+**Arayüz**
+- Yeni görsel dil: açık kâğıt zemin, koyu mürekkep, altın vurgu, ince çizgiler; kart ve paneller sadeleşti. Yazı tipleri değişmedi.
+- Renk seçenekleri (mavi/kırmızı/yeşil/kahverengi) kaldırıldı; yerine Ayarlar'da tek bir **Gece modu** anahtarı var. Gece modu koyu tonlara geçer.
+- Arayüzdeki emojiler tek tip ince çizgi ikonlara çevrilir (`src/ui/icons.js`; metinler 11 dilde aynı kalır). Alt menü, başlık ve yakınlaştırma düğmeleri çizgi ikonlu.
+- Bayraklar artık vektör (`src/data/flags.js`): her cihazda görünür. Önceden emoji bayrak desteği yanlış algılandığında ülke seçerken bayraklar görünmüyordu.
+- Ülke seçimi: üstte her ülkenin kendi bayrağıyla boyandığı harita, altında arama ve bayraklı ülke listesi (nüfus, aylık gelir, Gerçekçi modda zorluk).
+- Oyun haritasında oyuncunun toprakları kendi bayrağıyla boyanır; diğer ülkeler açık temada pastel, gece modunda koyu tonlarda.
+- Başlık: bayrak, ülke adı, tarih; altında çizgilerle ayrılmış gösterge şeridi (Hazine, Destek, Ordu, Nüfus).
+- Açılış ekranındaki "The Management / Ülkeni yönet. Dünyaya yön ver." korunur; renkleri temaya uyar.
+
+**Denge simülasyonu**
+- `tools/sim/batch.mjs`: 12 mod (Yüzeysel/Detaylı × Gerçekçi/Dengeli × Kolay/Orta/Zor) × 100 oyun = 1200 oyun; `analyze.mjs` özetler, `report.mjs` tabloları üretir. `tools/sim/policies.js` içinde **uzman bot** (bütçe, seçim döngüsü, ordu sadakati, tehdit ölçümü, ittifak/hediye/ticaret, yatırım, yalnızca çok güvenli fetih).
+- `loadEngineFast` (tools/sim/engine.mjs): motoru tek fonksiyon kapsamında ve bölge sahipliği önbelleğiyle çalıştırır; sonuçlar önbelleksiz motorla birebir aynıdır, yaklaşık 1,5 kat hızlıdır.
+- Sonuçlar ve öneriler: `docs/DENGE-ANALIZI.md` (özet ve ham veri `docs/sim/`). Bu sürümde denge değerlerine dokunulmadı.
+- Ticaret gemisi rota hesabında mesafe karşılaştırması kareli mesafeyle yapılır (sonuç aynı, daha hızlı).
+
+## v4.3.0
+
+**İsim, logo, müzik**
+- Resmî ad: **The Management: Rule the World**. "Rule the World" yalnızca logoda; uygulama içindeki ad "The Management" olarak kalır.
+- Resmî logo eklendi (`src/assets/logo/the-management-logo.png`). Uygulama ikonları (1024/512/192/180) bu logodan üretildi; eski taslaklar `src/assets/logo/taslaklar/` altında.
+- Ana tema müziği eklendi (`public/music/the-management-theme.mp3`, 2:26, döngüde). Müzik varsayılan olarak açık; iOS kuralı gereği ilk dokunuşta başlar. Tek dosyalık `The_Management.html` müziği gömülü taşır; `dist/index.html` ve GitHub Pages `public/music/` klasöründen okur, servis çalışanı çevrimdışı için önbelleğe alır.
+- iPhone'da müziğin hiç başlamaması düzeltildi: dokunmatikte `pointerdown` ses başlatma izni sayılmıyor; artık `touchend`/`pointerup`/`click`/`keydown` dinleniyor. Gömülü müzik Safari için Blob adresine çevrilerek çalınıyor.
+- Oyun ilk açılışta İngilizce başlar; dil Ayarlar'dan değiştirilir ve hatırlanır.
+
+**Diller**
+- 9 yeni dil: Almanca, İspanyolca, Fransızca, İtalyanca, Portekizce (Brezilya), Rusça, Çince (basitleştirilmiş), Hintçe, Arapça. Toplam 11 dil.
+- Arapça sağdan sola (RTL) düzenle açılır; para birimi sayıları RTL içinde doğru yönde yalıtılır.
+- Sayı, ondalık ayırıcı, tarih ve yüzde biçimi dile göre (Intl); büyük sayı kısaltmaları her dilde yerel (Mrd., MM, млрд, 十亿, مليار…).
+- Ülke adları her dilde Unicode CLDR verisinden üretilir (`tools/i18n/names.mjs`); Filistin her dilde "Filistin" karşılığıyla gösterilir.
+- Gerçek ittifak adları (Atlantik Savunma Paktı vb.) çevrildi.
+- İlk açılış İngilizce. Eksik bir çeviri Türkçeye değil İngilizceye düşer.
+- Ayarlar > Dil: 11 dil için 3 sütunlu ızgara.
+- Çeviri iş akışı: `tools/i18n/<dil>/*.txt` (anahtar|metin) > `npm run i18n` doğrular (yer tutucu, HTML etiketi, dizi uzunluğu) ve `src/i18n/lang/<dil>.js` dosyalarını üretir. Ayrıntı: docs/I18N.md.
+
+**Düzeltmeler**
+- v4.1 öncesi kayıtlar yüklenemiyordu (kaldırılan güneş/baraj/nükleer projeleri tesis taşıma adımından önce dönüştürülmüyordu). Sıra düzeltildi; bilinmeyen proje anahtarları artık hata vermez.
+
+**Oyun tarzı**
+- "Basit / Karışık" seçenekleri "Yüzeysel / Detaylı" olarak yeniden adlandırıldı (🎈 / 🧠 aynı kaldı). İngilizce: Casual / Detailed.
+
+## v4.2.0
+
+**Proje yapısı**
+- Tek HTML dosyası `src/` altında modüllere ayrıldı (data, i18n, engine, ui, styles); `tools/build.mjs` tek dosyalık sürümü üretir.
+- GitHub Pages iş akışı, PWA (ana ekrana ekleme, çevrimdışı açılış), geliştirme sunucusu, Node simülasyon aracı.
+
+**Lojistik ve ihracat**
+- İhracat dört kanala ayrıldı: yabancı taşıyıcı (%55), kara (tır), deniz (gemi seferleri), hava (kargo uçakları).
+- Bir ülkede birden fazla liman: sınır kıyı şeridi uzunluğuna göre (1-8). Liman seviyesi (1-5) ticaret gemisi kapasitesini belirler.
+- Liman kalitesi (Gerçekçi modda belirgin): yakın kıyı ekonomilerine bağlantı ve gelişmişlik. Akdeniz, Kuzey Denizi ve Doğu Asya limanları uzak ve fakir kıyılardan daha çok kazandırır.
+- Ticaret gemileri mesafeye göre 3/6/12 aylık seferlere çıkar, gelir dönüşte gelir. Rota oyuncu tarafından seçilebilir ya da otomatik. Müttefik ve ticaret anlaşmalı ülkelere daha çok gemi gönderilebilir, daha kârlıdır.
+- Havalimanları (limandan pahalı): kargo uçağı kapasitesi ve turizm geliri; uçakların seviyesi var.
+- Tırlar yalnızca kara komşularına ihracat yapar; sınır komşu sayısına ve yol/demiryolu projelerine göre.
+- Ayda kategori başına 1 tesis işlemi (yeni tesis ya da bir tesisin seviyesi), tesis başına 1 birim işlemi (yeni birim ya da bir birimin seviyesi).
+- Haritadaki çapa işaretleri kaldırıldı; tesisler bölge panelinde ve Kalkınma > Lojistik bölümünde.
+
+**Askerî üsler**
+- Kara üsleri (konuşlanma kapasitesi, bölge savunması), deniz üsleri (savaş gemileri), hava üsleri (savaş uçakları); hepsinin sayısı ve seviyesi var.
+- Denizden saldırı için deniz üssü gerekir; donanma üstünlüğü çıkarma şansını belirler. Savaş uçakları "hava kuvvetleri" ekipmanının yerini aldı.
+- Gerçekçi modda ülkeler en az altyapıyla başlar; botlar da zamanla liman, havalimanı, üs ve birim yatırımı yapar.
+
+**Ordu ve zorluk**
+- Aylık asker alma ve terhis sınırı: ordu büyüklüğü + çalışma çağındaki nüfusun karekökü; küçük ordular orantılı olarak daha hızlı büyür. Sınır "Asker al" düğmesinin altında yazar.
+- Orta ve Zor zorluk: botlar oyuncuya karşı saldırı üstünlüğüne sahip, saldırı öncesi asker toplar, savunma paktı müttefikleri sefere katılır, bazı saldırılar istihbaratla önceden görülmez (baskın), seferberlik daha az etkili.
+
+**Enerji santralleri ve yatırım getirileri**
+- Kalkınma > Kaynaklar: güneş, rüzgâr, hidroelektrik ve nükleer santraller (seviye 1-5). Santraller ithalat faturasını düşürür, enerji bağımsızlığını artırır, fazlası ihraç edilir. Ayda 1 santral işlemi. Eski güneş/baraj/nükleer projeleri santrallere taşındı.
+- Bütün parasal yatırımların geri ödeme süresi ölçüldü (`node tools/sim/roi.mjs`) ve hepsi uzun vadede kâra geçecek şekilde ayarlandı: en hızlılar ~20-35 ay (meslek okulu, sulama, hidroelektrik, rüzgâr), en yavaşlar ~90-115 ay (havalimanı, kentsel dönüşüm, savunma sanayii). Sektör yatırımı maliyeti sektörün büyüklüğüne göre ölçeklenir.
+- Okul, toplu konut, mühimmat fabrikası ve üniversite para yerine memnuniyet, gelişmişlik, araştırma ve mühimmat getirir.
+
+**Görseller, logo ve müzik**
+- Altın, gümüş ve bakır her sayfada Piyasa'daki külçe görselleriyle gösterilir (madeni para emojisi kaldırıldı).
+- Logo atölyesi (`tools/logo/logo.html`): oyunun haritası + açılış yazı tipiyle uygulama ikonu ve yazı logosu; hazır çıktılar `src/assets/logo/`. Uygulama ikonları "Klasik" logoya geçti.
+- Başlık yazı tipi oyuna gömüldü (Gelasio, Georgia ile aynı ölçüler, SIL OFL): her cihazda aynı görünür.
+- Müzik çalar: `public/music/` klasörüne konan dosyalar Ayarlar > Müzik açıkken döngüde çalar (`src/data/music.js`).
+- Açılış ekranındaki ikinci slogan ve menüdeki "2026" kaldırıldı.
+
+**Diğer**
+- Politika faizi Finans sekmesine taşındı.
+- Birincil düğmeler seçilen temanın rengini alır; basınca kısa bir animasyon oynar.
+- İsrail bölgesi Filistin ile birleştirildi (199 bölge); eski kayıtlar otomatik taşınır.
+- İttifaktan yardım talebinin cevabı ay sonunda bildirim ve ay raporuyla gelir.
+- "Altın/elmas piyasası çöktü" gibi bildirimler artık seçilen dilde.
+- Politika faizi: nötr değer %3; "nötr" yazısı kaldırıldı; seçilen değer kaydırıcının üstünde onunla birlikte hareket eder.
+- Yeni tema: lacivert, koyu mavi, kırık beyaz ve açık gri; sarı vurgu kaldırıldı. Ayarlarda renk seçimi: Mavi, Kırmızı, Yeşil, Kahverengi (hepsi koyu tonlar).
+- Menü ikonları (Bütçe, Halk, Piyasa) özel görseller; duyuru düğmesi 📣.
+- Yeni oyun ekranı ferahlatıldı ve ortalandı; ülke seçimi haritası iki parmakla yakınlaştırılıp kaydırılabiliyor (ülke şeridinin kaydırmasından bağımsız).
+
+## v4.1.0
+- Açılış ekranı, Basit/Karışık mod, politika faizi, konuşlanma ve askerî üs, sömürge seferi, liman ağı bonusu ve kara+deniz saldırısı, ittifak yardımı sınırları, aylık bilanço defteri, kampanya etkilerinin azaltılması, Orta zorluğun zorlaştırılması.
+
+## v4.0.0
+- Bayraklar, 2026 verileri, proje çerçevesi, gıda ve enerji, liman ekonomisi, kredi notu ve borçlanma (IMF, Dünya Bankası), savunma sanayii ve mühimmat, fetih merdiveni, barış masası, yapay zekâ kişilikleri ve AI Direktörü, gerçekçi bloklar, seçim vaatleri, v3 kayıtlarının taşınması, mobil üst çubuk düzeltmesi.

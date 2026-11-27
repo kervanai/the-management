@@ -1,0 +1,84 @@
+tut_intro|["📘 Tutorial","I will walk you through every part of the screen and what each decision gains or costs you. Press <b>OK</b> after each step. You can skip the tutorial from the top right."]
+tut_money|["💰 Treasury","The state coffers. The number below is the <b>monthly net</b>: income minus expenses. Green means the treasury grows, red means it melts.<br>▼ Below zero you pay interest, inflation rises, and at the debt limit soldiers go unpaid: 3 unpaid months mean a coup."]
+tut_sup|["🗳️ Support","Your projected vote share. Below it: months to the election.<br>▲ 50% or more at the election: re-elected.<br>▼ Below 50%: you lose power and the game ends."]
+tut_army|["🪖 Army","Your soldiers and their loyalty.<br>▲ A large army means attack and defense power.<br>▼ Every soldier is one worker less and a salary to pay. Loyalty below 20% for 2 months risks a coup."]
+tut_pop|["👥 Population","Total population and number of regions you hold. The army is part of the population. Conquests add regions."]
+tut_bell|["📣 Notifications","Everything that happens to you and the world: wars, annexations, alliances, aid, crises. The red number counts unread important ones."]
+tut_gear|["⚙️ Settings","Language, music and volume. You can restart the tutorial here."]
+tut_name|["🏳️ Country menu","Tap your country's name to go back to the main menu (the game is saved) or to end the game."]
+tut_turn|["▸ End Month","Each turn is one month. Press this after making all your decisions. Campaigns, economy, elections and world events are resolved, then a monthly report appears. On the left: ready troops and pending orders."]
+tut_s_pop|["🏛️ Population mix","<b>Workers</b> earn money through taxes and output. <b>Youth/students</b> and <b>retirees</b> don't work but cost education and pensions. <b>Soldiers</b> come out of the workforce: a bigger army means less income. <b>Ungoverned</b> people pay no tax and unsettle workers."]
+tut_s_dip|["🤝 Diplomacy","Your alliance and its members.<br>▲ Allies never attack you, send troops, arms and money in danger, and add to your defense.<br>▼ Leaving an alliance angers former allies. Tap a country on the map to offer an alliance or send a gift."]
+tut_s_adm|["📋 Government","<b>Efficiency</b> drops as your land and conquered population grow: income falls. Low <b>state control</b> lets conquered regions revolt and break away. <b>Inflation</b> erodes your money."]
+tut_s_traits|["⭐ Country traits","Your country's advantages (green) and drawbacks (red). All countries are balanced to equal difficulty: traits shape your play style, not the difficulty."]
+tut_b_bal|["👛 Monthly balance","Income, expenses and net. Move the sliders below and these numbers update instantly, so you see the result before deciding."]
+tut_b_tax|["💸 Tax rate","▲ Raising it increases income.<br>▼ Workers get angry. Above 30% the economy also slows, so each extra point earns less.<br>Lowering it pleases workers but cuts income."]
+tut_b_wel|["👷 Worker welfare","▲ Raises worker approval and lowers strike risk.<br>▼ With so many workers, this is one of the most expensive lines in the budget."]
+tut_b_edu|["🎓 Education","▲ Youth and students are happier. In the long run worker productivity and income rise.<br>▼ Costs money now. Below 100% students may protest."]
+tut_b_pen|["👴 Pensions","▲ Retirees are happier, and retirees vote more.<br>▼ Very expensive in aging countries. Inflation angers retirees on top of that."]
+tut_b_pay|["🪖 Soldier pay","▲ Army loyalty rises, coup risk falls.<br>▼ With a large army this line grows fast."]
+tut_b_adm|["🏛️ Administration & security","▲ Above 100%, the ungoverned population shrinks fast and joins the taxpayers. State control and efficiency rise, revolt risk in conquered regions falls.<br>▼ Costs money. Cut it and conquered regions may break away."]
+tut_p_ap|["🗳️ Approval","Approval of the four groups and the election poll. Arrows show where approval is heading. Army below 20% for 2 months means a coup; a poll below 50% at the election means defeat."]
+tut_p_camp|["📣 Campaigns","Each campaign targets a different group: newspapers reach retirees, social media the young, a union deal workers, a parade the army. Each card shows who it affects, cost and duration.<br>▼ Costs money and has a cooldown. A press crackdown is cheap but angers the young."]
+tut_a_sol|["🪖 Recruit / disband","Type a number, press <b>+</b> to recruit or <b>-</b> to disband.<br>▲ Recruiting raises attack and defense power.<br>▼ Training cost, monthly pay and fewer workers. Students and retirees can't serve. Disbanded soldiers return as workers, but the army is a little upset."]
+tut_a_mod|["⭐ Modernization","Turns the chosen number of regular soldiers into elites.<br>▲ Elites are 1.5x stronger, lift army morale and are disbanded last.<br>▼ Expensive, and elite pay is 40% higher. A soldier can be modernized only once."]
+tut_a_ind|["🏭 Defense industry","Five kinds of equipment, 10 levels each. Every level adds a percentage to attack and/or defense.<br>▼ Each level costs more and adds monthly upkeep."]
+tut_a_port|["⚓ Ports & coast guard","If you have a coast, build a port: after 3 months you can attack by sea. Naval campaigns are 25% less successful than land ones, and odds fall fast with distance.<br>🚤 Coast guard cuts the odds of sea attacks against you by a third and halves their losses and loot."]
+tut_a_sea|["🌊 Sea targets","Coasts you can reach from your ports, with distance and estimated odds. Even a very weak country far away is hard to take because of distance."]
+tut_a_thr|["🚨 Threats","Your neighbors' strength against you. If a country prepares an attack, intel arrives first and it shows here in red.<br>▲ 🛡️ Mobilization doubles that region's defense for 2 months. If the enemy's odds look poor, it backs off.<br>▼ Mobilization costs money."]
+tut_a_ord|["⚔️ Campaign orders","Up to 3 campaigns per month. A soldier can't be in two places: troops you send leave your ready pool. Battles happen when you press \"End Month\".<br>▼ Campaigning troops don't defend that month; half of the survivors are tired next month."]
+tut_a_tgt|["🎯 Targets","Neighbors you can attack: population, defenders, total army, estimated loot and win chance.<br>▲ Victory brings the region and loot from that country's treasury.<br>▼ The country and its allies will hold a grudge and strike when they can."]
+tut_m_tabs|["🪙 Minerals","Gold, diamond, silver and copper. Gold and diamond are the most valuable (they can swap places), then silver, then copper. This order never breaks."]
+tut_m_res|["📈 Price & trading","Price of the selected mineral, your reserve, its value and monthly output. The chart shows recent months.<br>▲ Selling brings money in. Minerals ignore inflation, so they are a safety net.<br>▼ Large sales push world prices down. Prices react to wars and crises."]
+tut_m_hold|["💼 Your reserves","Total value of all your minerals. Half of a conquered country's reserves become yours."]
+tut_m_cur|["💵 Currency","The value of your money and inflation.<br>▲ Printing money instantly brings 3 months of income.<br>▼ Inflation rises, costs go up, retirees get angry. Use it as a last resort."]
+tut_end|["✅ You're ready","Tap a region on the map to order a campaign, form an alliance or build a port. For the first 5 months every move also shows its effects. Make your decisions and press <b>End Month</b>. Good luck!"]
+tabFinance|Finance
+fin_title|Income & expenses
+fin_income|💵 Income
+fin_expense|💸 Expenses
+fin_net|Monthly net
+fin_hist|📈 Net over recent months
+fin_mine|⛏️ Mining output (added to reserves, not income)
+fin_big|Your biggest expense: {g} ({s})
+fin_tip|Use Budget > Economic investments to permanently raise farming, tourism and export income.
+inc_tax|👷 Taxes
+inc_agri|🌾 Farming
+inc_tour|🏖️ Tourism
+inc_exp|🚢 Exports (foreign carriers)
+cost_edu|🎓 Education
+cost_pen|👴 Pensions
+cost_wel|👷 Worker welfare
+cost_army|🪖 Army pay
+cost_admin|🏛️ Administration
+cost_eq|🏭 Equipment upkeep
+cost_port|⚓ Port & airport upkeep
+cost_cg|🚤 Coast guard
+cost_interest|💳 Debt interest
+invTitle|📈 Economic investments
+invNote|Each level raises that sector's income by 25% (max 10 levels). Higher levels cost more and take longer to pay back.
+inv_agri|Farming investment
+inv_tour|Tourism investment
+inv_exp|Export support
+invNow|Now {m}/mo
+invNext|+{m}/mo
+invPayback|pays back in ~{x} mo
+invMax|Max
+invTitleC|{i} {n} > level {x}
+invC1|Costs {m}
+invC2|Monthly income +{m} (permanent)
+invC3|Pays for itself in about {x} months
+invDone|{i} {n} level {x}
+reqBtn|🙏 Ask for aid
+reqTitle|🙏 Ask {n} for aid
+reqType|What do you need?
+req_money|💰 Money
+req_troops|🪖 Troops
+reqAmt|Amount
+reqCap|{n} can give at most {v}
+reqChance|Acceptance chance
+reqV0|Very likely to accept
+reqV1|May accept
+reqV2|Likely to refuse
+reqV3|Almost certain to refuse
+reqSend|Send request

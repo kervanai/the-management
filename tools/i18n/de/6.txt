@@ -1,0 +1,50 @@
+routeNote|Die Liste beginnt mit der lukrativsten Route. Die Werte fließen am Ende der Fahrt in deine Kasse. 🤝 Verbündeter, 📜 Handelsabkommen; Zahlen: deine Schiffe dort / Limit.
+voyMo|{x} Mon.
+noDest|Kein passendes Ziel.
+shipSent|🚢 Schiff läuft nach {n} aus ({x} Mon.)
+L_shipOut|🚢 Dein Handelsschiff ist nach {n} ausgelaufen ({x} Mon.).
+L_shipBack|🚢 Dein Schiff ist aus {n} mit {m} zurückgekehrt.
+L_facDone|{i} {v} bereit: {r}.
+L_facUp|{i} {v} hat Stufe {x} erreicht: {r}.
+goLogi|🚢 Logistik
+goBases|🏯 Stützpunkte
+navEdgeL|Seeüberlegenheit
+bsPower|⚖️ See- & Luftmacht
+navScore|Marinewert
+airScore|Luftwaffenwert
+airAtt|Angriffsbonus
+airDef|Verteidigungsbonus
+bsRivals|Starke Nachbarn:
+bsNote|Jede Anlage erlaubt 1 Einheitenaktion pro Monat (neue Einheit oder ein Upgrade); jeder Stützpunkttyp erlaubt 1 Anlagenaktion pro Monat (neuer Stützpunkt oder Ausbau).
+bsLand|🏯 Heeresstützpunkte
+noBase|Noch kein Stützpunkt dieser Art.
+bsLandNote|Heeresstützpunkte erhöhen, wie viele Truppen in der Region stationiert werden können, und ihre Verteidigung (8% pro Stufe). Baue Stützpunkte in eroberten Regionen, um dort große Garnisonen zu halten.
+bsNav|🛳️ Marinestützpunkte
+bsNavNote|Für Angriffe über See brauchst du mindestens einen einsatzbereiten Marinestützpunkt. Zahl und Stufe deiner Kriegsschiffe bestimmen Landungschancen, Blockadestärke und Küstenverteidigung.
+bsAir|🛩️ Luftwaffenstützpunkte
+bsAirNote|Kampfjets erhöhen den Angriffs- und Verteidigungsmultiplikator in jeder Landschlacht (bis zu +90% / +70%). Die Jetstufe erhöht ihren Beitrag.
+tut_dev_logi|["🚢 Logistik & Exporte","Deine Exporte laufen über drei Kanäle: 🚚 Lkw zu Landnachbarn, 🚢 Schiffe über See und ✈️ Frachtflugzeuge durch die Luft. Ohne eigene Transportmittel verkaufen sich Waren über fremde Spediteure billiger.<br>Eine lange Küste erlaubt viele Häfen; Hafen- und Flughafenstufen bestimmen Schiffs- und Flugzeugkapazität. Pro Monat hast du 1 Hafen- und 1 Flughafenaktion."]
+tut_a_bases|["🏯 Militärstützpunkte","Baue Heeres-, Marine- und Luftwaffenstützpunkte. Heeresstützpunkte bestimmen, wie viele Truppen eine Region aufnimmt, Marinestützpunkte beherbergen Kriegsschiffe und Luftwaffenstützpunkte Kampfjets. Seeangriffe brauchen einen Marinestützpunkt. Jeder Stützpunkt erlaubt 1 Einheitenaktion pro Monat."]
+eqAirMoved|✈️ Luftmacht kommt jetzt von den Kampfjets unter Stützpunkte.
+L_reqSent|📨 Deine Hilfsbitte an {n} wurde übermittelt; die Antwort kommt am Monatsende.
+L_reqVoid|✋ {n} ist nicht mehr dein Verbündeter; deine Hilfsbitte ist verfallen.
+reqSentToast|📨 Anfrage an {n} gesendet. Die Antwort siehst du am Monatsende in den Mitteilungen.
+reqPending|⏳ Deine Anfrage an diesen Verbündeten wartet auf Antwort (Monatsende).
+reqPendingS|wartet auf Antwort
+L_surprise|⚡ Überraschungsangriff! {n} hat {r} ohne jede Geheimdienstwarnung angegriffen.
+L_jointAtk|⚔️ {x} Verbündete von {n} haben sich mit eigenen Truppen dem Angriff angeschlossen!
+recCapL|Diesen Monat kannst du bis zu {x} rekrutieren
+disCapL|Bis zu {x} können entlassen werden
+recCapNote|Das Monatslimit hängt von Armeegröße und erwerbsfähiger Bevölkerung ab; kleine Armeen können proportional schneller wachsen. Studenten und Rentner können nicht dienen.
+bn:Atlantic Defense Pact|Atlantischer Verteidigungspakt
+bn:Eurasian Security Organization|Eurasische Sicherheitsorganisation
+bn:Gulf Energy Council|Energierat des Golfs
+bn:Southeast Asian Union|Südostasiatische Union
+bn:Southern Cone Market|Markt des Südkegels
+bn:Pacific Defense Treaty|Pazifischer Verteidigungsvertrag
+bn:Eastern Pact|Östlicher Pakt
+bn:West African Community|Westafrikanische Gemeinschaft
+bn:Southern African Community|Gemeinschaft des Südlichen Afrika
+bn:Sahel Alliance|Sahel-Allianz
+bn:Bolivarian Alliance|Bolivarische Allianz
+bn:North African Energy Union|Nordafrikanische Energieunion

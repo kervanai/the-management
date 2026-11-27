@@ -1,0 +1,200 @@
+depReserve|Reserve in der Heimat
+depNote|Stationierte Truppen verteidigen diese Region mit voller Stärke, können aber nicht in den Feldzug ziehen. Die Heimatreserve erreicht ferne und eroberte Regionen nur teilweise: eine Region mit wenigen Truppen ist angreifbar. Ein Militärstützpunkt (Investitionen > Verteidigung) hebt die Kapazitätsgrenze auf.
+depSet|Anwenden
+depMoveC|Transportkosten {m}
+depAsk|🪖 Stationierung in {r}
+depAskC1|Stationierte Truppen {x} > {y}
+depAskC2|Die Verteidigung der Region ändert sich; stationierte Truppen ziehen nicht in Feldzüge
+depList|🗺️ Stationierung
+depListNote|Tippe eine Region an, um dort Truppen zu stationieren. Der Prozentwert ist die Chance, dass dein stärkster Nachbar bei einem Angriff gewinnen würde.
+pj_base|Militärstützpunkt
+recCapN|Ausbildungskapazität diesen Monat: höchstens {x} neue Soldaten
+trainN|{x} Soldaten in Ausbildung (in 2 Monaten bereit)
+eqOnce|Diesen Monat gekauft
+modCapN|Diesen Monat können höchstens {x} Soldaten modernisiert werden
+invRampNow|Wirkung baut sich auf
+invRampC|Die Wirkung baut sich über 6 Monate auf
+invNoteC|Jede Stufe erhöht die Einnahmen des Sektors um 6% (max. 30 Stufen) und braucht 6 Monate bis zur vollen Wirkung. Kleine, günstige Schritte: höhere Stufen kosten mehr.
+goalLbl|Feldzugsziel
+goalConq|⚔️ Eroberung
+goalCol|⛓️ Kolonie
+colNote|Es wird kein Land genommen: bei einem Sieg wird das Land deine Kolonie und zahlt dir 22% seiner Einnahmen. Die Welt missbilligt das: alle Länder denken schlechter von dir, Bündnisse werden schwerer und Angriffe auf dich wahrscheinlicher. Der Widerstand der Kolonie wächst mit der Zeit.
+colInc|Geschätzte Kolonieeinnahmen
+co_col|Dieses Land ist bereits deine Kolonie.
+colRes|Widerstand {s}
+colRelease|🔓 Freilassen
+colTitle|⛓️ Kolonien
+colRepL|Kolonialer Ruf
+colRelT|🔓 {n} freilassen
+colRelC1|Die Kolonieeinnahmen enden
+colRelC2|Die Welt denkt etwas besser von dir
+ordCol|⛓️ Ziel ist eine Kolonie: kein Land wird genommen, das Land zahlt jeden Monat Tribut
+colRepWarn|🌍 Alle Länder denken schlechter von dir (-8), Bündnischancen sinken, Angriffsrisiko steigt
+colOfYou|⛓️ Deine Kolonie · Widerstand {s}
+L_colony|⛓️ {n} ist jetzt deine Kolonie: 22% seiner Einnahmen fließen an dich. Die Welt reagiert.
+L_colRevolt|🔥 Deine Kolonie {n} hat sich erhoben und die Unabhängigkeit erklärt! Sie ist mit dir im Krieg.
+L_colFree|🔓 Du hast deine Kolonie {n} freigelassen.
+inc_col|⛓️ Kolonieeinnahmen
+cost_col|⛓️ Kolonialtribut
+atkModeLbl|Angriffsweg
+mode_land|🛡️ Land
+mode_sea|🌊 See
+mode_both|⚔️ Land+See
+bothNote|Zangenangriff: 60% der Truppen über Land, 40% über See; Druck von zwei Fronten bringt 12% mehr Kraft.
+portBonus|Bonus durch Hafennetz & Flotte
+navalTagBoth|⚔️ Land+See
+colTag|⛓️ Kolonie
+L_allyDump|💔 {n} hatte genug von deinen ständigen Hilfsbitten und beendete das Bündnis. Auch andere Länder sind vorsichtig.
+reqStrain|Belastung des Bündnisses
+ledTitle|📒 Verlauf der Monatsbilanz
+ledStart|Kasse zu Beginn
+ledEnd|Kasse am Ende
+ledInc|Laufende Einnahmen
+ledCost|Laufende Ausgaben
+ledOne|Einmalige Transaktionen
+ledOth|Ereignisse und Sonstiges
+ledNone|Noch kein abgeschlossener Monat. Erscheint hier nach deinem ersten Monat.
+one_proj|🏗️ Projektbau
+one_inv|📈 Sektorinvestitionen
+one_recruit|🪖 Rekrutierung
+one_modern|⭐ Modernisierung
+one_eq|🏭 Ausrüstung
+one_port|⚓ Häfen
+one_cg|🚤 Küstenwache
+one_fleet|🚢 Flotte
+one_ammo|💥 Munition
+one_media|📣 Kampagnen
+one_gift|🎁 Geschenke
+one_aid|🚚 Gesendete Hilfe
+one_aidIn|🤝 Erhaltene Hilfe
+one_mob|🛡️ Mobilisierung
+one_print|💵 Gelddrucken
+one_market|🪙 Rohstoffhandel
+one_bond|🏦 Anleihen
+one_loan|🏛️ Kredite (WB/IWF)
+one_war|⚔️ Feldzüge, Beute, Verteidigung
+one_event|📰 Ereignisse
+one_peace|🕊️ Friedenszahlungen
+one_deploy|🪖 Truppentransport
+tut_b_cbr|["🏦 Leitzins","Du kannst den Zentralbankzins um höchstens 1 Punkt pro Monat bewegen.<br>▲ Ein hoher Zins senkt die Inflation, lockt Auslandsinvestitionen an und freut Rentner.<br>▼ Aber er bremst die Wirtschaft, verteuert Schulden und verärgert Arbeiter und Jugend."]
+tut_a_dep|["🗺️ Stationierung","Mit mehreren Regionen kannst du deine Truppen verteilen. Stationierte Truppen verteidigen ihre Region mit voller Stärke, ziehen aber nicht in Feldzüge.<br>▼ Lässt du zu wenige in einer eroberten Region, ist sie angreifbar. Ein Militärstützpunkt erlaubt beliebig viele."]
+musicOn|Hintergrundmusik
+musicNone|Noch keine Musik hinzugefügt
+fac_sol|Solarkraftwerk
+fac_wnd|Windpark
+fac_hyd|Wasserkraftwerk
+fac_nuc|Kernkraftwerk
+pwTitle|⚡ Kraftwerke
+pwOut|Kraftwerksleistung (Anteil am Bedarf)
+pwMine|Deine Kraftwerke
+pwNew|Neues Kraftwerk
+pwBuild|Bauen
+pwPer|+{s} Energie pro Stufe
+pbLine|amortisiert in ~{x} Mon.
+cost_pwr|⚡ Kraftwerksunterhalt
+catRuleP|Nur 1 Kraftwerksaktion pro Monat: ein neues Kraftwerk oder ein Ausbau.
+fupC3_sol|Mehr Leistung: weniger Energieimporte oder mehr Exporte
+fupC3_wnd|Mehr Leistung: weniger Energieimporte oder mehr Exporte
+fupC3_hyd|Mehr Leistung: weniger Energieimporte oder mehr Exporte
+fupC3_nuc|Viel mehr Leistung
+pwNote|Kraftwerke decken einen Teil deines Energiebedarfs: die Importrechnung sinkt, die Unabhängigkeit steigt; produzierst du mehr als nötig, wird der Überschuss exportiert. Solar wirkt am besten nahe dem Äquator, Wind an der Küste. Wasserkraft braucht Flüsse und fruchtbares Land; Kernkraft ist teuer und langsam, liefert aber viel. Alle amortisieren sich langfristig, unterschiedlich schnell.
+themeLbl|🎨 Farbschema
+th_blue|Blau
+th_red|Rot
+th_green|Grün
+th_brown|Braun
+lgQEffL|Wirkung auf Seeexporte und Hafeneinnahmen
+dseg_logi|🚢 Logistik
+dseg_res|🌾 Ressourcen
+dseg_proj|🏗️ Projekte
+aseg_ordu|🪖 Armee
+aseg_us|🏯 Stützpunkte
+aseg_sefer|🎯 Feldzüge
+fac_port|Hafen
+fac_apt|Flughafen
+fac_lnd|Heeresstützpunkt
+fac_nav|Marinestützpunkt
+fac_afb|Luftwaffenstützpunkt
+u_ship|Handelsschiff
+u_cargo|Frachtflugzeug
+u_war|Kriegsschiff
+u_jet|Kampfjet
+fq_buildN|⏳ im Bau: {x} Mon.
+fq_upN|⏳ Stufe {x}: {y} Mon.
+fq_build|Im Bau
+fq_up|Ausbau läuft
+fq_maxlv|Höchste Stufe
+fq_month|Diesen Monat schon genutzt
+fq_unit|Diese Anlage hat diesen Monat schon gehandelt
+fq_full|Kapazität voll
+fq_max|Limit in dieser Region erreicht
+fq_noRoom|Keine Region hat Platz für eine neue Anlage.
+lvTo|St. {x}
+catDone|diesen Monat ✓
+catFree|1 Aktion diesen Monat
+catRule|Nur 1 Aktion pro Kategorie und Monat: eine neue Anlage oder ein Ausbau.
+unitRule|Jede Anlage erlaubt 1 Einheitenaktion pro Monat: eine neue Einheit oder ein Upgrade.
+inc_xl|🚚 Landexporte
+inc_xs|🚢 Seeexporte
+inc_xa|✈️ Luftexporte
+cost_bases|🏯 Militärstützpunkte
+one_fac|🏗️ Anlagen (Häfen, Flughäfen, Stützpunkte)
+one_units|🚢 Schiffe und Flugzeuge
+one_trucks|🚚 Lkw
+lgTitle|📦 Exporte
+lgSeaAvg|Durchschnitt der Schiffe auf See
+lgPot|Exportpotenzial
+lgPortQ|Hafenqualität
+lgNote|Waren, die du nicht selbst transportieren kannst, werden über fremde Spediteure zu 55% ihres Potenzials verkauft. Lkw, Schiffe und Frachtflugzeuge steigern deine Exporte; Handel mit Verbündeten und Abkommenspartnern zahlt sich mehr aus.
+lgPorts|⚓ Häfen
+lgPortNote|Je länger deine Küste, desto mehr Häfen kannst du bauen. Die Hafenstufe erhöht die Schiffskapazität. Häfen bringen auch Dienstleistungs- und Zolleinnahmen; gute Häfen (Mittelmeer, Nordsee, Ostasien) verdienen mehr.
+lgShips|🚢 Handelsschiffe
+atSea|auf See
+autoShip|Automatische Routen
+autoShipOn|Freie Schiffe fahren selbst die lukrativste Route
+autoShipOff|Du wählst die Route jedes Schiffs
+voyLeft|zurück in {x} Mon.
+shipIdle|⚓ Wartet im Hafen
+routePick|Route wählen
+noShips|Noch keine Handelsschiffe. Kauf eines in deinem Hafen.
+shipNote|Ein Schiff fährt los und bringt seine Einnahmen bei der Rückkehr: nahe Länder 3 Monate, mittlere 6 Monate, ferne 12 Monate. Ferne Märkte zahlen pro Monat etwas mehr. Du kannst gleichzeitig 4 Schiffe zu Verbündeten, 3 zu Abkommenspartnern und 1 zu anderen schicken.
+lgLandlocked|Du hast keine Küste. Seehandel braucht eine Küstenregion.
+lgAir|🛫 Flughäfen
+noAptYet|Du hast noch keinen Flughafen.
+lgTourB|Tourismusschub
+lgAirNote|Flughäfen kosten mehr als Häfen. Jede Stufe erhöht die Frachtflugzeugkapazität und die Tourismuseinnahmen. Frachtflugzeuge verdienen jeden Monat; ihre Stufe erhöht die Ladung.
+lgTrucks|🚚 Lkw
+trkRoom|Du kannst diesen Monat bis zu {x} Lkw kaufen
+noLandNb|Du hast keine Landnachbarn (oder bist mit allen im Krieg / unter Embargo), daher können Lkw nicht exportieren.
+trkNote|Lkw exportieren nur zu Landnachbarn; sie brauchen keinen Hafen oder Flughafen, transportieren aber wenig. Das Lkw-Limit wächst mit der Zahl der Landnachbarn und mit Straßen-/Bahnprojekten.
+fupTitle|⬆ {v} · {r}: Stufe {x}
+fupC2|Bauzeit: {x} Monate
+fupC3_port|Mehr Schiffskapazität und Hafeneinnahmen
+fupC3_apt|Mehr Frachtflugzeugkapazität und Tourismuseinnahmen
+fupC3_lnd|Mehr Truppen stationierbar und stärkere regionale Verteidigung
+fupC3_nav|Mehr Kapazität für Kriegsschiffe
+fupC3_afb|Mehr Kapazität für Kampfjets
+fupDone|⬆ Ausbau von {v} begonnen
+ubuyTitle|+ {v}
+ubuyC_ship|Unternimmt Handelsfahrten und steigert die Seeexporte
+ubuyC_cargo|Bringt jeden Monat Luftexporteinnahmen
+ubuyC_war|Erhöht die Seemacht: Seeangriffe, Verteidigung und Blockaden
+ubuyC_jet|Erhöht die Luftmacht: Multiplikator für Angriff und Verteidigung
+ubuyDone|+ {v} gekauft
+uupTitle|⬆ {v}: Stufe {x}
+uupC_cargo|Trägt mehr und verdient mehr
+uupC_war|Stärker in der Flotte
+uupC_jet|Bringt mehr Luftmacht
+uupDone|⬆ {v} verbessert
+fnewTitle|+ Neu: {v} · {r}
+fnewC_port|Kapazität für Handelsschiffe und Hafeneinnahmen
+fnewC_apt|Kapazität für Frachtflugzeuge und Tourismuseinnahmen
+fnewC_lnd|Garnisonskapazität und regionale Verteidigung
+fnewC_nav|Kapazität für Kriegsschiffe; ermöglicht Seeangriffe
+fnewC_afb|Kapazität für Kampfjets
+fnewDone|+ Bau von {v} begonnen: {r}
+trkTitle|+{x} Lkw
+trkC2|Mehr Exporte zu Landnachbarn
+trkC3|Bis zu {x} Lkw diesen Monat
+trkDone|+{x} Lkw gekauft
+routeTitle|🚢 Route wählen

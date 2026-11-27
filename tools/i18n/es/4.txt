@@ -1,0 +1,159 @@
+integC1|Escuelas, incentivos de asentamiento y servicios públicos: {m} al mes
+integC2|Tarda unos {x} meses (más rápido con control ≥ 55%)
+integC3|Disturbios separatistas si el control cae por debajo del 40%
+integC4|Al completarse, la región es totalmente tuya
+satTitle|👑 Estado satélite: {n}
+satC1|{x} región(es) se independizan como {n}, pero siguen en tu alianza
+satC2|Te paga el 12% de sus ingresos como tributo
+satC3|Su ejército te apoya como aliado
+satC4|Se separa si cae su lealtad
+integDoing|🤝 Integración: {s}
+taBtn|📜 Acuerdo comercial
+taHave|📜 Acuerdo comercial en vigor
+taTitle|📜 Acuerdo comercial con {n}
+taC1|Probabilidad de aceptación {s}
+taC2|Ingresos portuarios y aduaneros +3% para ambos (hasta 10 acuerdos)
+taC3|Si rechaza, no podrás volver a pedirlo en 6 meses
+embBtn|🚫 Embargo
+embLift|✅ Levantar embargo
+embTitle|🚫 Embargo a {n}
+embC1|Sus ingresos comerciales caen un {x}% y sus importaciones de alimentos y energía se encarecen
+embC2|Tu propio comercio se reduce un 3%
+embC3|{n} se resentirá (-35)
+embOn|🚫 Les aplicas un embargo
+embByThem|🚫 Te aplican un embargo
+peaceBtn|🕊️ Mesa de paz
+peaceTitle|🕊️ Paz con {n}
+peaceWhite|Paz blanca
+peaceRep|Exigir reparaciones · {m}
+peaceLand|Exigir territorio · {r}
+peacePay|Pagar reparaciones · {m}
+peaceNote|La aceptación depende del equilibrio de fuerzas y del cansancio bélico de ambos. La paz trae una tregua de 24 meses; si la rompes, el mundo y los mercados te castigan.
+truceLbl|🕊️ Tregua: {x} m
+peaceOfferT|🕊️ Oferta de paz
+peaceOfferTxt|{n} quiere poner fin a la guerra.
+peaceOfferPay|{n} ofrece {m} en reparaciones a cambio de la paz.
+peaceAccept|Aceptar
+peaceRefuse|Rechazar
+vasBtn|👑 Ofrecer protección
+vasTitle|👑 Protección para {n}
+vasC1|Probabilidad de aceptación {s}
+vasC2|{n} pasa a ser tu satélite: entra en tu alianza y paga el 12% de sus ingresos
+vasC3|Si rechaza, las relaciones empeoran
+dashTitle|📊 Indicadores
+powTitle|🌍 Equilibrio de poder
+powRank|Tu puesto: {x}.
+warsTitle|⚔️ Guerras y treguas
+noWars|No estás en guerra.
+wwLbl|Cansancio bélico
+satTitle2|👑 Estados satélite
+satLoy|lealtad {s}
+taTitle2|📜 Acuerdos comerciales
+embTitle2|🚫 Embargos
+coalName|Coalición contra {n}
+bt_def|🛡️ Pacto de defensa
+bt_eco|💱 Unión económica
+bt_car|🛢️ Cártel de recursos
+btNote_def|Ataca a un miembro y todo el pacto entra en guerra.
+btNote_eco|Los miembros comercian más e importan más barato.
+btNote_car|Los miembros ganan un 15% más con la exportación de energía.
+promTitle|🗳️ Promesas electorales
+promNote|En los 12 meses previos a las elecciones puedes hacer hasta 2 promesas: el apoyo sube durante la campaña. Si te reeligen, debes cumplirlas en 24 meses o el pueblo te castigará con dureza.
+pr_tax|Sin subidas de impuestos
+pr_hosp|2 hospitales nuevos
+pr_edu|Presupuesto educativo 120%+
+pr_jobs|3 proyectos de infraestructura/empleo
+pr_army|Sueldo militar 120%+
+promGive|Prometer
+promMade|Prometido
+promTrack|Seguimiento: quedan {x} m
+promOkS|en camino ✓
+promBadS|aún no
+promWhen|Las promesas se abren 12 meses antes de las elecciones.
+E_plague2|🦠 Pasó una epidemia: gracias a tus inversiones en salud, las pérdidas fueron bajas.
+L_pjDone|🏗️ {i} {v} terminado ({r}).
+L_portUp|⚓ El puerto de {r} alcanzó el nivel {x}.
+L_famine|🚨 ¡HAMBRUNA! Se agotaron las reservas de alimentos (mes {x}). Trabajadores y jubilados están furiosos y la población cae.
+L_famineEnd|🌾 La hambruna ha terminado.
+L_foodLow|⚠️ Reservas de alimentos por debajo de 1,2 meses. Sube el objetivo en Desarrollo > Alimentos o invierte en agricultura.
+L_enShort|⚡ Escasez de energía: solo se cubre el {s} de tus necesidades y la producción cae.
+L_rateUp|📈 Tu calificación crediticia subió: {v}
+L_rateDown|📉 Tu calificación crediticia bajó: {v}
+L_wbDone|🏛️ Préstamo del Banco Mundial devuelto por completo.
+L_imfDone|🆘 Préstamo del FMI cerrado.
+L_wbWarn|⚠️ Aviso del Banco Mundial: se incumple la condición de educación o bienestar. Corrígelo el mes que viene o se reclamará el préstamo.
+L_wbCall|🏛️ El Banco Mundial reclamó el préstamo: el resto se sumó a tu deuda a tipo de mercado.
+L_default|🚨 ¡IMPAGO! No pudiste pagar tus deudas: se condonó el 45%, pero pierdes el acceso a los mercados durante 36 meses y se embargan los ingresos portuarios.
+L_aiDefault|💸 {n} entró en impago.
+L_satBreak|💔 ¡Tu satélite {n} declaró la independencia!
+L_satBreakW|💔 {n} se liberó de {n2}.
+L_separat|🔥 Protestas separatistas en {r}: el control cayó.
+L_integDone|🤝 {r} está totalmente integrada: ahora es territorio central.
+L_peaceOk|🕊️ Paz firmada con {n}. Tregua de 24 meses.
+L_peaceNo|✋ {n} rechazó tu oferta de paz.
+L_peaceOffer|🕊️ {n} quiere la paz. Responde desde la pestaña Estado.
+L_peaceOfferPay|🕊️ {n} ofrece {m} en reparaciones a cambio de la paz (pestaña Estado).
+L_truceBrk|⚠️ TREGUA ROTA: rompiste la tregua con {n}. El mundo y los mercados reaccionan.
+L_expelled|💔 Te expulsaron de «{b}» por romper una tregua.
+L_defPact|🛡️ Se activa el pacto de defensa «{b}»: ¡todos sus miembros te declararon la guerra!
+L_taOk|📜 Acuerdo comercial firmado con {n}.
+L_taNo|✋ {n} rechazó el acuerdo comercial.
+L_embMe|🚫 {n} te impuso un embargo: el comercio y las importaciones se complican.
+L_embLift|✅ {n} levantó su embargo.
+L_embYou|🚫 Impusiste un embargo a {n}.
+L_embYouOff|✅ Levantaste el embargo a {n}.
+L_aiTrade|📜 {n} y {n2} firmaron un acuerdo comercial, {w}.
+L_aiProj|🏗️ {n} construye {i} {v}, {w}.
+L_dirOil|🛢️ ¡CRISIS DEL PETRÓLEO! Un shock de oferta disparó los precios.
+L_dirOilDown|🛢️ Los precios del petróleo se hundieron: exceso de oferta.
+L_dirRec|📉 RECESIÓN MUNDIAL: la economía mundial se contrae y suben los tipos (8 meses).
+L_dirFood|🌾 Crisis alimentaria mundial: la sequía subió los precios mundiales un 35%.
+L_dirCartel|🛢️ El cártel energético recortó la producción: el petróleo se encareció.
+L_dirRef|🧳 Ola de refugiados: llegaron a tu país {x} personas que huyen de la guerra en {n}.
+L_dirCoalMe|⚠️ ¡Los vecinos que temen tu poder formaron «{b}» contra ti!
+L_dirCoal|🌍 {n} se hizo demasiado fuerte: sus vecinos formaron «{b}».
+L_dirAid|🏛️ Las instituciones internacionales anunciaron un paquete de emergencia para {n}, en pleno colapso.
+L_promDue|🗳️ Debes cumplir tus promesas electorales en {x} meses.
+L_promOk|🗳️ Promesa cumplida: «{v}». Sube la confianza pública.
+L_promBad|🗳️ Promesa incumplida: «{v}». ¡El pueblo está furioso!
+L_satNew|👑 {n} es ahora tu estado satélite.
+L_vasNo|✋ {n} rechazó tu oferta de protección.
+L_imfTake|🆘 Acuerdo con el FMI firmado: empieza la austeridad.
+L_wbTake|🏛️ Préstamo de desarrollo del Banco Mundial aprobado.
+why_en|para reducir su dependencia energética
+why_food|por seguridad alimentaria
+why_def|para reforzar su defensa
+why_ctl|para controlar las tierras conquistadas
+why_eco|para hacer crecer su economía
+repEco|📦 Alimentos {f} · ⚡ Energía {e} · 🏦 Calificación {r}
+tut_s_dash|["📊 Indicadores","El pulso de tu país: calificación crediticia, reservas de alimentos, independencia energética, inversión extranjera, investigación, munición y cansancio bélico. Un indicador en rojo pide una decisión."]
+tut_fin_debt|["🏦 Deuda y calificación","▲ Emite bonos para conseguir liquidez; el Banco Mundial presta barato para el desarrollo y el FMI presta en crisis.<br>▼ Los intereses se pagan cada mes. Peor calificación, tipos más altos; si no pagas, caes en impago: 36 meses sin acceso a los mercados."]
+tut_dev_food|["🌾 Seguridad alimentaria","La producción sigue las estaciones: alta en la cosecha, baja en invierno. El excedente se exporta y el déficit se importa.<br>▲ Un objetivo de reservas mayor protege del hambre y los bloqueos.<br>▼ Por debajo de 0,6 meses de reservas hay hambruna: trabajadores y jubilados se enfadan, cae la población y llegan huelgas y revueltas."]
+tut_dev_en|["⚡ Energía","Tu déficit energético se importa al precio mundial del petróleo; en una crisis del petróleo la factura se multiplica. El excedente se exporta.<br>▲ Los proyectos solares, hidroeléctricos y nucleares dan independencia.<br>▼ Si un bloqueo limita las importaciones, la producción cae."]
+tut_dev_pj|["🏗️ Inversiones","Hospitales, universidades, carreteras, regadío, fábricas... Cada proyecto se construye en una región, lleva tiempo y su efecto crece poco a poco. Aquí se sugiere el que antes se amortiza.<br>▼ Todo proyecto tiene mantenimiento mensual. Paciencia: los rendimientos maduran en 1-3 años."]
+tut_a_ammo|["💥 Munición","Cada campaña y cada defensa gastan munición. Si se acaba, el poder de tu ejército casi se reduce a la mitad.<br>▲ Las guerras cortas y rápidas son un plan.<br>▼ Una guerra larga sin planta de munición ni compras es un desastre."]
+sp_slogan|Lidera tu nación. Dirige el mundo.
+sp_sub|Cada mes una decisión, cada decisión un legado.
+sp_play|▶ Jugar
+cxLbl|Estilo de juego
+cx_s|🎈 Casual
+cx_c|🧠 Detallado
+cx_s_d|Impuestos, presupuesto, pueblo, ejército, alianzas, puertos, aeropuertos y bases. Sin alimentos, energía, proyectos, deuda, intereses ni despliegue; cada decisión actúa rápido y con fuerza.
+cx_c_d|Todos los sistemas activos: alimentos, energía, proyectos, deuda y calificación, tipo oficial, despliegue y bases. Las decisiones tienen efectos pequeños que se acumulan; reclutamiento y equipo limitados por mes. Cada mes exige más decisiones.
+perYr| /año
+cbrTitle|🏦 Tipo de interés oficial
+cbrNeutral|neutral {s}
+cbrInf|Efecto en la inflación
+cbrGrow|Efecto en la economía
+cbrDebt|Tipo de la nueva deuda
+cbrApL|Efecto en la aprobación
+cbrNote|Tipo del banco central. Puedes moverlo como máximo ±1 punto al mes (rango 0,5%–20%).
+cbrE1|Si lo subes, baja la inflación, llega inversión extranjera y los jubilados (ahorradores) se alegran; pero la economía se frena, pedir prestado se encarece y trabajadores y jóvenes (deudores) se enfadan.
+cbrE2|Si lo bajas, la economía se acelera y la deuda se abarata; pero sube la inflación y los ahorros de los jubilados se derriten.
+cbrTitleC|🏦 Tipo oficial: {a} > {b}
+depTitle|🪖 Tropas desplegadas
+depNow|Tropas desplegadas aquí
+depCap|Capacidad
+depCapInf|ilimitada (base)
+depLocal|Defendiendo la región
+depRisk|Riesgo de ataque

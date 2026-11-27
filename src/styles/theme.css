@@ -1,0 +1,39 @@
+/* =====================================================================
+   v4.4 TEMA DEĞİŞKENLERİ
+   Varsayılan: açık tema (kırık beyaz kâğıt, koyu mürekkep, altın vurgu).
+   html.night: Gece modu (koyu tonlar).
+   Yazı tipleri değişmedi (sistem yazı tipi + Avenir başlıklar + TMTitle logo).
+   ===================================================================== */
+:root{
+ --bg:#f0eee9;--panel:#f8f6f2;--panel2:#fdfcfa;--line:#e2ddd3;--line2:#d5cfc3;
+ --text:#1c2029;--mute:#72757d;--title:#1a1e26;
+ --accent:#1f232b;--accentInk:#ffffff;--gold:#a2793a;--goldBg:#a2793a1f;
+ --pri:#1f232b;--pri2:#1f232b;--priInk:#ffffff;
+ --steel:#ebe7df;--steel2:#dcd6ca;
+ --blue:#3d6aa8;--green:#2b8754;--red:#c0453b;--warn:#a87517;
+ --sea:#d7dde3;--track:#e8e4dc;--track2:#d9d4c9;--hair:#1c202914;--inputBg:#efebe3;
+ --selBg:#efe8da;--scrim:#1a1d2399;--knob:#ffffff;
+ --redBg:#f6e3e0;--redLine:#e5bcb6;--redInk:#a3362d;
+ --plusBg:#e3f0e7;--plusInk:#22744a;--minusBg:#f6e3e0;--minusInk:#a3362d;
+ --sh1:0 1px 2px #2a24180f,0 4px 14px #2a241812;--sh2:0 -8px 30px #2a24181f;--sh3:0 14px 40px #2a241826;
+ --g1:#f7f5f0;--g2:#e9e5dc;--spMap:#bdb4a3;
+ --mapLine:#f8f6f2;--mapMine:#1f232b;--mapSel:#1f232b;
+ --navOn:#1f232b;
+}
+html.night{
+ --bg:#0e131a;--panel:#151b24;--panel2:#1a222d;--line:#27313e;--line2:#2f3a48;
+ --text:#ebe7df;--mute:#97a0ad;--title:#d9dde4;
+ --accent:#e8e3d8;--accentInk:#12161c;--gold:#cda866;--goldBg:#cda86622;
+ --pri:#e8e3d8;--pri2:#e8e3d8;--priInk:#12161c;
+ --steel:#1f2833;--steel2:#2f3a48;
+ --blue:#7aa6dc;--green:#6cc08b;--red:#e06a63;--warn:#d9a86c;
+ --sea:#0a0f15;--track:#ffffff10;--track2:#ffffff1c;--hair:#ffffff10;--inputBg:#0b1016;
+ --selBg:#222c39;--scrim:#000000b8;--knob:#aab3c0;
+ --redBg:#3a1f24;--redLine:#5a2e36;--redInk:#f3aaa6;
+ --plusBg:#1d3a2b;--plusInk:#8fe0b0;--minusBg:#3a1f24;--minusInk:#f19a95;
+ --sh1:0 1px 2px #0006,0 6px 18px #0005;--sh2:0 -10px 30px #0009;--sh3:0 14px 40px #000a;
+ --g1:#16202d;--g2:#080c11;--spMap:#7f93ad;
+ --mapLine:#0e131a;--mapMine:#ffffff;--mapSel:#ffffff;
+ --navOn:#e8e3d8;
+ color-scheme:dark;
+}

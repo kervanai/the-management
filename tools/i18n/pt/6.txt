@@ -1,0 +1,50 @@
+routeNote|A lista começa pela rota mais lucrativa. Os valores entram no tesouro ao fim da viagem. 🤝 aliado, 📜 acordo comercial; números: seus navios lá / limite.
+voyMo|{x} m
+noDest|Nenhum destino adequado.
+shipSent|🚢 Navio zarpou para {n} ({x} m)
+L_shipOut|🚢 Seu navio mercante zarpou para {n} ({x} m).
+L_shipBack|🚢 Seu navio voltou de {n} com {m}.
+L_facDone|{i} {v} pronto: {r}.
+L_facUp|{i} {v} chegou ao nível {x}: {r}.
+goLogi|🚢 Logística
+goBases|🏯 Bases
+navEdgeL|Vantagem naval
+bsPower|⚖️ Poder naval e aéreo
+navScore|Pontuação naval
+airScore|Pontuação aérea
+airAtt|Bônus de ataque
+airDef|Bônus de defesa
+bsRivals|Vizinhos fortes:
+bsNote|Cada instalação permite 1 ação de unidades por mês (unidade nova ou melhoria); cada tipo de base permite 1 ação de instalações por mês (base nova ou melhoria).
+bsLand|🏯 Bases terrestres
+noBase|Ainda não há base deste tipo.
+bsLandNote|Bases terrestres aumentam quantas tropas podem ser posicionadas na região e sua defesa (8% por nível). Construa bases em regiões conquistadas para manter grandes guarnições lá.
+bsNav|🛳️ Bases navais
+bsNavNote|Você precisa de pelo menos uma base naval pronta para atacar pelo mar. O número e o nível dos navios de guerra definem as chances de desembarque, a força dos bloqueios e a defesa costeira.
+bsAir|🛩️ Bases aéreas
+bsAirNote|Os caças somam ao multiplicador de ataque e defesa em toda batalha terrestre (até +90% / +70%). O nível dos caças aumenta a contribuição deles.
+tut_dev_logi|["🚢 Logística e exportações","Suas exportações passam por três canais: 🚚 caminhões para vizinhos terrestres, 🚢 navios pelo mar e ✈️ aviões de carga pelo ar. Sem transporte próprio, os produtos saem mais baratos por transportadoras estrangeiras.<br>Um litoral longo permite muitos portos; os níveis de portos e aeroportos definem a capacidade de navios e aviões. Todo mês você tem 1 ação de portos e 1 de aeroportos."]
+tut_a_bases|["🏯 Bases militares","Construa bases terrestres, navais e aéreas. As terrestres definem quantas tropas uma região comporta, as navais abrigam navios de guerra e as aéreas, caças. Ataques pelo mar exigem uma base naval. Cada base permite 1 ação de unidades por mês."]
+eqAirMoved|✈️ O poder aéreo agora vem dos caças em Bases.
+L_reqSent|📨 Seu pedido de ajuda a {n} foi entregue; a resposta chega no fim do mês.
+L_reqVoid|✋ {n} não é mais seu aliado; seu pedido de ajuda expirou.
+reqSentToast|📨 Pedido enviado a {n}. Você verá a resposta nas notificações no fim do mês.
+reqPending|⏳ Seu pedido a este aliado aguarda resposta (fim do mês).
+reqPendingS|aguardando resposta
+L_surprise|⚡ Ataque surpresa! {n} atacou {r} sem nenhum aviso da inteligência.
+L_jointAtk|⚔️ {x} aliados de {n} se juntaram ao ataque com suas próprias tropas!
+recCapL|Você pode recrutar até {x} neste mês
+disCapL|Até {x} podem ser dispensados
+recCapNote|O limite mensal depende do tamanho do exército e da população em idade ativa; exércitos pequenos podem crescer proporcionalmente mais rápido. Estudantes e aposentados não podem servir.
+bn:Atlantic Defense Pact|Pacto de Defesa do Atlântico
+bn:Eurasian Security Organization|Organização de Segurança Eurasiática
+bn:Gulf Energy Council|Conselho de Energia do Golfo
+bn:Southeast Asian Union|União do Sudeste Asiático
+bn:Southern Cone Market|Mercado do Cone Sul
+bn:Pacific Defense Treaty|Tratado de Defesa do Pacífico
+bn:Eastern Pact|Pacto do Leste
+bn:West African Community|Comunidade da África Ocidental
+bn:Southern African Community|Comunidade da África Austral
+bn:Sahel Alliance|Aliança do Sahel
+bn:Bolivarian Alliance|Aliança Bolivariana
+bn:North African Energy Union|União Energética do Norte da África

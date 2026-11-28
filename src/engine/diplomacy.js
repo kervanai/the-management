@@ -153,6 +153,8 @@ function resolveAidRequests(rep){
 }
 function fmtAmtE(v){return v<0.1?fmtDec(v,3):v<1?fmtDec(v,2):v<10?fmtDec(v,1):fmtNum(v);}
 function normalizeState(){
+  if(S.nextConf===undefined)S.nextConf=S.month>=48&&S.nextElection-24>S.month?S.nextElection-24:0;
+  if(S.pcls===undefined)S.pcls=S.opt&&S.opt.mode==='real'?realDifficulty(S.player):1;
   S.opt.mode=S.opt.mode||'bal';FORT_RATIO=S.opt.mode==='real'?2.6:1.6;
   for(const n of S.nat){n.inv=n.inv||{agri:0,tour:0,exp:0};}
   S.reqLog=S.reqLog||[];S.netHist=S.netHist||[];

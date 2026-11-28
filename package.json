@@ -1,6 +1,6 @@
 {
   "name": "the-management",
-  "version": "4.4.1",
+  "version": "4.5.0",
   "private": true,
   "description": "Dünya haritası üzerinde ülke yönetilen, çevrimdışı çalışan 2 boyutlu mobil strateji oyunu.",
   "type": "module",

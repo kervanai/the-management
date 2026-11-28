@@ -14,7 +14,12 @@ for (const j of jobs) {
   const key = `${j.cx}/${j.mode}/${j.diff}/${j.country ?? 'rnd'}/${j.seed}`;
   if (done.has(key)) continue;
   const t0 = Date.now();
-  const G = loadEngineFast({ seed: j.seed, extra: pol + ';globalThis.__FAST=1;' });
+  // v4.5: j.imm = ölümsüz kayıt (seçim/güven oylaması/ayaklanma oyunu bitirmez), j.u = oyuncunun destek kaydırmasına ek puan,
+  // j.bal = BAL üzerine yazılacak değerler. Her ay oylamada kullanılan destek kaydedilir.
+  const hook = `;globalThis.__FAST=1;globalThis.__supM=[];{const __cp=checkPolitics;checkPolitics=function(P){globalThis.__supM.push(Math.round(support(P,econ(P))*10)/10);return __cp(P);};}
+    ${j.bal ? `{const o=${JSON.stringify(j.bal)};for(const k in o)BAL[k]=o[k];}` : ''}
+    ${j.u ? `{const u=${+j.u};for(const k of ['s','c']){BAL.bal[k]=BAL.bal[k].map(v=>v+u);BAL.real[k]=BAL.real[k].map(r=>r.map(v=>v+u));}}` : ''};`;
+  const G = loadEngineFast({ seed: j.seed, extra: pol + hook });
   const REG = G.REG;
   let pid = j.country == null ? null : REG.findIndex(r => r.en === j.country);
   G.resetProd(); G.newGame(pid ?? 0, { size: 200, diff: j.diff, mode: j.mode, cx: j.cx });
@@ -22,8 +27,9 @@ for (const j of jobs) {
   pid = G.S.reg[pid].o;
   G.resetProd(); G.newGame(pid, { size: 200, diff: j.diff, mode: j.mode, cx: j.cx });
   const S = () => G.S, P = () => S().nat[pid];
-  S().tut = false; G.RND = G.Math.random; G.eval('globalThis.__simStats=null');
-  const lab = j.mode === 'real' ? G.realDifficulty(pid) : -1;
+  S().tut = false; G.RND = G.Math.random; G.eval('globalThis.__simStats=null;globalThis.__supM=[]');
+  if (j.imm) S().immortal = true;
+  const lab = j.mode === 'real' ? S().pcls : -1;
   const r = { key, ...j, name: REG[pid].en, lab, sup: [], regs0: G.owned(pid).length };
   let err = null;
   for (let m = 0; m < CAP && !S().over; m++) {
@@ -39,6 +45,8 @@ for (const j of jobs) {
   r.war = S().log.filter(l => l.k === 'L_conquer').length; r.lost = S().log.filter(l => l.k === 'L_invaded').length;
   r.elWins = S().log.filter(l => l.k === 'L_elWin').length;
   r.stats = G.eval('globalThis.__simStats');
+  if (j.imm) r.supM = G.eval('globalThis.__supM');
+  r.confWins = S().log.filter(l => l.k === 'L_confWin').length;
   r.err = err; r.ms = Date.now() - t0;
   fs.writeSync(out, JSON.stringify(r) + '\n');
 }

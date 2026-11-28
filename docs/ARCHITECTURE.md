@@ -59,7 +59,7 @@ endMonth()
               v4NationStep > gıda, kredi notu, sömürge, logiStep (inşaat, sefer dönüşü, otomatik rota)
     her bölge: nüfus, kontrol, isyan, projeler, işgal merdiveni
     aiWars (botların saldırıları ve oyuncuya planlar), diplomasi, AI Direktörü, seçim vaatleri
-    rastgele olay, siyaset (seçim, darbe)
+    rastgele olay, siyaset (seçim ve sandık sapması, güven oylaması, halk ayaklanması, darbe)
   aylık bilanço defteri (ledClose/ledOpen)
 ```
 
@@ -69,6 +69,7 @@ endMonth()
 
 | Nerede | Ne |
 |---|---|
+| `engine/config.js` `BAL` (v4.5) | yalnızca oyuncu için: seçmen kesimlerinin destek hedefi kaydırması (Dengeli: tarz × zorluk; Gerçekçi: tarz × zorluk × ülke sınıfı), iktidar yıpranması (`fat`, yıl başına puan, en fazla `fatCap`), sandık sapması (`sigma`), seçimden 24 ay sonraki güven oylaması eşiği (`conf`), halk ayaklanması (`riot.t` eşik, `riot.p` aylık ihtimal). Ülke sınıfı `S.pcls` = `realDifficulty` (seçim ekranındaki etiket). Kurulumdaki Dengeli mod dengelemesi (`apOff`) bu kaydırmayı silmez (`CALIB` sırasında oyuncu da `DIFFS.ap` kullanır). |
 | `engine/config.js` `DIFFS` | zorluk: bot saldırı sıklığı ve eşikleri, oyuncuya karşı üstünlük (`edge`), istihbarat (`spy`), seferberlik (`mob`), hazırlık (`prep`), müttefik katılımı (`join`), yatırım hızı (`build`) |
 | `engine/logistics.js` | tesis ve birim fiyatları, bakım, ihracat katsayıları, liman hizmet geliri |
 | `engine/energy.js` `PWR` | santral üretimi, maliyet, bakım, seviye maliyet artışı |

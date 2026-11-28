@@ -64,6 +64,9 @@ globalThis.POLICIES.expert = function () {
   const cx = CX();
   const left = S.nextElection - S.month;
   const sup = support(P, e);
+  // v4.5: ara dönem güven oylaması ve halk ayaklanması
+  const ct = confT(), lc = ct && S.nextConf > S.month ? S.nextConf - S.month : 1e9;
+  const riotT = (BAL.riot.p[S.opt.diff] || 0) > 0 ? BAL.riot.t : 0;
   const W = { w: e.work, s: e.students * 0.5, r: e.elderly * 1.3, a: e.army };
   const totW = W.w + W.s + W.r + W.a || 1;
   const step = (v, d, lo, hi) => Math.round(clamp(v + d, lo, hi) * 100) / 100;
@@ -81,7 +84,7 @@ globalThis.POLICIES.expert = function () {
       e = econ(P);
       // önce en az oy getiren harcamayı kıs, sonra vergiyi artır
       const cuts = [['pen', 'r'], ['edu', 's'], ['wel', 'w']].filter(([k]) => P[k] > 0.85).sort((a, b) => (W[a[1]] / totW) * (P.ap[a[1]] < 50 ? 2 : 1) - (W[b[1]] / totW) * (P.ap[b[1]] < 50 ? 2 : 1));
-      if (cuts.length && left > 12) P[cuts[0][0]] = step(P[cuts[0][0]], -0.05, 0.5, 2);
+      if (cuts.length && left > 12 && lc > 6 && sup > riotT + 8) P[cuts[0][0]] = step(P[cuts[0][0]], -0.05, 0.5, 2);
       else if (P.tax < (left <= 24 ? 0.33 : 0.38)) { P.tax = step(P.tax, 0.01, 0, 0.6); st.taxUp++; }
       else if (P.treasury < R * 3) for (const k of RK) if (P.res[k] > 0) { sellRes(P, k, P.res[k] * 0.25); st.sell++; }
       if (P.army > e.pop * 0.004 && P.treasury < R * 0.5) { const n = Math.floor(P.army * 0.05); disband(P, n); st.dis++; }
@@ -95,14 +98,14 @@ globalThis.POLICIES.expert = function () {
   // ---------- 3) Seçim ----------
   const mood = Object.keys(W).filter(g => g !== 'a').sort((a, b) => (P.ap[a] - 55) * W[a] - (P.ap[b] - 55) * W[b]);
   const worst = mood[0];
-  if ((e.net / R > 0.03 && P.treasury > R * 2) || (left <= 18 && e.net / R > -0.03 && P.treasury > R * 1.5) || P.treasury > R * 14) {
+  if ((e.net / R > 0.03 && P.treasury > R * 2) || ((left <= 18 || lc <= 10 || sup < riotT + 6) && e.net / R > -0.03 && P.treasury > R * 1.5) || P.treasury > R * 14) {
     // rahat bütçe: en çok oy kaybettiren kesimin harcamasını artır
     const slot = { w: 'wel', s: 'edu', r: 'pen' }[worst];
     if (P.ap[worst] < 62 && P[slot] < 1.4) P[slot] = step(P[slot], 0.05, 0.5, 2);
     else if (P[slot] < 1 && P.ap[worst] < 70) P[slot] = step(P[slot], 0.05, 0.5, 2);
     else if (P.tax > 0.26 && P.ap.w < 60) { P.tax = step(P.tax, -0.01, 0, 0.6); st.taxDn++; }
   }
-  const need = left <= 14 ? 57 : left <= 24 ? 54 : 0;
+  const need = Math.max(left <= 14 ? 57 : left <= 24 ? 54 : 0, lc <= 10 ? ct + 6 : 0, riotT ? riotT + 6 : 0);
   if (sup < need || P.ap.w < 25) {
     let best = null;
     for (const m of MEDIA) { if (!mediaReady(m) || m.id === 'san') continue; const c = mediaCost(P, m); if (c > P.treasury * 0.35) continue;

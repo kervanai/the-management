@@ -32,6 +32,7 @@
   "src/i18n/lang/hi.js",
   "src/i18n/lang/ar.js",
   "src/i18n/strings.v44.js",
+  "src/i18n/strings.v45.js",
   "src/engine/core.js",
   "src/engine/static.js",
   "src/engine/config.js",

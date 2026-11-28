@@ -6,7 +6,8 @@ function renderPeople(){
   openSheet(t('tabPeople'),`
   <div class="card"><h3>${t('approval')} <span class="${sup<50?'neg':'pos'}">${t('poll',{s:pct(sup/100,1)})}</span></h3>
    ${['w','s','r','a'].map(k=>apBar(k,P.ap[k],tt[k])).join('')}
-   <div class="note">${t('peopleNote',{x:le})}</div>
+   <div class="note">${t('peopleNote',{x:le})}</div>${(()=>{const ct=confT(),lc=ct&&S.nextConf>S.month?S.nextConf-S.month:1e9,rp=BAL.riot.p[S.opt.diff]||0;
+     const a=[];if(lc<le)a.push(t('confNote',{x:lc,t:ct}));if(rp>0)a.push(t('riotNote',{t:BAL.riot.t}));if(BAL.fat[S.opt.diff]>0)a.push(t('fatigueNote'));a.push(t('voteNoise'));return `<div class="note">${a.join(' · ')}</div>`;})()}
   </div>
   <div class="card"><h3>${t('campaigns')} <span>${t('campNote')}</span></h3>
    <div class="mgrid">${MEDIA.map(m=>{const rd=mediaReady(m);const cd=(S.cool[m.id]||0)-S.month;

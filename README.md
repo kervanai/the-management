@@ -110,7 +110,7 @@ tools/
   i18n/                 çeviri kaynakları (<dil>/*.txt), doğrulama ve üretim betikleri
 docs/ARCHITECTURE.md    mimari, veri modeli, tur akışı, denge ayarları
 docs/I18N.md            çeviri iş akışı, yeni dil ekleme
-docs/DENGE-ANALIZI.md   12 mod × 300 oyunluk bot simülasyonu, sonuçlar ve denge önerileri
+docs/DENGE-ANALIZI.md   v4.5 denge hedefleri, 12 mod × 100 bot oyunuyla ölçüm ve sonuçlar
 ```
 
 Kod klasik `<script>` dosyalarıdır (ES modülü değil); bu sayede oyun derlemeden `file://` ile de açılır. Ayrıntılar: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -139,6 +139,6 @@ Ayarlar > Müzik açılınca sırayla, döngüde çalar. Tek dosyalık `The_Mana
 
 ## Sürüm
 
-v4.4.1. Değişiklikler: [CHANGELOG.md](CHANGELOG.md)
+v4.5.0. Değişiklikler: [CHANGELOG.md](CHANGELOG.md)
 
 Lisans henüz belirlenmedi.

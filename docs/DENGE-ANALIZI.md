@@ -1,226 +1,181 @@
-# Denge analizi: 12 mod × 100 bot oyunu (v4.4.0)
+# Denge analizi v4.5: hedef tablolar ve 1200 bot oyunu
 
-Bu belge, "akıllı bir oyuncu 100 oyunun kaçını kazanır?" sorusunu 1200 simülasyonla yanıtlar ve oyunun dengesine dair somut öneriler verir.
-Oyun kodunda bu analiz sonucunda **hiçbir denge değişikliği yapılmadı**; öneriler uygulanmayı bekliyor.
+Bu belge, v4.5'te oyunun kaybetme ihtimallerini istenen tablolara göre nasıl ayarladığımızı ve sonucu 12 mod × 100 uzman bot oyunuyla ölçtüğümüzü anlatır. Önceki ölçüm (v4.4.0, hiçbir denge değişikliği yokken) en altta özetlendi.
+
+"Kazanmak" 8 yıl (96 ay) iktidarda kalmak demek: 48. ve 96. aydaki iki seçimi, 72. aydaki güven oylamasını ve arada çıkabilecek işgal ya da ayaklanmayı atlatmak.
 
 ## Kısa cevap
 
-"Kazanmak" burada **8 yıl (96 ay) iktidarda kalmak**, yani 48. ve 96. aydaki iki seçimi de atlatmak demek. Oyunun bir bitiş çizgisi olmadığı için (dünya hâkimiyeti pratikte ulaşılmaz) en anlamlı ölçü bu.
+8 yılı tamamlama oranı (Gerçekçi satırları kolay/orta/zor ülke 34/33/33 karışımıdır):
 
-| Zorluk | 100 oyunda kazanılan | Ortalama ilerleme |
-|---|---:|---:|
-| Kolay | **88** | 92 ay |
-| Orta | **70** | 86 ay |
-| Zor | **57** | 77 ay |
+| Oyun tarzı · Mod | Kolay | Orta | Zor |
+|---|---:|---:|---:|
+| Yüzeysel · Gerçekçi | %74 (hedef 65–80) | %47 (40–55) | %23 (25–30) |
+| Yüzeysel · Dengeli | %78 (65–80) | %48 (40–55) | %26 (25–30) |
+| Detaylı · Gerçekçi | %64 (60–75) | %46 (35–45) | %21 (20–25) |
+| Detaylı · Dengeli | %68 (60–75) | %39 (35–45) | %19 (20–25) |
 
-- **Yüzeysel** tarz (%61), **Detaylı** tarzdan (%82) belirgin şekilde daha zor. Adlarının çağrıştırdığının tersi.
-- **Gerçekçi** mod (%65), **Dengeli** moddan (%78) daha zor; fark ülke seçiminden geliyor.
-- Kaybedilen 343 oyunun **292'si seçimle** (219'u ilk seçimde, 73'ü ikincide), **51'i işgalle** bitti. Darbe, maaş krizi veya iflasla biten oyun **sıfır**.
-- İlk iki yılda neredeyse hiç kimse kaybetmiyor (24. ayda hayatta kalma %91–100). Oyun 48. aydaki ilk seçimde karara bağlanıyor.
+- 8\. yıl sütununda 12 modun 9'u hedef aralığında. Diğer üçü aralığın 1–2 puan dışında: Yüzeysel · Gerçekçi · Zor %23, Detaylı · Dengeli · Zor %19, Detaylı · Gerçekçi · Orta %46.
+- Yıllık hayatta kalma tablosunun 60 hücresinden 42'si aralıkta. Dışarıda kalanların çoğu 1–5 puan uzakta. 100 oyunluk bir ölçümde yüzde değerinin kendi belirsizliği ±5 puan civarında.
+- Ülke sınıfı tablosunun 18 kazanma hücresinden 11'i aralıkta. Sınıf başına 33–34 oyun olduğu için buradaki belirsizlik ±8 puan.
+- Eksenler: **Yüzeysel %49, Detaylı %43** (Yüzeysel artık daha kolay). Gerçekçi ve Dengeli ikisi de %46. Kolay %71, Orta %45, Zor %22.
+
+## Ne değişti (v4.5)
+
+Bütün yeni kurallar yalnızca oyuncu ülkesine uygulanır; botların ekonomisi ve davranışı aynı. Ayarlar `engine/config.js` içindeki `BAL` tablosunda.
+
+1. **Sandık sapması.** Seçimde oy oranı = anketteki destek + rastgele sapma (normal dağılım, standart sapma 5 puan). Eskiden %50,1 ile her zaman kazanılıyordu; artık %55 ile seçime girenin kaybetme ihtimali yaklaşık %16, %60 ile %2.
+2. **Güven oylaması.** Her seçim zaferinden 24 ay sonra meclis güven oylaması yapar (ilk kez 72. ayda). Eşik Kolay'da %44, Orta ve Zor'da %45; oy aynı sapmayla hesaplanır.
+3. **Halk ayaklanması.** Orta ve Zor'da destek %40'ın altındaysa her ay hükümet düşebilir: her 10 puanlık açık için %5.
+4. **İktidar yıpranması.** İktidardaki her yıl için işçi, genç ve emekli kesimlerinin destek hedefinden Kolay'da 1, Zor'da 0,5 puan düşer (Orta'da 0; en fazla 12 puan).
+5. **Seçmen zorluğu ayrı ayarlanıyor.** İşçi, genç ve emekli kesimlerinin destek hedefine eklenen puan:
+
+| | Kolay | Orta | Zor |
+|---|---:|---:|---:|
+| Yüzeysel · Dengeli | +12 | −8 | −16,5 |
+| Detaylı · Dengeli | −10 | −21,5 | −27 |
+| Yüzeysel · Gerçekçi (kolay / orta / zor ülke) | +3 / +3 / +12 | −6 / +1,5 / +1,5 | −18 / −3 / +2 |
+| Detaylı · Gerçekçi (kolay / orta / zor ülke) | −11,5 / +0,5 / +6,5 | −13 / −5,5 / −1,5 | −22,5 / −2,5 / −2,5 |
+
+   Ülke sınıfı, ülke seçim ekranındaki zorluk etiketiyle aynı hesaptır (`realDifficulty`). Zor ülkelerin kaydırması daha yumuşak çünkü bu ülkeler zaten bütçe açığı ve güçlü komşularla başlıyor. Kaydırma ne kadar büyük görünürse görünsün oyuncu bunu harcama, vergi ve kampanyayla telafi edebilir; uzman bot da bunu yapıyor. Bütçesi rahat olan Dengeli ülkelerde bu yüzden daha büyük değerler gerekti.
+6. **Botların ilk saldırısı.** Botlar oyuncuya ilk saldırıyı Kolay'da 24., Orta'da 20., Zor'da 9. aydan önce planlamaz (önceden 15/10/6). Böylece zor ülkeler ilk iki yılda toplu halde işgal edilmiyor.
+7. **Hata düzeltmesi.** Dengeli modda oyun kurulumu, destek hedeflerini 57'ye çekerken zorluk farkının %80'ini de siliyordu: Kolay ile Zor arasındaki seçmen farkı fiilen 9 değil 2 puandı. Artık oyuncunun kaydırması kurulumdan etkilenmiyor.
+
+Uzman bot yeni kurallara göre güncellendi: sıradaki oylamaya (seçim ya da güven oylaması) göre hazırlanıyor, ayaklanma eşiğinin altına düşmemek için kampanya yapıyor ve oylamaya yakın harcama kısmıyor.
 
 ## Yöntem
 
-- **Modlar:** Oyun tarzı (Yüzeysel/Detaylı) × Mod (Gerçekçi/Dengeli) × Zorluk (Kolay/Orta/Zor) = 12 mod, her biri 100 oyun, 200 ülkelik dünya.
-- **Gerçekçi mod:** Ülke seçimindeki zorluk etiketine göre üç temsilci ülke seçildi ve 100 oyun üçe bölündü: kolay ülke **Türkiye** (34 oyun), orta ülke **İran** (33), zor ülke **Rusya** (33). Üçü de büyük, sık seçilecek ülkeler.
-- **Dengeli mod:** Bütün ülkeler eşit zorlukta olduğu için her oyunda rastgele bir ülke.
-- **Başlangıç:** v4.4 kuralıyla oyuncu ittifaksız, düşmansız ve bütün ülkelerin görüşü nötr başlar.
-- **Uzman bot** (`tools/sim/policies.js`, `POLICIES.expert`): her ay oyuncunun arayüzden yapabildiği hamleleri yapar, kural dışı hiçbir şey yapmaz. Öncelik sırası:
-  1. Devlet batmasın, maaşlar ödensin. Açıkta önce tehdit düşükse ordu küçültülür, sonra az oy getiren harcama kısılır, en son vergi artar. Seçime 24 aydan az kala vergi %33'ü geçmez; Detaylı'da gerekirse tahvil çıkarılır.
-  2. Ordu sadakati %40'ın altına inerse maaş artırılır, gerekirse kampanya yapılır.
-  3. Seçim: bütçe rahatsa en mutsuz kesimin harcaması artırılır. Seçime 14 ay kala destek %57'nin altındaysa oy başına en verimli kampanya seçilir. Detaylı'da seçim vaadi verilir.
-  4. Savunma ve diplomasi: komşuların zayıf bölgemize saldırı şansı ölçülür (zorluk avantajı dahil). Tehdit varsa asker, savunma ekipmanı, sahil güvenliği ve seferberlik. Güçlü bir ittifaka girilir, tehlikeli komşuya hediye verilir, ticaret anlaşmaları yapılır, barış teklifleri kabul edilir.
-  5. Büyüme: yatırımlar, en kısa sürede kendini ödeyen proje, lojistik.
-  6. Fetih: yalnızca tehdit düşükken ve kazanma şansı %85'in üzerindeyse.
-- **Sınır:** Her oyun en fazla 96 ay oynandı (iki seçim). Daha uzun koşmuş ilk oyunlar 96. ayda kesildi.
-- **Veriler:** `docs/sim/denge-ozet-v44.json` (özet), `docs/sim/denge-ham-v44.jsonl.gz` (koşulan bütün oyunlar; analize her hücreden iş listesi sırasıyla hedef sayıda oyun alındı), `docs/sim/isler-A.json` ve `isler-B.json` (iş listeleri ve tohumlar).
-- **Tekrarlanabilirlik:** `node tools/sim/batch.mjs <iş listesi> <çıktı> expert 96`, sonra `node tools/sim/analyze.mjs <çıktılar> --per=100 --jobs=docs/sim/isler-A.json,docs/sim/isler-B.json --json=özet.json` ve `node tools/sim/report.mjs özet.json`.
+- **Ölçüm:** 12 mod × 100 oyun, 200 ülkelik dünya, her oyun en fazla 96 ay. Gerçekçi modda her modun 100 oyunu 34 kolay, 33 orta ve 33 zor sınıf ülkeye bölündü. Ülkeler, o oyun tarzı ve zorlukta ilgili sınıfa düşen ülkelerden rastgele seçildi (nüfusu 5 milyonun üstündekiler; zor sınıf az ülke içerdiği için orada 2 milyon). Örnekler:
+  - **Zor sınıf:** Rusya, Afganistan, Kuzey Kore, Yunanistan, Gürcistan, Moldova; Yüzeysel'de ayrıca Kanada, Bulgaristan, Bolivya, Angola, Moğolistan, Sırbistan, Azerbaycan.
+  - **Orta sınıf:** Japonya, Mısır, İran, Kolombiya, Ukrayna gibi 39–41 ülke.
+  - **Kolay sınıf:** Türkiye, ABD, Çin, Almanya, Brezilya gibi 72–80 ülke.
 
-**Sınırlamalar.** Bot sezgisel bir oyuncudur. Çok iyi bir insan özellikle seçim öncesi bütçe döngüsünde daha iyi, savaş ve fetihte farklı oynayabilir; bot neredeyse hiç fetih yapmaz (oyun başına 0–0,8 emir). Gerçekçi modda her zorluk sınıfı tek ülkeyle temsil edildi. Ülke başına 33–34 oyun olduğu için ülke satırlarında ±10 puanlık oynama normaldir.
+  Dengeli modda her oyunda rastgele bir ülke oynandı.
+- **Kalibrasyon:**
+  1. **Kayıt oyunları (1260 oyun).** Bu oyunlarda seçim kaybı oyunu bitirmedi; her ay oylamada kullanılacak destek kaydedildi. Her oyunda kaydırmaya rastgele bir puan eklendi. Böylece kaydırmanın desteğe ne kadar geçtiği ay ay ölçüldü (Gerçekçi'de %60–85; bot farkın bir kısmını telafi ediyor).
+  2. **Parametre seçimi.** Bu kayıtlardan sandık sapması, güven oylaması eşiği, ayaklanma ve yıpranma değerleri yıllık hayatta kalma eğrisine göre seçildi. Kaydırmalar 8. yıl hedefine göre ayarlandı.
+  3. **Ölçüm ve düzeltme.** Ardından asıl ölçüm koşuldu. Hedeften uzak kalan modların kaydırması iki kez düzeltilip yalnızca o modlar yeniden oynatıldı. Her modun 100 oyunu tek bir ayarla oynandı ve tablodaki ayarlar `config.js`'teki son değerlerin aynısı.
+- **Tekrarlanabilirlik:**
+  - `node tools/sim/batch.mjs docs/sim/isler-v45.json çıktı.jsonl expert 96` aynı 1200 oyunu (aynı ülkeler ve rastgele tohumlarla) yeniden oynatır.
+  - Ardından `node tools/sim/analyze.mjs çıktı.jsonl --per=100 --json=özet.json` ve `node tools/sim/report.mjs özet.json docs/sim/hedefler-v45.json`.
+  - Kalibrasyon betikleri: `tools/sim/cal/`.
+- **Veriler:**
+  - `docs/sim/denge-ozet-v45.json`: özet.
+  - `docs/sim/denge-ham-v45.jsonl.gz`: 1200 oyunun ham kaydı.
+  - `docs/sim/hedefler-v45.json`: istenen hedef aralıkları.
+
+## Sonuçlar
+
+Tablolarda kalın sayı ölçülen değer, parantez içi istenen aralık. ⚠ işareti aralığın dışını gösterir; tek değer verilen hedeflerde ±2 puan aralık sayıldı.
+
+### Yıllara göre ayakta kalma (%): sonuç (hedef)
+
+| Oyun tarzı · Mod · Zorluk | 1. yıl | 2–3. yıl | 4. yıl (1. seçim) | 6. yıl | 8. yıl (2. seçim) |
+|---|---:|---:|---:|---:|---:|
+| Yüzeysel · Gerçekçi · Kolay | **100** (100) | **100** (100) | **85** (80–90) | **81** (80–85) | **74** (65–80) |
+| Yüzeysel · Gerçekçi · Orta | **100** (100) | **99** (95–100) | ⚠ **69** (60–65) | ⚠ **63** (55–60) | **47** (40–55) |
+| Yüzeysel · Gerçekçi · Zor | ⚠ **99** (95) | **88** (85–95) | **46** (40–50) | **35** (35–40) | ⚠ **23** (25–30) |
+| Yüzeysel · Dengeli · Kolay | **100** (100) | **100** (100) | **87** (80–90) | ⚠ **86** (80–85) | **78** (65–80) |
+| Yüzeysel · Dengeli · Orta | **100** (100) | **94** (90–95) | **65** (60–65) | **57** (55–60) | **48** (40–55) |
+| Yüzeysel · Dengeli · Zor | ⚠ **100** (95) | **87** (80–90) | **44** (40–50) | **37** (35–40) | **26** (25–30) |
+| Detaylı · Gerçekçi · Kolay | **100** (100) | **100** (100) | **84** (80–90) | **80** (80–85) | **64** (60–75) |
+| Detaylı · Gerçekçi · Orta | **100** (100) | ⚠ **96** (90–95) | ⚠ **67** (55–60) | ⚠ **58** (50–55) | ⚠ **46** (35–45) |
+| Detaylı · Gerçekçi · Zor | ⚠ **100** (95) | **87** (80–90) | **40** (40–50) | ⚠ **32** (35–40) | **21** (20–25) |
+| Detaylı · Dengeli · Kolay | **100** (100) | **100** (100) | ⚠ **77** (80–90) | ⚠ **75** (80–85) | **68** (60–75) |
+| Detaylı · Dengeli · Orta | **100** (100) | ⚠ **84** (90–95) | **60** (55–60) | **53** (50–55) | **39** (35–45) |
+| Detaylı · Dengeli · Zor | ⚠ **100** (95) | **87** (80–90) | **50** (40–50) | ⚠ **44** (35–40) | ⚠ **19** (20–25) |
+
+### Gerçekçi modda ülke sınıfına göre: 8 yılı tamamlayan · ortalama ay (hedef)
+
+| Oyun tarzı · Zorluk | Kolay ülke | Orta ülke | Zor ülke |
+|---|---:|---:|---:|
+| Yüzeysel · Kolay | **%91** (%90) · 95 ay (90–96) | **%73** (%60–80) · 86 ay (75–90) | **%58** (%50–60) · 82 ay (55–65) |
+| Yüzeysel · Orta | ⚠ **%71** (%75) · 90 ay (70–80) | **%48** (%45–55) · 75 ay (50–60) | ⚠ **%21** (%30–40) · 73 ay (40–50) |
+| Yüzeysel · Zor | ⚠ **%29** (%35–40) · 69 ay (50–55) | **%27** (%25–30) · 66 ay (40–50) | **%12** (%10–20) · 57 ay (20–40) |
+| Detaylı · Kolay | ⚠ **%82** (%85) · 93 ay (85–96) | **%64** (%60–70) · 88 ay (70–85) | **%45** (%45–55) · 81 ay (50–60) |
+| Detaylı · Orta | **%68** (%70) · 88 ay (65–75) | ⚠ **%39** (%40–50) · 80 ay (45–55) | **%30** (%25–35) · 64 ay (35–45) |
+| Detaylı · Zor | ⚠ **%29** (%30–35) · 68 ay (40–50) | **%24** (%20–25) · 66 ay (30–40) | ⚠ **%9** (%10–15) · 50 ay (15–35) |
 
 ### Mod mod sonuçlar (1200 oyun, her oyun en fazla 96 ay)
 
-| Oyun tarzı · Mod · Zorluk | Oyun | 8 yılı tamamlayan | Ortalama ilerleme (ay) | Medyan (ay) | Seçim kaybı | İşgal | Maaş/darbe |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Yüzeysel · Gerçekçi · Kolay | 100 | **%75** | 90,2 | 96 | 25 (%25) | – | – |
-| Yüzeysel · Gerçekçi · Orta | 100 | **%38** | 76,3 | 96 | 62 (%62) | – | – |
-| Yüzeysel · Gerçekçi · Zor | 100 | **%31** | 65,8 | 48 | 69 (%69) | – | – |
-| Yüzeysel · Dengeli · Kolay | 100 | **%85** | 90,7 | 96 | 15 (%15) | – | – |
-| Yüzeysel · Dengeli · Orta | 100 | **%73** | 83,5 | 96 | 20 (%20) | 7 (%7) | – |
-| Yüzeysel · Dengeli · Zor | 100 | **%66** | 81,1 | 96 | 19 (%19) | 15 (%15) | – |
-| Detaylı · Gerçekçi · Kolay | 100 | **%100** | 96 | 96 | – | – | – |
-| Detaylı · Gerçekçi · Orta | 100 | **%86** | 94,1 | 96 | 14 (%14) | – | – |
-| Detaylı · Gerçekçi · Zor | 100 | **%60** | 81,1 | 96 | 40 (%40) | – | – |
-| Detaylı · Dengeli · Kolay | 100 | **%92** | 92,6 | 96 | 8 (%8) | – | – |
-| Detaylı · Dengeli · Orta | 100 | **%81** | 88,7 | 96 | 12 (%12) | 7 (%7) | – |
-| Detaylı · Dengeli · Zor | 100 | **%70** | 80,5 | 96 | 8 (%8) | 22 (%22) | – |
-
-### Yıllara göre ayakta kalma (%)
-
-| Oyun tarzı · Mod · Zorluk | 1. yıl | 2. yıl | 4. yıl (1. seçim) | 6. yıl | 8. yıl (2. seçim) |
-|---|---:|---:|---:|---:|---:|
-| Yüzeysel · Gerçekçi · Kolay | 100 | 100 | 88 | 88 | 75 |
-| Yüzeysel · Gerçekçi · Orta | 100 | 100 | 59 | 59 | 38 |
-| Yüzeysel · Gerçekçi · Zor | 100 | 100 | 37 | 37 | 31 |
-| Yüzeysel · Dengeli · Kolay | 100 | 100 | 89 | 89 | 85 |
-| Yüzeysel · Dengeli · Orta | 100 | 98 | 76 | 76 | 73 |
-| Yüzeysel · Dengeli · Zor | 99 | 97 | 75 | 74 | 66 |
-| Detaylı · Gerçekçi · Kolay | 100 | 100 | 100 | 100 | 100 |
-| Detaylı · Gerçekçi · Orta | 100 | 100 | 96 | 96 | 86 |
-| Detaylı · Gerçekçi · Zor | 100 | 100 | 69 | 69 | 60 |
-| Detaylı · Dengeli · Kolay | 100 | 100 | 93 | 93 | 92 |
-| Detaylı · Dengeli · Orta | 100 | 100 | 87 | 85 | 81 |
-| Detaylı · Dengeli · Zor | 100 | 91 | 76 | 74 | 70 |
-
-### Gerçekçi modda ülke zorluğuna göre (her biri 100 oyun)
-
-| Oyun tarzı · Zorluk | Türkiye (kolay ülke) | İran (orta ülke) | Rusya (zor ülke) |
-|---|---:|---:|---:|
-| Yüzeysel · Kolay | %100 · ort. 96 ay | %100 · ort. 96 ay | %24 · ort. 79 ay |
-| Yüzeysel · Orta | %79 · ort. 96 ay | %24 · ort. 68 ay | %9 · ort. 64 ay |
-| Yüzeysel · Zor | %85 · ort. 96 ay | %6 · ort. 52 ay | %0 · ort. 48 ay |
-| Detaylı · Kolay | %100 · ort. 96 ay | %100 · ort. 96 ay | %100 · ort. 96 ay |
-| Detaylı · Orta | %100 · ort. 96 ay | %94 · ort. 96 ay | %64 · ort. 90 ay |
-| Detaylı · Zor | %100 · ort. 96 ay | %79 · ort. 92 ay | %0 · ort. 55 ay |
+| Oyun tarzı · Mod · Zorluk | Oyun | 8 yılı tamamlayan | Ortalama ilerleme (ay) | Seçim kaybı | Güven oylaması | Halk ayaklanması | İşgal | Darbe / maaş |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Yüzeysel · Gerçekçi · Kolay | 100 | **%74** | 87,8 | 22 (%22) | 4 (%4) | – | – | – |
+| Yüzeysel · Gerçekçi · Orta | 100 | **%47** | 79 | 44 (%44) | 4 (%4) | – | 5 (%5) | – |
+| Yüzeysel · Gerçekçi · Zor | 100 | **%23** | 64 | 51 (%51) | 10 (%10) | 2 (%2) | 14 (%14) | – |
+| Yüzeysel · Dengeli · Kolay | 100 | **%78** | 89,5 | 21 (%21) | 1 (%1) | – | – | – |
+| Yüzeysel · Dengeli · Orta | 100 | **%48** | 75,6 | 35 (%35) | 6 (%6) | 1 (%1) | 10 (%10) | – |
+| Yüzeysel · Dengeli · Zor | 100 | **%26** | 63,5 | 48 (%48) | 7 (%7) | 6 (%6) | 13 (%13) | – |
+| Detaylı · Gerçekçi · Kolay | 100 | **%64** | 87,3 | 31 (%31) | 4 (%4) | – | 1 (%1) | – |
+| Detaylı · Gerçekçi · Orta | 100 | **%46** | 77,2 | 39 (%39) | 9 (%9) | 2 (%2) | 4 (%4) | – |
+| Detaylı · Gerçekçi · Zor | 100 | **%21** | 61,4 | 51 (%51) | 6 (%6) | 1 (%1) | 20 (%20) | 1 |
+| Detaylı · Dengeli · Kolay | 100 | **%68** | 84,5 | 30 (%30) | 2 (%2) | – | – | – |
+| Detaylı · Dengeli · Orta | 100 | **%39** | 71,6 | 33 (%33) | 7 (%7) | 15 (%15) | 6 (%6) | – |
+| Detaylı · Dengeli · Zor | 100 | **%19** | 66,8 | 55 (%55) | 5 (%5) | 13 (%13) | 8 (%8) | – |
 
 ### Eksenler
 
-| Grup | Oyun | 8 yılı tamamlayan | Ortalama ay | Seçim kaybı | İşgal |
-|---|---:|---:|---:|---:|---:|
-| Yüzeysel | 600 | %61 | 81,3 | 210 (%35) | 22 (%4) |
-| Detaylı | 600 | %82 | 88,8 | 82 (%14) | 29 (%5) |
-| Gerçekçi | 600 | %65 | 83,9 | 210 (%35) | – |
-| Dengeli | 600 | %78 | 86,2 | 82 (%14) | 51 (%9) |
-| Kolay | 400 | %88 | 92,4 | 48 (%12) | – |
-| Orta | 400 | %70 | 85,6 | 108 (%27) | 14 (%4) |
-| Zor | 400 | %57 | 77,1 | 136 (%34) | 37 (%9) |
+| Grup | Oyun | 8 yılı tamamlayan | Ortalama ay | Seçim kaybı | Güven oylaması | Halk ayaklanması | İşgal |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yüzeysel | 600 | %49 | 76,6 | 221 (%37) | 32 (%5) | 9 (%2) | 42 (%7) |
+| Detaylı | 600 | %43 | 74,8 | 239 (%40) | 33 (%6) | 31 (%5) | 39 (%7) |
+| Gerçekçi | 600 | %46 | 76,1 | 238 (%40) | 37 (%6) | 5 (%1) | 44 (%7) |
+| Dengeli | 600 | %46 | 75,2 | 222 (%37) | 28 (%5) | 35 (%6) | 37 (%6) |
+| Kolay | 400 | %71 | 87,3 | 104 (%26) | 11 (%3) | – | 1 (%0) |
+| Orta | 400 | %45 | 75,9 | 151 (%38) | 26 (%7) | 18 (%5) | 25 (%6) |
+| Zor | 400 | %22 | 63,9 | 205 (%51) | 28 (%7) | 22 (%6) | 55 (%14) |
 
-### Dengeli modda ülke büyüklüğü
+## Hedeflerin birbiriyle çeliştiği yerler
 
-| Başlangıç | Oyun | 8 yılı tamamlayan | Ortalama ay | İşgal |
-|---|---:|---:|---:|---:|
-| tek bölge | 600 | %78 | 86,2 | 51 (%9) |
+İstenen tabloların bazı parçaları aynı anda sağlanamaz. Önceliği yıllık hayatta kalma tablosuna ve ülke sınıfı kazanma oranlarına verdim.
 
-### Botun ortalama hamleleri (oyun başına)
+1. **Ülke sınıfı tablosundaki ortalama aylar.** Bunlar aynı satırdaki kazanma oranıyla ve yıllık tabloyla matematiksel olarak uyuşmuyor. Örnek: Yüzeysel · Kolay · zor ülke için %50–60 kazanma ve ortalama 55–65 ay isteniyor.
+   - Kazananlar 96 ay oynadığına göre yalnızca onlar ortalamaya en az 48 ay katar.
+   - Yıllık tabloda Kolay'da ilk 3 yıl kimse kaybetmediğine göre kaybedenler de en erken 48. ayda gider.
+   - Bu durumda ortalama en az 70 ay olur.
+
+   Kazanma oranları tutturuldu; ortalama aylar bu yüzden hedefin üstünde.
+2. **Zor'da 1. yıl %95.** Ölçümde 99–100 çıktı. İlk yılda %5 kaybı doğal olarak üretecek bir şey yok: yeni hükümetin desteği ilk yıl henüz eşiklerin altına inmiyor, botların ilk saldırısı da 9. aydan sonra. İlk yıl kaybını yapay olarak eklemek (örneğin sebepsiz darbe) oyuncuya haksız gelirdi. Zor'da kayıplar 2. ve 3. yılda başlıyor (2–3. yıl sütunu hedefte: %87–88).
+3. **Eksen hedefleri** (8 yıl için Yüzeysel ~%65, Detaylı %55–60). Yıllık tablonun kendi ortalaması Yüzeysel için %49, Detaylı için %43 ediyor. Yıllık tabloya uyuldu: Yüzeysel artık Detaylı'dan 6 puan daha kolay (v4.4'te 21 puan daha zordu).
+4. **"Dengeli ülkeler, Gerçekçi'nin kolay ülkeleri gibi davransın."** Yıllık tablo Dengeli ve Gerçekçi için aynı değerleri istiyor; Gerçekçi satırları ise kolay, orta ve zor ülkelerin karışımı. İkisini birden sağlamak mümkün değil. Dengeli, yıllık tablodaki aralıklara oturtuldu. Bu yüzden "Gerçekçi, Dengeli'den zor" farkı genel ortalamada kayboldu (ikisi de %46). Fark artık ülke seçiminde: Gerçekçi'de aynı zorlukta kolay ülke, zor ülkeden 17–50 puan daha sık kazanıyor.
+5. **Detaylı · Orta, Gerçekçi.** Ülke sınıfı tablosunun ortalaması (%70/45/30 → %48) yıllık tablonun 35–45 aralığının üstünde. Aradaki bir değer hedeflendi: %46.
+6. **Orta'da ilk seçim.** Yüzeysel ve Detaylı Gerçekçi · Orta'da 4. yılda %67–69 hayatta (hedef 55–65), buna karşılık 8. yıl hedefte. Uzman bot ilk seçimden önce desteği toparlamakta çok başarılı; kayıplar ikinci seçime kayıyor. Bunu düzeltmek için yıpranmayı eksiye çevirmek (zamanla kolaylaşan bir oyun) gerekirdi; mantıksız olduğu için yapılmadı.
+
+## Gözlemler
+
+- **Kayıp nedenleri.** Kaybedilen oyunların çoğu hâlâ seçimde bitiyor (1200 oyunda 460).
+  - Güven oylaması 65 oyunu bitirdi.
+  - İşgal 81 oyunu bitirdi. Bunların çoğu Zor'da ve Gerçekçi zor ülkelerde (Afganistan, Gürcistan, Kuzey Kore).
+  - Halk ayaklanması 40 oyunu bitirdi. Bunların çoğu Detaylı · Dengeli'de, seçmeni en talepkâr modda.
+  - Darbe ya da maaş krizi 1 oyunu bitirdi.
+- **Kampanyalar.** Uzman bot Zor'da çok daha fazla kampanya yapıyor (Detaylı · Dengeli · Zor'da oyun başına 31, Kolay'da 11). Seçmenin talepkârlığı doğrudan bütçeye yansıyor.
+- **Kolay modda işgal.** Neredeyse hiç yok (400 oyunda 1). Kolay'da 4. yıldan 6. yıla düşüş güven oylamasından geliyor.
+
+## Önceki ölçüm (v4.4.0)
+
+Aynı yöntemle, denge değişikliği yapılmadan. Gerçekçi'de ülkeler Türkiye/İran/Rusya idi.
+
+| Zorluk | 8 yılı tamamlayan |
+|---|---:|
+| Kolay | %88 |
+| Orta | %70 |
+| Zor | %57 |
+
+Kaybın %85'i seçimdeydi ve ilk iki yılda neredeyse hiç kayıp yoktu. Yüzeysel (%61) Detaylı'dan (%82) daha zordu. Ayrıntılı v4.4 tabloları git geçmişinde (`docs/DENGE-ANALIZI.md`, v4.4.1) ve `docs/sim/denge-ozet-v44.json` dosyasında.
+
+### Botun ortalama hamleleri (v4.5, oyun başına)
 
 | Oyun tarzı · Mod · Zorluk | Kampanya | İttifak denemesi / başarı | Hediye | Ticaret ant. | Asker alımı | Terhis | Ekipman | Yatırım | Proje | Tahvil | Fetih emri | Ort. tehdit |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Yüzeysel · Gerçekçi · Kolay | 6,7 | 1,3 / 1 | 3,7 | 8,3 | 1,7 | 7,5 | 0,4 | 1,3 | 0 | 0 | 0,8 | 0,12 |
-| Yüzeysel · Gerçekçi · Orta | 10,3 | 1,4 / 1 | 2,3 | 7,1 | 3,3 | 8,8 | 0 | 0,8 | 0 | 0 | 0,6 | 0,16 |
-| Yüzeysel · Gerçekçi · Zor | 8,2 | 1,6 / 1 | 3,9 | 7,9 | 2,4 | 7,4 | 0 | 0,4 | 0 | 0 | 0,5 | 0,18 |
-| Yüzeysel · Dengeli · Kolay | 5,6 | 1,6 / 1 | 3 | 2,7 | 2,3 | 7,1 | 3,2 | 8,3 | 0 | 0 | 0 | 0,15 |
-| Yüzeysel · Dengeli · Orta | 4,6 | 1,5 / 1 | 4,3 | 4 | 4,3 | 7,8 | 2 | 3,1 | 0 | 0 | 0,1 | 0,27 |
-| Yüzeysel · Dengeli · Zor | 5 | 1,4 / 1 | 4,4 | 4,9 | 3,3 | 7,4 | 1,8 | 1,8 | 0 | 0 | 0,1 | 0,25 |
-| Detaylı · Gerçekçi · Kolay | 9,9 | 1,2 / 1 | 7,5 | 9,8 | 0,4 | 5,8 | 0,3 | 1,5 | 2,7 | 2,3 | 0,4 | 0,11 |
-| Detaylı · Gerçekçi · Orta | 21,4 | 1,3 / 1 | 5,6 | 8,4 | 0,7 | 6,7 | 0 | 1 | 1,9 | 3,6 | 0,1 | 0,13 |
-| Detaylı · Gerçekçi · Zor | 20,4 | 1,2 / 1 | 6,6 | 9 | 0,8 | 5,8 | 0 | 0,7 | 1,6 | 3,4 | 0,1 | 0,15 |
-| Detaylı · Dengeli · Kolay | 2,5 | 1,5 / 1 | 3,3 | 3,1 | 1,3 | 5,4 | 2,1 | 13,6 | 4,4 | 0,9 | 0 | 0,13 |
-| Detaylı · Dengeli · Orta | 6,2 | 1,4 / 1 | 6,5 | 5,3 | 2,9 | 7 | 2,6 | 6 | 3,1 | 1,9 | 0 | 0,26 |
-| Detaylı · Dengeli · Zor | 7,3 | 1,5 / 1 | 8,1 | 5,8 | 2,5 | 6,6 | 1,5 | 2,6 | 2,5 | 2,5 | 0 | 0,31 |
-
-
-## Bulgular ve dengeleme önerileri
-
-### 1. Oyun yalnızca seçim sandığında kaybediliyor
-1200 oyunda tek bir darbe, maaş krizi ya da iflas olmadı. Kaybedilen oyunların %85'i seçimde bitti; seçim kayıplarının da %75'i daha ilk seçimde geldi. İlk 24 ayda oyuncu hiçbir modda gerçek bir tehlikeyle karşılaşmıyor.
-
-Seçimi kaybeden oyunlarda destek daha **ilk yılın sonunda %48** civarında ve ikinci yıl **%43'e** iniyor. Kazanılanlarda %56'dan başlayıp yükseliyor. Yani sonuç büyük ölçüde başlangıç bütçesiyle belirleniyor; oyuncunun 3. ve 4. yılda yaptıkları az fark yaratıyor.
-
-**Öneri:** Orta oyuna gerilim ekle. Seçimler arasında ara seçim veya güven oylaması gibi bir kontrol noktası, ya da darbe ve grev riskinin gerçekten gerçekleşebileceği eşikler. Ayrıca ilk yıl için oyuncuya bütçe toparlama süresi tanıyan bir "balayı" etkisi düşünülebilir: ilk 12 ay destek kaybı yarıya inebilir.
-
-### 2. Zorluk farkının neredeyse tamamı tek bir ayardan geliyor
-`DIFFS.ap` (engine/config.js) her toplum kesiminin destek hedefini doğrudan kaydırıyor: Kolay **+4**, Orta **−2**, Zor **−5**. Kolay'dan Orta'ya geçiş tek başına 6 puanlık kalıcı bir kayıp. Eşik %50 ve başlangıç desteği %53–57 olduğu için bu fark belirleyici oluyor. İlk yıl sonu ortalama destek Kolay'da 57,3, Orta'da 53,9, Zor'da 52,6.
-
-En çarpıcı örnek İran'ı Yüzeysel tarzda oynamak: Kolay'da %100, Orta'da %24, Zor'da %6.
-
-**Öneri:** Basamakları yumuşat (örneğin +3 / −1 / −3). Zorluğu daha çok botların davranışına yükle (saldırı sıklığı, istihbarat, ittifak ortaklığı); bu ayarlar zaten var. Böylece Zor mod "seçmen sana baştan kızgın" değil, "dünya daha tehlikeli" anlamına gelir.
-
-### 3. "Yüzeysel" tarz, "Detaylı"dan daha zor
-Yüzeysel'de 100 oyunun 61'i, Detaylı'da 82'si kazanıldı. Bunun iki nedeni var:
-- Yüzeysel'de tahvil, proje ve seçim vaadi yok. Açık veren bir ülkenin seçmeni kızdırmadan bütçeyi kapatacak aracı kalmıyor.
-- Destek Yüzeysel'de hedefine daha hızlı yaklaşıyor (ayda %15, Detaylı'da %9). Kötü bir başlangıç daha çabuk sandığa yansıyor.
-
-**Öneri:** Yüzeysel'e tek düğmelik basit bir borçlanma ("acil kredi") ekle ya da desteğin yaklaşma hızını %10–12'ye çek. Yüzeysel tarzın yeni oyunculara yönelik olduğu düşünülürse, Kolay–Yüzeysel'in en az Kolay–Detaylı kadar kazanılabilir olması beklenir. Şu an Gerçekçi modda %75'e %100.
-
-### 4. Gerçekçi modda Rusya neredeyse oynanamıyor
-Rusya'nın kazanma oranları:
-
-| Zorluk | Yüzeysel | Detaylı |
-|---|---:|---:|
-| Kolay | %24 | %100 |
-| Orta | %9 | %64 |
-| Zor | %0 | %0 |
-
-Neden: Rusya başlangıçta gelirinin **%41'i kadar açık** veriyor ve ordu gideri gelirin **%40'ı**. Bot orduyu küçültüp açığı kapatmaya çalışsa da ilk seçime kadar destek %40–45'te kalıyor. İran da benzer bir durumda: açık %22, ordu gideri %21.
-
-"Zor ülke" etiketi doğru çalışıyor, sıralama tutarlı (Türkiye > İran > Rusya). Ancak Zor zorlukta %0, hiçbir stratejiyle kazanılamaz demek.
-
-**Öneri:** Gerçekçi modda başlangıç açığını gelirin %15–20'siyle sınırla ya da ordu bakımını ilk 24 ay için indirimli başlat. Zor ülkenin seçim ekranında neden zor olduğunu bir satırla göster (örneğin "ordu gideri bütçenin %40'ı").
-
-### 5. Dengeli modda tehlike işgal
-Dengeli modda işgalle biten oyunlar Kolay'da 0, Orta'da 14, Zor'da 37 (200 oyunda). İşgallerin çoğu 14. ile 48. ay arasında geliyor. Bu, Zor modun "dünya tehlikeli" tarafının çalıştığını gösteriyor; Gerçekçi modda büyük ülkeler seçildiği için işgal hiç görülmedi.
-
-Dengeli modda kazanılamayan ülkeler arasında Afganistan, Kazakistan, Kırgızistan, Laos, Paraguay ve Litvanya var: güçlü komşular arasında sıkışmış ülkeler. Örneklem ülke başına 3–4 oyun olduğu için bu yalnızca bir işaret.
-
-**Öneri:** Dengeli mod "her ülke eşit zorlukta" diyor ama coğrafya eşitlenmiyor. Komşu tehdidini de dengeleme hesabına kat ya da seçim ekranında "tehlikeli komşular" uyarısı göster.
-
-### 6. Kampanyalarla seçim "satın alınabiliyor"
-Detaylı · Gerçekçi · Orta/Zor modlarında bot oyun başına **20'den fazla** medya kampanyası yapıyor ve bu modlar %60–86 kazanılıyor. Kampanyalar kısa süreli ama bekleme süreleri dolunca üst üste tekrarlanabiliyor. Seçim öncesi 12 ayı kampanyayla doldurmak en güvenilir strateji.
-
-**Öneri:** Aynı kampanyanın 24 ay içinde tekrarında etkiyi azalt (örneğin her tekrarda −%30) ya da seçimden önceki 6 ayda kampanya maliyetini artır.
-
-### 7. İttifaka girmek çok kolay
-Oyuncu artık ittifaksız ve nötr ilişkilerle başlıyor. Yine de bot neredeyse her oyunda **ilk bir-iki denemede** bir ittifaka giriyor (kabul şansı görüş 0'da bile %30 ile başlıyor, güç farkı ve komşu tehdidiyle artıyor).
-
-**Öneri:** Nötr görüşte temel şansı %15–20'ye çek ya da ilk ittifak için birkaç ay iyi ilişki (hediye, ticaret anlaşması) şartı koy. "Dış ilişkilere sıfırdan başla" kuralı böylece daha anlamlı olur.
-
-### 8. Yatırımların geri ödeme süreleri
-Aşağıdaki tablo, her yatırımın kendini kaç ayda ödediğini gösteriyor (`node tools/sim/roi.mjs real`, Gerçekçi mod, Detaylı, Orta). ∞: parasal getirisi yok (destek veya mühimmat sağlıyor). –: o ülkede yapılamıyor.
-
-| Yatırım | Türkiye | İran | Rusya | Almanya | Kenya | Brezilya |
-|---|---:|---:|---:|---:|---:|---:|
-| Tarım yatırımı | 41 | 40 | 41 | 41 | 67 | 30 |
-| Turizm yatırımı | 47 | 43 | 41 | 48 | 64 | 40 |
-| İhracat yatırımı | 65 | 66 | 49 | 58 | 101 | 53 |
-| Sulama | 38 | 84 | 62 | 39 | 88 | 20 |
-| Makineleşme | 43 | 59 | 46 | 44 | 69 | 35 |
-| Sera | 55 | – | 68 | 57 | – | 43 |
-| Gıda sanayii | 43 | 83 | 83 | 45 | 168 | 21 |
-| Balıkçılık | 65 | – | 69 | 66 | – | – |
-| Okul | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
-| Üniversite | 310 | 261 | 262 | 307 | 2785 | 223 |
-| Meslek okulu | 30 | 27 | 27 | 30 | 50 | 25 |
-| Yol | 57 | 52 | 52 | 57 | 98 | 48 |
-| Demiryolu | 62 | 57 | 56 | 61 | 105 | 52 |
-| Elektrik şebekesi | 52 | 51 | 51 | 52 | 75 | 48 |
-| Konut | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
-| Kentsel dönüşüm | 107 | – | 97 | 106 | – | 89 |
-| Savunma sanayii | 104 | 92 | 96 | 101 | 114 | 99 |
-| Mühimmat fabrikası | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
-| Yeni liman | 42 | 35 | 65 | 55 | 42 | 65 |
-| Liman yükseltme | 30 | – | 46 | 88 | – | – |
-| Ticaret gemisi | 42 | – | 115 | 82 | – | – |
-| Tır | 32 | 64 | 55 | 50 | 81 | 80 |
-| Yeni havalimanı | 100 | 104 | 104 | 92 | 19 | 117 |
-| Kargo uçağı | 31 | 72 | 42 | 39 | – | – |
-| Güneş santrali | 66 | 64 | 89 | 69 | 28 | 42 |
-| Rüzgâr santrali | 33 | 40 | 43 | 34 | 32 | 41 |
-| Hidroelektrik | 33 | – | – | 34 | – | 41 |
-| Güneş santrali 4→5 yükseltme | 33 | 32 | 45 | 34 | 14 | 21 |
-| Kargo uçağı yükseltme | – | – | – | 33 | – | – |
-
-Göze çarpanlar:
-- **Meslek okulu Kenya dışında her ülkede 25–30 ayda** (Kenya'da 50) kendini ödüyor. En ucuz ve en hızlı kalem, üstelik işçi desteği de veriyor; her oyuncunun ilk yapacağı şey bu. **Öneri:** maliyet katsayısını 0,6'dan 0,8'e çıkar ya da verim etkisini %4'ten %3'e indir.
-- **Kenya'da yeni havalimanı 19 ayda, güneş santrali yükseltmesi 14 ayda** kendini ödüyor. Diğer ülkelerde bu süreler 92–117 ve 21–45 ay. Fakir ve turistik ülkelerde havalimanının turizm getirisi maliyete göre çok yüksek kalıyor; bu tam da "havalimanı bu kadar ucuz olursa herkes yapar" durumu. **Öneri:** havalimanı maliyetine ekonomi büyüklüğünden bağımsız bir taban koy ya da turizm getirisini ülke gelirine oranla sınırla. Santral yükseltme maliyetinin seviyeyle artışını dikleştir.
-- **Brezilya'da sulama 20, gıda sanayii 21 ayda** dönüyor (diğerlerinde 38–168). Tarım ülkesi için mantıklı, ama ortalamanın iki katı hızlı.
-- **Üniversite 223–310 ay** (Kenya'da 2785) — parasal olarak hiç dönmüyor. Değeri araştırma puanı ve destek; bu değer oyuncuya görünmüyorsa üniversite "boşa para" gibi görünür. **Öneri:** araştırma puanının neye yaradığını kartta göster ya da maliyeti düşür.
-- Rusya'da ticaret gemisi 115 ayda dönüyor; uzak ve donmuş limanlar için gerçekçi, sorun değil.
-
-## Özetle öncelik sırası
-
-1. **Zorluk basamakları** (`DIFFS.ap` +4/−2/−5 → +3/−1/−3): en büyük etki, tek satır.
-2. **Yüzeysel tarza basit borçlanma** ya da daha yavaş destek değişimi: Yüzeysel'in Detaylı'dan zor olması tasarım niyetine ters.
-3. **Gerçekçi modda başlangıç açığına tavan**: Rusya ve İran gibi ülkeler oynanabilir hâle gelir.
-4. **Orta oyuna gerilim**: ilk seçime kadar boş geçen 4 yıl.
-5. Meslek okulu, fakir ülkede havalimanı ve santral yükseltmesi maliyetleri; kampanya tekrarı; ittifak kabul şansı.
-
-Bu değişikliklerden sonra aynı tarama tekrar koşturulup sonuçlar karşılaştırılabilir.
+| Yüzeysel · Gerçekçi · Kolay | 3,8 | 1,4 / 1 | 1,9 | 4,6 | 2,5 | 4,4 | 1,4 | 3,4 | 0 | 0 | 0,5 | 0,11 |
+| Yüzeysel · Gerçekçi · Orta | 7,2 | 1,3 / 1 | 2,1 | 4,2 | 4,5 | 6,9 | 0,9 | 1,3 | 0 | 0 | 0,3 | 0,19 |
+| Yüzeysel · Gerçekçi · Zor | 12,5 | 1,3 / 1 | 2,2 | 4,5 | 2,5 | 4,7 | 0,9 | 1,1 | 0 | 0 | 0,3 | 0,2 |
+| Yüzeysel · Dengeli · Kolay | 3,9 | 1,4 / 1 | 3,6 | 3,6 | 3,9 | 7,5 | 2,8 | 9,2 | 0 | 0 | 0 | 0,18 |
+| Yüzeysel · Dengeli · Orta | 7,6 | 1,5 / 1 | 4,1 | 4,5 | 5,3 | 8 | 1,9 | 2 | 0 | 0 | 0,1 | 0,29 |
+| Yüzeysel · Dengeli · Zor | 10,6 | 1,4 / 1 | 2,6 | 3,8 | 2,9 | 8 | 1,2 | 0,9 | 0 | 0 | 0,1 | 0,27 |
+| Detaylı · Gerçekçi · Kolay | 10,8 | 1,4 / 1 | 3,9 | 5,7 | 1,6 | 5,7 | 1,3 | 5,2 | 2,8 | 2,4 | 0,5 | 0,16 |
+| Detaylı · Gerçekçi · Orta | 18,5 | 1,4 / 1 | 5,1 | 6 | 2,5 | 8,4 | 0,9 | 1,9 | 1,3 | 4 | 0,3 | 0,28 |
+| Detaylı · Gerçekçi · Zor | 20,2 | 1,5 / 1 | 5,1 | 6,4 | 2,4 | 7,4 | 1,1 | 0,3 | 1,2 | 3,7 | 0,2 | 0,33 |
+| Detaylı · Dengeli · Kolay | 11,1 | 1,5 / 1 | 3,8 | 3,8 | 1,3 | 7,1 | 2,6 | 5,7 | 3,9 | 2,1 | 0 | 0,17 |
+| Detaylı · Dengeli · Orta | 23,2 | 1,4 / 1 | 5,8 | 5 | 2,3 | 8,4 | 2,5 | 1,8 | 2,1 | 3,4 | 0 | 0,29 |
+| Detaylı · Dengeli · Zor | 31 | 1,4 / 1 | 4,4 | 3,9 | 1,6 | 7,2 | 1,3 | 1,4 | 2,1 | 4,5 | 0 | 0,26 |

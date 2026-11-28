@@ -1,5 +1,31 @@
 # Değişiklik günlüğü
 
+## v4.5.0
+
+**Denge: hedeflenen kazanma oranları**
+Oyuncunun kaybetme ihtimali, istenen yıllık hayatta kalma ve ülke sınıfı tablolarına göre yeniden ayarlandı. Ayarlar uzman botla oynanan kalibrasyon oyunlarıyla bulundu ve 12 mod × 100 oyunla ölçüldü. Ayrıntılar: [docs/DENGE-ANALIZI.md](docs/DENGE-ANALIZI.md).
+
+**Yeni siyaset kuralları** (yalnızca oyuncu ülkesi; botlar eskisi gibi)
+- **Sandık sapması:** seçimde oy oranı anketteki destekten rastgele sapar (standart sapma 5 puan). %53 ile seçime giren kaybedebilir, %48 ile giren kazanabilir. Sonuç mesajı gerçek oy oranını yazar.
+- **Güven oylaması:** her seçim zaferinden 24 ay sonra meclis güven oylaması yapar (ilk kez 72. ayda). Eşik Kolay'da %44, Orta ve Zor'da %45; altında hükümet düşer. 6, 3 ve 1 ay kala anket haberi gelir. Başlıkta sıradaki oylama gösterilir ("güvenoyuna X ay").
+- **Halk ayaklanması:** Orta ve Zor'da destek %40'ın altına inerse her ay hükümetin devrilme ihtimali vardır (her 10 puanlık açık için %5). %44'ün altında uyarı gelir.
+- **İktidar yıpranması:** iktidarda geçen her yıl seçmen kesimlerinin destek hedefinden puan düşer (Kolay 1, Orta 0, Zor 0,5 puan/yıl; en fazla 12).
+- **Seçmen zorluğu ayrı ayarlanıyor:** işçi, genç ve emekli kesimlerinin destek hedefi artık mod, oyun tarzı ve zorluğa göre (Gerçekçi modda ayrıca ülkenin kolay/orta/zor sınıfına göre) ayrı bir kaydırmayla belirleniyor (`BAL`, engine/config.js). Ordu sadakati eskisi gibi.
+- Botlar oyuncuya ilk saldırıyı Kolay'da 24., Orta'da 20., Zor'da 9. aydan önce planlamaz (önceden 15/10/6).
+
+**Düzeltme**
+- Dengeli modda oyun kurulumundaki destek dengelemesi, zorluk farkının %80'ini de siliyordu (Kolay ile Zor arasındaki seçmen farkı fiilen 9 değil 2 puandı). Oyuncunun kaydırması artık kurulumdan etkilenmiyor.
+
+**Arayüz ve metinler (11 dil)**
+- Halk ekranında güven oylaması, ayaklanma eşiği, yıpranma ve sandık sapması notları; eğitimdeki destek açıklaması güncellendi.
+- Yeni oyun sonu nedenleri: güven oylamasını kaybetmek, halk ayaklanması.
+- Eski kayıtlar sorunsuz açılır: güven oylaması bir sonraki seçimden sonra başlar, ülke sınıfı yüklemede hesaplanır.
+
+**Simülasyon araçları**
+- `tools/sim/batch.mjs`: kayıt modu (`imm`: oylamalar oyunu bitirmez, her ayın oylama desteği kaydedilir), oyun başına ek kaydırma (`u`) ve `BAL` üzerine yazma (`bal`).
+- `tools/sim/analyze.mjs` ve `report.mjs`: Gerçekçi modda ülke sınıflarına göre özet, 2–3. yıl sütunu, yeni bitiş nedenleri, hedef aralıklarıyla karşılaştırma (`docs/sim/hedefler-v45.json`).
+- `tools/sim/cal/`: kalibrasyon betikleri.
+
 ## v4.4.1
 
 **Güncelleme**

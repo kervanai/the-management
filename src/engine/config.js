@@ -3,10 +3,23 @@
 // exThr: plan uygulanırken gereken asgari şans, cm: botun boştaki ordusundan sefere ayırdığı pay, prep: plan ayında yapılan ek asker alımı (ordunun payı),
 // edge: botların oyuncuya karşı saldırı üstünlüğü (zorluk), spy: saldırı hazırlığının istihbaratla önceden görülme olasılığı, mob: seferberliğin savunma çarpanı
 // join: saldırganın savunma paktı müttefiklerinin sefere kattığı pay, start: oyuncuya saldırı planlarının başladığı ay, build: bot altyapı/üs yatırım sıklığı
+// ===================== v4.5 DENGE AYARLARI =====================
+// Uzman bot simülasyonuyla kalibre edildi (docs/DENGE-ANALIZI.md). Yalnızca oyuncu ülkesine uygulanır;
+// yapay zekâ ülkeleri DIFFS.ap kullanmaya devam eder.
+const BAL={
+  // destek hedefi kaydırması (işçi, genç ve emekli kesimlerine eklenen puan; ordu sadakati DIFFS.ap ile kalır)
+  bal:{s:[12,-8,-16.5],c:[-10,-21.5,-27]},               // Dengeli mod: [Yüzeysel|Detaylı][Kolay, Orta, Zor]
+  real:{s:[[3,3,12],[-6,1.5,1.5],[-18,-3,2]],           // Gerçekçi mod: [zorluk][ülke sınıfı: kolay, orta, zor]
+        c:[[-11.5,0.5,6.5],[-13,-5.5,-1.5],[-22.5,-2.5,-2.5]]},
+  fat:[1,0,0.5],fatCap:12,    // iktidar yıpranması: iktidardaki her yıl için destek hedefinden düşülen puan (zorluğa göre)
+  sigma:5,                    // sandık sapması: oy oranı = anketteki destek ± bu kadar puan (normal dağılım, 1 standart sapma)
+  conf:[44,45,45],            // ara dönem güven oylaması eşiği (zorluğa göre); her seçimden 24 ay sonra yapılır
+  riot:{t:40,p:[0,0.05,0.05]},// halk ayaklanması: destek t'nin altındayken her 10 puanlık açık için aylık düşme ihtimali
+};
 const DIFFS=[
- {atk:0.55,pBias:0.5,pThr:0.75,pRate:0.008,exThr:0.55,cm:0.6,prep:0,join:0,start:15,edge:0.9,spy:1,mob:2,ap:4,cash:1.5,eq:0.04,risk:0.8,dir:0.7,coal:1.4,wr:-0.005,build:0.7},
- {atk:1.35,pBias:1,pThr:0.5,pRate:0.036,exThr:0.44,cm:0.72,prep:0.06,join:0.25,start:10,edge:1.3,spy:0.75,mob:1.8,ap:-2,cash:1,eq:0.17,risk:1.15,dir:1.1,coal:0.9,wr:0,build:1},
- {atk:2.1,pBias:1.8,pThr:0.42,pRate:0.08,exThr:0.36,cm:0.82,prep:0.1,join:0.4,start:6,edge:1.6,spy:0.55,mob:1.6,ap:-5,cash:0.8,eq:0.28,risk:1.3,dir:1.4,coal:0.8,wr:0.01,build:1.3},
+ {atk:0.55,pBias:0.5,pThr:0.75,pRate:0.008,exThr:0.55,cm:0.6,prep:0,join:0,start:24,edge:0.9,spy:1,mob:2,ap:4,cash:1.5,eq:0.04,risk:0.8,dir:0.7,coal:1.4,wr:-0.005,build:0.7},
+ {atk:1.35,pBias:1,pThr:0.5,pRate:0.036,exThr:0.44,cm:0.72,prep:0.06,join:0.25,start:20,edge:1.3,spy:0.75,mob:1.8,ap:-2,cash:1,eq:0.17,risk:1.15,dir:1.1,coal:0.9,wr:0,build:1},
+ {atk:2.1,pBias:1.8,pThr:0.42,pRate:0.08,exThr:0.36,cm:0.82,prep:0.1,join:0.4,start:9,edge:1.6,spy:0.55,mob:1.6,ap:-5,cash:0.8,eq:0.28,risk:1.3,dir:1.4,coal:0.8,wr:0.01,build:1.3},
 ];
 const EQ={
  inf:{i:'🔫',att:.05,def:.05,mul:.5},

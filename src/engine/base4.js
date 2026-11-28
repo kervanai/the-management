@@ -1,6 +1,6 @@
 // ===================== THE MANAGEMENT - OYUN MOTORU v4 EKLERİ =====================
 // Tasarım ilkesi: her yeni gelir kalemi bir maliyet, bakım ya da risk ile dengelenir; başlangıç dengesi calibrate() ile korunur.
-const VERSION='4.4.1';
+const VERSION='4.5.0';
 const FOOD_PC=0.03;            // kişi başı aylık gıda tüketimi (ton)
 const FOOD_SH=0.09;            // tam gıda ithalatçısı için ithalat faturası ≈ temel gelirin %9'u
 const EN_SH=0.10;              // tam enerji ithalatçısı için ithalat faturası ≈ temel gelirin %10'u

@@ -6,7 +6,8 @@ function renderHeader(){
   const m=$('#sMoney');m.textContent=fmt(P.treasury);m.className=P.treasury<0?'neg':'';
   const n=$('#sNet');n.textContent=sgn(e.net)+t('perMo');n.className=e.net>=0?'pos':'neg';
   const sp=support(P,e);const ss=$('#sSup');ss.textContent=pct(sp/100);ss.className=sp<50?'neg':sp<55?'warn':'pos';
-  const le=S.nextElection-S.month;const el=$('#sElec');el.textContent=t('toElection',{x:le});el.className=le<=6?'warn':'mute';
+  const le=S.nextElection-S.month,lc=confT()&&S.nextConf>S.month?S.nextConf-S.month:1e9,el=$('#sElec');
+  if(lc<le){el.textContent=t('toConf',{x:lc});el.className=lc<=6?'warn':'mute';}else{el.textContent=t('toElection',{x:le});el.className=le<=6?'warn':'mute';}
   $('#sArmy').textContent=fmt(P.army);
   const ly=$('#sLoy');ly.textContent=t('loyalty',{s:pct(P.ap.a/100)});ly.className=P.ap.a<25?'neg':P.ap.a<45?'warn':'pos';
   $('#sPop').textContent=fmt(e.pop);$('#sTerr').textContent=t('regions',{x:e.R});

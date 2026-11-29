@@ -1,4 +1,3 @@
-// ---------- Ordu ----------
 function numInput(id,max,def){return `<div class="numrow"><input id="${id}" type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${Math.min(def,max)}"></div>
   <div class="quick" data-for="${id}">${[0.01,0.05,0.1,0.25].map(f=>`<button data-f="${f}">${Math.round(f*100)}%</button>`).join('')}<button data-f="1">Max</button></div>`;}
 function readNum(id,max){const v=Math.floor(+($('#'+id).value||0));return clamp(isFinite(v)?v:0,0,max);}

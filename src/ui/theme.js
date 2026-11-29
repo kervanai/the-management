@@ -1,7 +1,3 @@
-// ===================== Arayüz teması (v4.4) =====================
-// İki tema var: varsayılan açık tema (kırık beyaz kâğıt, koyu mürekkep, altın vurgu) ve Gece modu (koyu tonlar).
-// Renklerin tamamı CSS değişkenlerinde (src/styles/theme.css); burada yalnızca html.night sınıfı açılıp kapanır.
-// Eski renk seçenekleri (mavi/kırmızı/yeşil/kahverengi) v4.4'te kaldırıldı.
 function isNight(){return !!SET.night;}
 function applyTheme(){
   const h=document.documentElement;h.classList.toggle('night',isNight());

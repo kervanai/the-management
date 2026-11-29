@@ -1,6 +1,6 @@
 {
   "name": "the-management",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "private": true,
   "description": "Dünya haritası üzerinde ülke yönetilen, çevrimdışı çalışan 2 boyutlu mobil strateji oyunu.",
   "type": "module",
@@ -13,9 +13,27 @@
     "roi": "node tools/sim/roi.mjs",
     "i18n": "node tools/i18n/import.mjs",
     "i18n:export": "node tools/i18n/export.mjs",
-    "i18n:names": "node tools/i18n/names.mjs"
+    "i18n:names": "node tools/i18n/names.mjs",
+    "app": "node tools/build.mjs && node tools/app.mjs && npx cap sync",
+    "ios": "npm run app && npx cap open ios",
+    "android": "npm run app && npx cap open android"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@capgo/native-purchases": "^8.11.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
   }
 }

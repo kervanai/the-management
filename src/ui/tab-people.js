@@ -1,4 +1,3 @@
-// ---------- Halk ----------
 function effChips(eff){return Object.entries(eff).map(([g,v])=>`<span class="${v>0?'pos':'neg'}">${GI[g]}${v>0?'+':''}${v}</span>`).join(' ');}
 function renderPeople(){
   const P=P_(),e=econ(P),tt=P.target||apTargets(P,e),sup=support(P,e),le=S.nextElection-S.month;

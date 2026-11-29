@@ -1,5 +1,3 @@
-// 12 mod × N oyun simülasyonu. Kullanım: node tools/sim/batch.mjs <iş dosyası.json> <çıktı.jsonl> [politika=expert] [ay sınırı=240]
-// İş dosyası: [{cx,mode,diff,country|null,seed}] — country null ise rastgele ülke (dengeli mod).
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -14,8 +12,6 @@ for (const j of jobs) {
   const key = `${j.cx}/${j.mode}/${j.diff}/${j.country ?? 'rnd'}/${j.seed}`;
   if (done.has(key)) continue;
   const t0 = Date.now();
-  // v4.5: j.imm = ölümsüz kayıt (seçim/güven oylaması/ayaklanma oyunu bitirmez), j.u = oyuncunun destek kaydırmasına ek puan,
-  // j.bal = BAL üzerine yazılacak değerler. Her ay oylamada kullanılan destek kaydedilir.
   const hook = `;globalThis.__FAST=1;globalThis.__supM=[];{const __cp=checkPolitics;checkPolitics=function(P){globalThis.__supM.push(Math.round(support(P,econ(P))*10)/10);return __cp(P);};}
     ${j.bal ? `{const o=${JSON.stringify(j.bal)};for(const k in o)BAL[k]=o[k];}` : ''}
     ${j.u ? `{const u=${+j.u};for(const k of ['s','c']){BAL.bal[k]=BAL.bal[k].map(v=>v+u);BAL.real[k]=BAL.real[k].map(r=>r.map(v=>v+u));}}` : ''};`;

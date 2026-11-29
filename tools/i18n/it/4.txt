@@ -147,7 +147,7 @@ cbrInf|Effetto sull'inflazione
 cbrGrow|Effetto sull'economia
 cbrDebt|Tasso sul nuovo debito
 cbrApL|Effetto sul consenso
-cbrNote|Tasso della banca centrale. Puoi spostarlo al massimo di ±1 punto al mese (intervallo 0,5%–20%).
+cbrNote|Tasso della banca centrale. Puoi spostarlo al massimo di ±1 punto al mese (intervallo 0,5%-20%).
 cbrE1|Se lo alzi l'inflazione scende, arrivano investimenti esteri, i pensionati (risparmiatori) sono contenti; ma l'economia rallenta, i prestiti costano di più, lavoratori e giovani (debitori) si arrabbiano.
 cbrE2|Se lo abbassi l'economia accelera e il debito costa meno; ma l'inflazione sale e i risparmi dei pensionati si sciolgono.
 cbrTitleC|🏦 Tasso ufficiale: {a} > {b}

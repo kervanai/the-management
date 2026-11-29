@@ -1,7 +1,4 @@
 #!/usr/bin/env node
-// Geliştirme sunucusu (bağımlılık yok): node tools/serve.mjs [port] [klasör]
-// Varsayılan: http://localhost:5173 adresinden proje kökünü (index.html, ayrı kaynak dosyalarla) sunar.
-// Telefondan denemek için aynı Wi-Fi ağında http://<bilgisayarın-IP-adresi>:5173 adresini aç.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,5 +1,4 @@
 import json,random,sys
-# kullanım: mkjobs.py <çıktı-öneki> <tohum> <dengeli/hücre> <gerçekçi/sınıf> <umin> <umax> [imm]
 pre,seed,nb,nr,umin,umax=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]),float(sys.argv[6])
 imm=len(sys.argv)>7 and sys.argv[7]=='imm'
 pools=json.load(open('/tmp/cal/pools2.json'))

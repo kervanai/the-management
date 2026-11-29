@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Logoyu tek dosyalık oyuna gömmek için data URI'ye çevirir: node tools/logo.mjs src/assets/logo.png
 import fs from 'node:fs';
 import path from 'node:path';
 const f = process.argv[2];

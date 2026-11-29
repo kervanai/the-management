@@ -1,6 +1,5 @@
-// ===================== THE MANAGEMENT - OYUN MOTORU v3 =====================
-const P_BASE = 4000;          // aylık işçi başı üretim (gelişmişlik 1.0)
-const GOLD_BASE = 6e7;        // ton başına altın fiyatı (başlangıç)
+const P_BASE = 4000;
+const GOLD_BASE = 6e7;
 
 const HIGH = new Set(['United States of America','Canada','Australia','Japan','Germany','France','United Kingdom','Italy','Spain','Netherlands','Belgium','Switzerland','Austria','Sweden','Norway','Denmark','Finland','Iceland','Ireland','Luxembourg','Singapore','South Korea','Taiwan','New Zealand','United Arab Emirates','Qatar','Kuwait','Saudi Arabia','Brunei','Bahamas','Cyprus','Slovenia','Czechia','Estonia','Portugal','Greece','San Marino','Vatican','Bermuda','Cayman Is.','Jersey','Guernsey','Isle of Man','Faeroe Is.','Greenland','Puerto Rico','U.S. Virgin Is.','Guam','Lithuania','Latvia','Slovakia','British Virgin Is.']);
 const UPMID = new Set(['Russia','China','Turkey','Brazil','Mexico','Argentina','Chile','Uruguay','Poland','Hungary','Croatia','Romania','Bulgaria','Serbia','Malaysia','Thailand','Kazakhstan','Oman','Panama','Costa Rica','Dominican Rep.','Botswana','South Africa','Gabon','Eq. Guinea','Mauritius','Seychelles','Trinidad and Tobago','Belarus','Montenegro','Macedonia','Bosnia and Herz.','Albania','Georgia','Armenia','Azerbaijan','Turkmenistan','Iran','Iraq','Libya','Algeria','Colombia','Peru','Ecuador','Paraguay','Jamaica','Cuba','Lebanon','Jordan','Fiji','Suriname','Guyana','New Caledonia','Falkland Is.','Anguilla','Turks and Caicos Is.','Montserrat','St. Kitts and Nevis','Saint Lucia','St. Vin. and Gren.','Saint Helena','American Samoa','N. Mariana Is.','Kosovo','Mongolia','Venezuela','Ukraine','Indonesia','Tonga','Samoa']);
@@ -13,7 +12,6 @@ const ARMY = {'North Korea':.045,'Russia':.008,'Eritrea':.02,'Singapore':.012,'S
 const SILVER={'Mexico':530,'Peru':260,'China':280,'Chile':110,'Poland':110,'Bolivia':110,'Russia':110,'Australia':115,'Kazakhstan':85,'Argentina':65,'United States of America':85,'Sweden':30,'India':50};
 const DIAMOND={'Russia':3200,'Botswana':800,'Canada':1300,'Dem. Rep. Congo':1000,'Angola':700,'South Africa':400,'Namibia':150,'Zimbabwe':200,'Sierra Leone':60,'Lesotho':25,'Australia':80,'Guinea':20,'Central African Rep.':30,'Liberia':10};
 const COPPER={'Chile':450,'Peru':210,'Dem. Rep. Congo':200,'China':160,'United States of America':100,'Australia':70,'Zambia':65,'Russia':75,'Indonesia':70,'Mexico':60,'Kazakhstan':45,'Poland':33,'Canada':40,'Mongolia':25,'Iran':25,'Brazil':30,'Papua New Guinea':10,'Turkey':8};
-// ---------- Özellikler (avantaj / dezavantaj) ----------
 const TRAITS = {
  'Kontrol Dışı Nüfus':{t:-1,d:'Nüfusun bir kısmı devlete bağlı değil: vergi vermez, hizmet almaz, işçileri huzursuz eder.',f:x=>{x.ctrl*=0.55+0.25*x.r()}},
  'Çorak Topraklar':{t:-1,d:'Tarıma elverişli arazi çok az, işçi verimliliği düşük.',f:x=>{x.arable=0.08+0.2*x.r()}},

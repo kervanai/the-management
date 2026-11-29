@@ -147,7 +147,7 @@ cbrInf|Efeito na inflação
 cbrGrow|Efeito na economia
 cbrDebt|Taxa da nova dívida
 cbrApL|Efeito na aprovação
-cbrNote|Taxa do banco central. Você pode movê-la no máximo ±1 ponto por mês (faixa 0,5%–20%).
+cbrNote|Taxa do banco central. Você pode movê-la no máximo ±1 ponto por mês (faixa 0,5%-20%).
 cbrE1|Subindo, a inflação cai, entra investimento estrangeiro e os aposentados (poupadores) gostam; mas a economia desacelera, o crédito encarece e trabalhadores e jovens (devedores) se irritam.
 cbrE2|Baixando, a economia acelera e a dívida fica mais barata; mas a inflação sobe e a poupança dos aposentados derrete.
 cbrTitleC|🏦 Taxa básica: {a} > {b}

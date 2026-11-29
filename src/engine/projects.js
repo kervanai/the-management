@@ -1,13 +1,9 @@
-// ---------- Proje çerçevesi ----------
-// k: maliyet katsayısı (aylık gelir × k × bölge ağırlığı), m: inşaat (ay), ramp: etkinin tam oturma süresi (ay), up: aylık bakım (maliyetin payı)
-// e: etkiler. prod/agri/food/def bölgesel çarpan, en/rp/ind/ammo ulusal, ap halk memnuniyeti (bölge nüfus payıyla), dev/grow bölgesel büyüme
 const PROJ={
  irr:  {cat:'agri',i:'💧',k:0.7,m:8, ramp:6, up:0.003,e:{food:0.12,agri:0.15}},
  mech: {cat:'agri',i:'🚜',k:0.5,m:4, ramp:4, up:0.004,e:{food:0.08,prod:0.01}},
  green:{cat:'agri',i:'🏡',k:0.35,m:6, ramp:6, up:0.004,e:{food:0.08},req:(n,i)=>S.reg[i].dev<0.35?'rq_dev':null},
  fdind:{cat:'agri',i:'🧀',k:0.9,m:8, ramp:8, up:0.004,e:{agri:0.25,prod:0.01,food:0.03}},
  fish: {cat:'sea', i:'🎣',k:0.3,m:3, ramp:3, up:0.004,e:{food:0.03,prod:0.005},req:(n,i)=>!REG[i].coast?'rq_coast':!hasFac(i,'port')?'rq_port':null},
- // v4.2: güneş, hidroelektrik ve nükleer projeleri enerji santrallerine taşındı (engine/energy.js)
  hosp: {cat:'hlt', i:'🏥',k:0.8,m:8, ramp:12,up:0.006,e:{ap:{r:4,w:1},grow:0.0003,plague:0.4}},
  vacc: {cat:'hlt', i:'💉',k:0.3,m:3, ramp:3, up:0.004,nat:1,one:1,e:{plague:0.5,ap:{s:1,r:1}}},
  insur:{cat:'hlt', i:'🩺',k:1.2,m:6, ramp:12,up:0.015,nat:1,one:1,e:{ap:{w:3,r:4,s:1}}},
@@ -30,7 +26,7 @@ function regShare(n,i){let t=0;for(const j of owned(n.id))t+=S.reg[j].pop*S.reg[
 function popShare(n,i){let t=0;for(const j of owned(n.id))t+=S.reg[j].pop;return t>0?S.reg[i].pop/t:1;}
 function projCost(n,i,k,e){const P=PROJ[k];e=e||econ(n);const rho=P.nat?1:0.3+0.7*regShare(n,i);return Math.max(1,e.revenue*P.k*rho);}
 function projRamp(s,k){const p=s.pj&&s.pj[k];if(!p||p.m>S.month)return 0;return clamp((S.month-p.m+1)/PROJ[k].ramp,0,1);}
-const PJ_ECO=0.75;   // v4.1: projelerin verim/tarım getirisi (geri ödeme süresi ~%35 uzadı)
+const PJ_ECO=0.75;
 function projEff(i,kind){const s=S.reg[i];if(!s.pj)return 0;let v=0;for(const k in s.pj){const ef=PROJ[k]&&PROJ[k].e[kind];if(ef)v+=ef*projRamp(s,k);}return (kind==='prod'||kind==='agri')?v*PJ_ECO:v;}
 function natProjEff(id,kind){let v=0;for(const i of owned(id))v+=projEff(i,kind);return v;}
 function natHasProj(id,k){return owned(id).some(i=>S.reg[i].pj&&S.reg[i].pj[k]&&S.reg[i].pj[k].m<=S.month);}
@@ -47,12 +43,11 @@ function projCanBuild(n,i,k){
 function buildProj(n,i,k,e){const c=projCost(n,i,k,e);n.treasury-=c;const s=S.reg[i];s.pj=s.pj||{};s.pj[k]={m:S.month+PROJ[k].m,c};
   if(k==='nuke')for(const m of nbNations(n.id))if(m!==S.player&&n.id===S.player)S.op[m]=(S.op[m]||0)-6;return c;}
 function projUpkeep(n){let u=0;for(const i of owned(n.id)){const s=S.reg[i];if(!s.pj)continue;for(const k in s.pj)if(PROJ[k])u+=s.pj[k].c*PROJ[k].up;}return u;}
-// halk memnuniyetine kalıcı proje etkisi (grup başına en fazla +12)
 function projAp(n){const o={w:0,s:0,r:0,a:0};for(const i of owned(n.id)){const s=S.reg[i];if(!s.pj)continue;const sh=popShare(n,i);
   for(const k in s.pj){const ap=PROJ[k].e.ap;if(!ap)continue;const rp=projRamp(s,k);for(const g in ap)o[g]+=ap[g]*rp*(PROJ[k].nat?1:sh);}}
   for(const g in o)o[g]=Math.min(12,o[g]);return o;}
 function indLevel(n){return Math.min(5,natProjEff(n.id,'ind'));}
-function projGain(n,i,k,e){ // yaklaşık aylık parasal getiri (öneri sıralaması ve geri ödeme süresi için)
+function projGain(n,i,k,e){
   e=e||econ(n);const P=PROJ[k].e,sh=regShare(n,i);let g=0;
   if(P.prod)g+=e.revenue*P.prod*PJ_ECO*sh;
   if(P.agri)g+=e.inc.agri*P.agri*PJ_ECO*sh;

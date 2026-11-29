@@ -1,0 +1,20 @@
+{
+  "appId": "com.melihdurmazoglu.themanagement",
+  "appName": "The Management",
+  "webDir": "www",
+  "backgroundColor": "#f0eee9",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f0eee9"
+  },
+  "android": {
+    "backgroundColor": "#f0eee9"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#0f1b31",
+      "showSpinner": false
+    }
+  }
+}

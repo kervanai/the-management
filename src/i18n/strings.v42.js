@@ -1,4 +1,3 @@
-// ---------- v4.2 metinleri ----------
 Object.assign(STR.tr,{
  musicOn:'Arka plan müziği',musicNone:'Henüz müzik eklenmedi',
  fac_sol:'Güneş santrali',fac_wnd:'Rüzgâr santrali',fac_hyd:'Hidroelektrik santrali',fac_nuc:'Nükleer santral',

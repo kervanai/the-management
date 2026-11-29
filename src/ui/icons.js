@@ -1,9 +1,3 @@
-// ============================================================================
-//  İKONLAR (v4.4): arayüzdeki emojiler tek bir görsel dile, ince çizgi ikonlara çevrilir.
-//  Emoji bayraklar vektör bayrağa döner (her cihazda görünür). Metinler (11 dil) değişmez;
-//  çeviri her yeni eklenen DOM düğümünde otomatik yapılır. .noico sınıflı öğelere dokunulmaz.
-//  Kaynak: The Management 2.0 ikon seti (aynı geliştirici) + v4'e özgü ekler.
-// ============================================================================
 const ICO={
  battery:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10v4M10.5 10v4"/>',
  gem:'<path d="M6 4h12l3 5-9 11L3 9l3-5zM3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>',
@@ -147,7 +141,6 @@ const ICO={
  ledger2:'<path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/>',
 };
 
-// v4.4 eklenen ikonlar (The Management v4'e özgü emojiler için)
 Object.assign(ICO,{
  truck:'<path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',
  boat:'<path d="M3 15h18l-2.5 4h-13zM6 15l2-5h7l3 5M10 10V6h3"/>',
@@ -199,7 +192,6 @@ const E2I={'🔋':'battery','💎':'gem','🧲':'magnet','🏛':'gov','⚡':'bol
 Object.assign(E2I,{'🚚':'truck','🚤':'boat','⛓':'chain','🏯':'castle','⬆':'arrowup','🪙':'coin','🎁':'gift','📘':'book','🆘':'sos','🛳':'ship','🛫':'plane',
  '⛏':'pick','😠':'angry','🙏':'handheart','🏰':'castle','💡':'bulb','📋':'clip','💳':'card','❄':'snow','🎈':'balloon','🎨':'palette','😩':'tired','🔊':'speaker',
  '📥':'inbox','➖':'minus','➕':'plus','🔫':'target','🥈':'medal','🥉':'medal','📺':'monitor','🚌':'bus','🧀':'cheese','🎣':'fish','🔒':'lock','🪖':'helmet','🌙':'moon'});
-// v4.4.1: kullanıcı geri bildirimiyle yenilenen ikonlar
 Object.assign(ICO,{
  gear:'<circle cx="12" cy="12" r="3"/><path d="M10.3 2.8h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.6.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.6-.5v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/>',
  money:'<rect x="2.5" y="6" width="19" height="12" rx="1.8"/><path d="M12 9v6M13.8 10.2c-.4-.6-1-.9-1.8-.9-1 0-1.8.6-1.8 1.4 0 1.9 3.6 1 3.6 2.9 0 .8-.8 1.4-1.8 1.4-.8 0-1.5-.3-1.9-.9"/><circle cx="6" cy="12" r=".6"/><circle cx="18" cy="12" r=".6"/>',
@@ -211,12 +203,9 @@ Object.assign(ICO,{
 Object.assign(E2I,{'🛩':'jet','🐎':'horse','🏇':'horse','🗞':'newspaper'});
 
 const icon=(id,cls)=>`<svg class="lic${cls?' '+cls:''}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-// sayfaya simge tablosunu bir kez ekle
 function iconSprite(){if(document.getElementById('icoSprite'))return;const d=document.createElement('div');d.id='icoSprite';d.style.display='none';
   d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg">${Object.entries(ICO).map(([k,v])=>`<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`).join('')}</svg>`;document.body.prepend(d);}
-// Emojileri ikonla değiştir: yeni eklenen her metin düğümü taranır (bayraklar dokunulmaz)
 const E_RE=new RegExp('([\\u{1F1E6}-\\u{1F1FF}]{2})|('+Object.keys(E2I).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?|(\\p{Extended_Pictographic}(?:\\u200D\\p{Extended_Pictographic})*)\\uFE0F?','gu');
-// Emoji bayrak → vektör bayrak; eşlenen emoji → çizgi ikon; kalan emoji → kaldırılır (arayüzde tek bir görsel dil olsun)
 function iconizeNode(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||p.closest&&p.closest('svg,textarea,input,option,select,.noico,title'))return NodeFilter.FILTER_REJECT;E_RE.lastIndex=0;return E_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
   const list=[];let n;while((n=tw.nextNode()))list.push(n);
   for(const t of list){const s=t.nodeValue;const frag=document.createDocumentFragment();let last=0;E_RE.lastIndex=0;let m;

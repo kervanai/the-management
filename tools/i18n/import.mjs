@@ -1,5 +1,3 @@
-// Çevirileri doğrular ve src/i18n/lang/<dil>.js dosyalarını üretir.
-// Kaynak: tools/i18n/<dil>/N.txt (satır: anahtar|değer). Kullanım: node tools/i18n/import.mjs [dil ...]
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../sim/engine.mjs';
@@ -37,6 +35,6 @@ for (const L of langs) {
   bad += errs.length;
   fs.mkdirSync(path.join(ROOT, 'src/i18n/lang'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'src/i18n/lang', L + '.js'),
-    `// OTOMATİK ÜRETİLDİ: node tools/i18n/import.mjs ${L}. Kaynak: tools/i18n/${L}/*.txt\n// Eksik anahtarlar İngilizceye düşer.\nSTR.${L}=${JSON.stringify(out)};\n`);
+    `// tools/i18n/import.mjs ile üretilir, elle düzenleme\nSTR.${L}=${JSON.stringify(out)};\n`);
 }
 process.exitCode = bad ? 1 : 0;

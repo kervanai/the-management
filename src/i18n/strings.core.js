@@ -1,22 +1,15 @@
-// ===================== DİL / LANGUAGE =====================
-// Yeni dil: tools/i18n/<dil>/*.txt çevirileri + node tools/i18n/import.mjs <dil> + LANGS'a bir satır + manifest. Ayrıntı: docs/I18N.md
 const LANGS=[{id:'tr',n:'Türkçe'},{id:'en',n:'English'},{id:'de',n:'Deutsch'},{id:'es',n:'Español'},{id:'fr',n:'Français'},{id:'it',n:'Italiano'},{id:'pt',n:'Português'},{id:'ru',n:'Русский'},{id:'zh',n:'中文'},{id:'hi',n:'हिन्दी'},{id:'ar',n:'العربية'}];
 let LANG='tr';
 const STR={tr:{
  months:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
  units:{T:'Tr',B:'Mr',M:'Mn',K:'B'},
- // gruplar
  g_w:'İşçiler',g_s:'Gençler/Öğrenciler',g_r:'Emekliler',g_a:'Ordu',
- // zorluk
  d0:'Kolay',d0d:'Botlar temkinli, sana nadiren saldırır. Başlangıç hazinen daha büyük.',
  d1:'Orta',d1d:'Dengeli botlar. Büyüdükçe komşuların seni tehdit olarak görür.',
  d2:'Zor',d2d:'Saldırgan, silahlanan botlar. Zayıf görünürsen hemen üstüne gelirler.',
- // ekipman
  eq_inf:'Piyade silahları',eq_tank:'Tank filosu',eq_air:'Savaş uçakları',eq_ad:'Hava savunma',eq_mis:'Füze sistemleri',
- // kaynaklar
  res_gold:'Altın',res_silver:'Gümüş',res_diamond:'Elmas',res_copper:'Bakır',
  u_t:'ton',u_kct:'bin karat',u_kt:'bin ton',
- // medya
  m_gaz:'Gazete manşetleri',m_gaz_d:'Emekliler gazete okur.',
  m_sos:'Sosyal medya kampanyası',m_sos_d:'Gençlere ulaşmanın yolu.',
  m_tv:'TV programları',m_tv_d:'Herkes izler, en çok işçiler.',
@@ -29,7 +22,6 @@ const STR={tr:{
  m_gec:'Askerî geçit töreni',m_gec_d:'Ordunun gururunu okşa.',
  m_pri:'Askere prim',m_pri_d:'Hızlı ama kısa süreli sadakat.',
  m_san:'Muhalif basına baskı',m_san_d:'Çoğu kesim yumuşar, gençler öfkelenir.',
- // özellikler
  'Kontrol Dışı Nüfus':['Kontrol Dışı Nüfus','Nüfusun bir kısmı devlete bağlı değil: vergi vermez, hizmet almaz, işçileri huzursuz eder.'],
  'Çorak Topraklar':['Çorak Topraklar','Tarıma elverişli arazi çok az, işçi verimliliği düşük.'],
  'Yaşlanan Nüfus':['Yaşlanan Nüfus','Emekli oranı yüksek: emekli maaşları bütçeyi ezer, savaşabilecek nüfus az.'],
@@ -49,10 +41,8 @@ const STR={tr:{
  'Savaşçı Gelenek':['Savaşçı Gelenek','Ordu morali %15 yüksek, asker maliyeti %15 düşük.'],
  'Doğal Kale':['Doğal Kale','Dağlık arazi: savunma gücü %45 fazla.'],
  'Güçlü Devlet Geleneği':['Güçlü Devlet Geleneği','Kontrol tam, idare ucuz.'],
- // blok adları
  bt0:'{L} Paktı',bt1:'{D} Birliği',bt2:'{D} İttifakı',bt3:'{D} Konfederasyonu',bt4:'{L} Antlaşması',bt5:'{D} Savunma Örgütü',
  dirN:'Kuzey',dirS:'Güney',dirW:'Batı',dirE:'Doğu',dirC:'Orta',dirNW:'Kuzeybatı',dirNE:'Kuzeydoğu',dirSW:'Güneybatı',dirSE:'Güneydoğu',
- // kayıtlar
  L_start:'{n} yönetimini devraldın. İlk seçim {d} tarihinde.',
  L_pxUp:'📈 {g} fiyatı fırladı!',L_pxDown:'📉 {g} piyasası çöktü!',
  L_conquer:'⚔️ ZAFER: {r} fethedildi ({n}). Yağma {m}.',L_elim:'🏳️ {n} tarihe karıştı.',
@@ -80,7 +70,6 @@ const STR={tr:{
  O_wiped:'Ülken haritadan silindi. Son toprakların da işgal edildi.',O_coup:'Ordu sadakatini yitirdi. Askerî darbe ile devrildin.',
  O_unpaid:'Maaşları ödenmeyen ordu ayaklandı. Askerler sarayı bastı ve seni tahttan indirdi.',O_elect:'Seçimi kaybettin. Oy oranın %{s}. Halk başka bir lideri seçti.',
  O_win:'Bütün dünya senin yönetiminde! Tarihin en büyük imparatorluğunu kurdun.',O_quit:'Oyunu sonlandırdın.',
- // arayüz
  tagline:'Dünyayı yönet',cont:'▶ Kayıtlı oyuna devam et',optSize:'Ülke sayısı',optDiff:'Zorluk',optPick:'Ülkeni seç',
  nCountries:'{x} ülke',size50:'Az ama büyük ülkeler: herkes birkaç bölgeyle başlar, savaşlar büyük oynanır.',size100:'Orta ölçekli dünya.',size200:'200 bağımsız ülke, en uzun oyun.',
  fairNote:'Bütün ülkeler eşit zorlukta dengelendi. Özellikler zorluğu değil, oyun tarzını değiştirir.',search:'Ülke ara…',regions:'{x} bölge',

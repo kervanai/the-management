@@ -1,4 +1,4 @@
-import { loadEngineFast } from '/home/claude/tm/tools/sim/engine.mjs';
+import { loadEngineFast } from '../engine.mjs';
 import fs from 'node:fs';
 const pools = {};
 for (const cx of ['s','c']) for (const diff of [0,1,2]) {

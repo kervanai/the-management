@@ -130,7 +130,7 @@ tut_s_dash|["📊 Kennzahlen","Der Puls deines Landes: Bonität, Nahrungsvorrat,
 tut_fin_debt|["🏦 Schulden & Bonität","▲ Gib Anleihen aus, um Geld zu beschaffen; die Weltbank leiht günstig für Entwicklung, der IWF in der Krise.<br>▼ Zinsen fallen jeden Monat an. Schlechtere Bonität heißt höhere Zinsen; zahlst du nicht, droht der Zahlungsausfall: 36 Monate ohne Marktzugang."]
 tut_dev_food|["🌾 Ernährungssicherheit","Die Produktion folgt den Jahreszeiten: hoch zur Ernte, niedrig im Winter. Überschüsse werden exportiert, Defizite importiert.<br>▲ Ein höheres Vorratsziel schützt vor Hunger und Blockaden.<br>▼ Unter 0,6 Monaten Vorrat herrscht Hungersnot: Arbeiter und Rentner werden wütend, die Bevölkerung sinkt, Streiks und Aufstände folgen."]
 tut_dev_en|["⚡ Energie","Dein Energiedefizit wird zum Weltölpreis importiert; in einer Ölkrise vervielfacht sich die Rechnung. Überschüsse werden exportiert.<br>▲ Solar-, Staudamm- und Atomprojekte schaffen Unabhängigkeit.<br>▼ Begrenzt eine Blockade die Importe, sinkt die Produktion."]
-tut_dev_pj|["🏗️ Investitionen","Krankenhäuser, Universitäten, Straßen, Bewässerung, Fabriken... Jedes Projekt wird in einer Region gebaut, braucht Zeit und wirkt allmählich. Hier wird die schnellste Amortisation vorgeschlagen.<br>▼ Jedes Projekt hat monatlichen Unterhalt. Geduld: Erträge reifen in 1–3 Jahren."]
+tut_dev_pj|["🏗️ Investitionen","Krankenhäuser, Universitäten, Straßen, Bewässerung, Fabriken... Jedes Projekt wird in einer Region gebaut, braucht Zeit und wirkt allmählich. Hier wird die schnellste Amortisation vorgeschlagen.<br>▼ Jedes Projekt hat monatlichen Unterhalt. Geduld: Erträge reifen in 1-3 Jahren."]
 tut_a_ammo|["💥 Munition","Jeder Feldzug und jede Verteidigung verbraucht Munition. Geht sie aus, halbiert sich die Kraft deiner Armee fast.<br>▲ Kurze, schnelle Kriege sind ein Plan.<br>▼ Ein langer Krieg ohne Munitionsfabrik oder Zukäufe ist eine Katastrophe."]
 sp_slogan|Führe deine Nation. Lenke die Welt.
 sp_sub|Jeden Monat eine Entscheidung, jede Entscheidung ein Vermächtnis.
@@ -147,7 +147,7 @@ cbrInf|Wirkung auf Inflation
 cbrGrow|Wirkung auf Wirtschaft
 cbrDebt|Zins für neue Schulden
 cbrApL|Wirkung auf Zustimmung
-cbrNote|Zentralbankzins. Du kannst ihn um höchstens ±1 Punkt pro Monat ändern (Bereich 0,5%–20%).
+cbrNote|Zentralbankzins. Du kannst ihn um höchstens ±1 Punkt pro Monat ändern (Bereich 0,5%-20%).
 cbrE1|Erhöhst du ihn, sinkt die Inflation, Auslandsinvestitionen kommen, Rentner (Sparer) freuen sich; aber die Wirtschaft bremst, Kredite werden teuer, Arbeiter und Jugend (Kreditnehmer) werden wütend.
 cbrE2|Senkst du ihn, zieht die Wirtschaft an und Schulden werden billiger; aber die Inflation steigt und die Ersparnisse der Rentner schmelzen.
 cbrTitleC|🏦 Leitzins: {a} > {b}

@@ -1,4 +1,3 @@
-// ---- konuşlanma ----
 function depCard(i){
   const P=P_(),s=S.reg[i];if(!depOn(S.player)||owned(S.player).length<2)return '';
   const cap=depCap(i),cur=s.dep||0,max=Math.min(cap,cur+availableTroops()),need=garrNeedReg(i,S.player),th=depThreat(i),ld=localDefense(i);
@@ -25,7 +24,6 @@ function depListCard(){if(!depOn(S.player)||owned(S.player).length<2)return '';c
    ${rs.map(x=>`<div class="row"><div class="tx"><b>${regName(x.i)}${hasBase(x.i)?' 🏯':''}${S.reg[x.i].home!==S.player?' · '+t('conquered'):''}</b><small>🪖 ${fmtN(x.d)} · ${t('depLocal')} ${fmtN(localDefense(x.i).local)}</small></div>
      <span class="odds ${x.th.p>0.6?'neg':x.th.p>0.35?'warn':'pos'}">${pct(x.th.p)}</span><button class="btn small" data-go="${x.i}">${t('select')}</button></div>`).join('')}
    <div class="note">${t('depListNote')}</div></div>`;}
-// ---- sefer kartı: kara / deniz / kara+deniz, fetih / sömürge ----
 let atkMode='land',atkGoal='conq';
 function orderModes(i){const adj=isLandAdj(i),sea=canReachBySea(S.player,i);return [...(adj?['land']:[]),...(sea?['sea']:[]),...(adj&&sea?['both']:[])];}
 function orderCardHTML(i){

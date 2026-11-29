@@ -1,4 +1,3 @@
-// ---------- Durum ----------
 let S=null;
 function hueOf(i){return (i*137.508)%360}
 function importance(r){return r.pop0*(0.3+r.dev);}
@@ -26,7 +25,7 @@ function zeroRes(){return {gold:0,silver:0,diamond:0,copper:0};}
 function newGame(playerId,opt){
   opt=Object.assign({size:200,diff:1,mode:'bal',cx:'c'},opt||{});
   FORT_RATIO=opt.mode==='real'?2.6:1.6;
-  RND=rng(opt.size*131+opt.diff*17+(opt.mode==='real'?911:5)); // kurulum her önizlemede aynı dünyayı üretir
+  RND=rng(opt.size*131+opt.diff*17+(opt.mode==='real'?911:5));
   const cores=pickCores(opt.size),own=assignOwners([...cores]);
   S={v:4,fac42:true,pwr42:true,opt,month:0,player:playerId,px:{gold:1,silver:1,diamond:1,copper:1,food:1,oil:1},pxHist:{gold:[1],silver:[1],diamond:[1],copper:[1],food:[1],oil:[1]},
      log:[],over:null,orders:[],tired:0,away:0,nextElection:48,nextConf:0,mods:[],cool:{},plans:[],tut:true,unread:0,
@@ -45,18 +44,15 @@ function newGame(playerId,opt){
     S.op[r.id]=Math.round((rr()-0.5)*30);
   });
   setTempo();S.strain={};S.colT={};S.led=[];
-  // Gerçekçi mod: başlangıç ekipmanı gerçek savunma bütçesine göre (log ölçek)
   if(opt.mode==='real')for(const n of S.nat){if(!n.alive)continue;const d=REG[n.cap].def0;const L=clamp(Math.round(Math.log10(Math.max(d,0.01))*1.8),0,5);
     n.eq={inf:L,tank:Math.max(0,L-1),ad:Math.max(0,L-1),mis:Math.max(0,L-2)};}
   seedFacilities();
   for(const n of S.nat)if(n.alive){const e=econ(n);n._rev=e.revenue;n._base=e.base;n._X=tradeBase(e.X,e.base);}
   calibrate();
   seedBlocs();
-  // sahil güvenliği (limanlar ve üsler seedFacilities ile kuruldu)
   for(const n of S.nat){if(!n.alive)continue;if(!owned(n.id).some(i=>REG[i].coast))continue;const dev=S.reg[n.cap].dev;if(RND()<(dev>=0.8?0.5:0.2))n.cg=1;}
   for(const n of S.nat){if(!n.alive)continue;const e=econ(n);n.food=n.fres*e.food.cons;n._rev=e.revenue;n._base=e.base;n._X=tradeBase(e.X,e.base);n.rs=ratingScore(n,e);}
   {let gt=0;for(const n of S.nat)if(n.alive)gt+=n._base||0;S.gt=gt;}
-  // v4.5: oyuncunun zorluk sınıfı (ülke seçim ekranındaki etiketle aynı hesap), sonra dış ilişkiler sıfırlanır
   S.pcls=realDifficulty(playerId);
   freshStart(playerId);
   {const n=nat(playerId);if(n){const e=econ(n);n._rev=e.revenue;n._base=e.base;n._X=tradeBase(e.X,e.base);n.rs=ratingScore(n,e);}}
@@ -66,8 +62,6 @@ function newGame(playerId,opt){
   ledOpen();
   S.unread=0;RND=Math.random;
 }
-// v4.4: piyasa sıfırdan başlamaz. Her emtia için oyundaki fiyat süreciyle (eğilim, oynaklık, ara sıra sıçrama/çöküş)
-// rastgele 12 aylık geçmiş üretilir; seri bugünkü fiyata (1) oturacak şekilde ölçeklenir, böylece oyun dengesi değişmez.
 function seedPxHist(){const r=Math.random;
   for(const k of RK){const R=RES[k];const a=[1];
     for(let m=0;m<12;m++){let g=R.drift+(r()-0.5)*2*R.vol+R.war*Math.floor(r()*4);
@@ -78,8 +72,6 @@ function seedPxHist(){const r=Math.random;
     const L=a[a.length-1];S.pxHist[k]=a.map(v=>v/L);}
 }
 function prodValue(n){let v=0;for(const i of owned(n.id))for(const k of RK)v+=REG[i].prod[k]*S.reg[i].ctrl*RES[k].base;return v;}
-// ---- Eşitleme ----
-// Dengeli mod: her ülke aynı başlangıç dengesine çekilir. Gerçekçi mod: gerçek ordu, rezerv ve hazineler; ekonomi tek bir küresel katsayıyla ölçeklenir.
 function calibrate(){CALIB=true;try{calibrate0();}finally{CALIB=false;}}
 function calibrate0(){
   const real=S.opt.mode==='real';
@@ -94,13 +86,12 @@ function calibrate0(){
       for(let j=0;j<8;j++){e=econ(n);const pv=Math.min(prodValue(n)*0.3,e.total*0.06);const need=e.total/(1-0.15)-pv;n.kRev=clamp(n.kRev*need/Math.max(1,e.revenue),0.1,12);}
     }
   }
-  // v4: boğaz gelirleri dünya ticaret hacmine bağlı; hacim belli olunca dengeleme tekrar edilir
   {let gt=0;for(const n of alive)gt+=econ(n).base;S.gt=gt;
    for(const n of alive)for(let j=0;j<5;j++){const e=econ(n);const pv=Math.min(prodValue(n)*0.3,e.total*0.06);const need=e.total/(1-0.15)-pv;n.kRev=clamp(n.kRev*need/Math.max(1,e.revenue),0.1,12);}}
   if(real){
     const g=Math.exp(alive.reduce((a,n)=>a+Math.log(n.kRev),0)/alive.length);
     for(const n of alive){
-      n.kRev=g*Math.pow(n.kRev/g,0.5);n.army=n.realArmy;   // gerçek farkların yarısı korunur
+      n.kRev=g*Math.pow(n.kRev/g,0.5);n.army=n.realArmy;
       const e=econ(n);if(e.costs.army>e.revenue*0.4)n.army=Math.round(n.army*e.revenue*0.4/e.costs.army);
     }
   }
@@ -123,7 +114,6 @@ function calibrate0(){
     s.fort=clamp(thr/Math.max(1,d)/FORT_RATIO,1,1e4);
   }
 }
-// Gerçekçi modda zorluk etiketi: bütçe dengesi, komşu tehdidi ve büyüklük
 function realDifficulty(id){
   const n=nat(id),e=econ(n),m=e.net/Math.max(1,e.revenue);
   let thr=0;for(const i of owned(id))for(const j of REG[i].nb){const o=S.reg[j].o;if(o===id)continue;const A=nat(o);thr=Math.max(thr,winProb(attackPower(A,A.army*0.6),localDefense(i).def));}

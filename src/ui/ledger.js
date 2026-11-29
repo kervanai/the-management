@@ -1,4 +1,3 @@
-// ---- bilanço defteri ----
 let ledSel=null;
 function ledgerCard(){
   const L=S.led||[];
@@ -19,7 +18,6 @@ function ledgerCard(){
   </div>`;
 }
 function bindLedger(){document.querySelectorAll('#ledT button').forEach(b=>b.onclick=()=>{ledSel=+b.dataset.l;renderFinance();});}
-// ---- sömürge satırı (Devlet sekmesi) ----
 function colCardRows(){const cs=coloniesOf(S.player);if(!cs.length&&!(S.colRep>0))return '';
   return `<h3 style="margin-top:12px">${t('colTitle')} <span>${t('colRepL')}: ${fmtDec(colPenalty(),1)}</span></h3>
    ${cs.map(id=>{const n=nat(id);return `<div class="row"><div class="tx"><b>${flagHTML(id,14)} ${natName(id)}</b><small>+${fmt((S.colT||{})[id]||0)}${t('perMo')} · ${t('colRes',{s:pct(Math.min(1,(n.colRes||0)/100))})}</small></div><button class="btn small" data-colrel="${id}">${t('colRelease')}</button></div>`;}).join('')}`;}

@@ -1,11 +1,9 @@
-// ---------- Statik bölge verisi ----------
 let REG=[];
 function buildStatic(MAP){
   const rank={};[...MAP].sort((a,b)=>b.a-a.a).forEach((m,i)=>rank[m.id]=i);
   REG=MAP.map(m=>{
     const r=rng(m.id*7919+13);
     const D=D26[m.en]||[];
-    // v4: gelişmişlik kişi başı GSYH'den türetilir (40 bin $ ≈ 1,0); veri yoksa eski kademeler
     const dev0=D[1]!=null?clamp(Math.pow(D[1]/40,0.5),0.07,1.2):HIGH.has(m.en)?1:UPMID.has(m.en)?.5:LOW.has(m.en)?.1:.25;
     const dq=clamp((Math.min(dev0,1)-0.1)/0.9,0,1);
     const x={id:m.id,en:m.en,name:m.n,d:m.d,c:m.c,a:m.a,nb:m.nb,pop0:m.pop*1000,r,
@@ -29,16 +27,13 @@ function buildStatic(MAP){
     x.traits=tr; tr.forEach(t=>TRAITS[t].f(x));
     x.prod.gold=x.mineral;
     if(tr.includes('Zengin Maden Yatakları')){x.prod.silver*=2.5;x.prod.diamond=Math.max(x.prod.diamond*2.5,30);x.prod.copper*=2.5;}
-    // eski birimlerden (gümüş t, elmas bin karat, bakır bin ton) ortak birime (ton) çevir, aylık değer aynı kalır
     x.prod.silver*=8e5/1.2e7;x.prod.diamond*=3e5/5.5e7;x.prod.copper*=3e6/2e6;
     x.nameTR=m.n;x.nameEN=EN_SHORT[m.en]||m.en;
     x.coast=!!m.co;
-    // sektör ağırlıkları: tarım (arazi), turizm (kıyı, turizm özelliği), ihracat (gelişmişlik, liman, finans)
     x.wA=0.15+0.75*x.arable+(tr.includes('Verimli Topraklar')?0.3:0)-(tr.includes('Çorak Topraklar')?0.05:0);
     x.wT=0.2+(x.coast?0.15:0)+(tr.includes('Turizm Cenneti')?0.6:0)+(tr.includes('Doğal Kale')?0.1:0);
     x.wE=0.15+0.25*Math.min(x.dev,1.2)+(x.coast?0.1:0)+(tr.includes('Stratejik Liman')?0.35:0)+(tr.includes('Finans Merkezi')?0.35:0)+(tr.includes('Zengin Maden Yatakları')?0.15:0);
     x.e=clamp(x.e,.02,.6); x.s=clamp(x.s,.05,.4);
-    // v4: bayrak, ordu oranı, savunma bütçesi, enerji ve gıda yeterliliği, enlem, boğaz
     x.iso=D[0]||'';x.def0=D[3]||0;
     x.armyR=D[2]!=null?clamp(D[2]*1000/Math.max(1,m.pop*1000),0.0003,0.05):(ARMY[m.en]??0.0025);
     x.er=D[4]!=null?D[4]:(dev0>0.6?0.5:0.85);

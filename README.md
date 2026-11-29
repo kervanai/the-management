@@ -84,6 +84,7 @@ Gerekenler: yalnızca [Node.js](https://nodejs.org) 18+ (oyunun kendisinin hiçb
 | `npm run check` | `index.html` güncel mi + motor duman testi |
 | `npm run smoke` | Motor duman testi (24 ay, 4 senaryo) |
 | `npm run sim -- 120 8 active` | Denge simülasyonu: 120 ay, senaryo başına 8 oyun, `active` ya da `passive` oyuncu |
+| `npm run app` | Oyunu derler ve iOS / Android projelerine kopyalar (`npm run ios`, `npm run android` ayrıca Xcode'u ya da Android Studio'yu açar) |
 | `npm run roi -- real` | Yatırım getirisi denetimi: her yatırımın ülke ülke geri ödeme süresi |
 
 Kaynak dosyaları değiştirdikten sonra tarayıcıyı yenilemek yeterlidir; derleme yalnızca tek dosyalık sürüm ve yayın için gerekir.
@@ -139,6 +140,6 @@ Ayarlar > Müzik açılınca sırayla, döngüde çalar. Tek dosyalık `The_Mana
 
 ## Sürüm
 
-v4.5.0. Değişiklikler: [CHANGELOG.md](CHANGELOG.md)
+v4.6.0. Değişiklikler: [CHANGELOG.md](CHANGELOG.md)
 
 Lisans henüz belirlenmedi.

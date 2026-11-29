@@ -1,17 +1,13 @@
-/* =====================================================================
-   v4.4 ARAYÜZ: sade kâğıt yüzeyler, ince çizgiler, çizgi ikonlar, vektör bayraklar.
-   Bu dosya en son yüklenir ve eski bileşen görünümlerinin üzerine yazar.
-   ===================================================================== */
 html,body{background:var(--bg);color:var(--text)}
 ::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}
-/* ---- çizgi ikonlar ve bayraklar ---- */
+
 svg.lic{width:1.2em;height:1.2em;flex:none;vertical-align:-.24em;stroke:currentColor}
 .icw{display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .icf{display:inline-flex;align-items:center;vertical-align:-.12em;line-height:1}
 svg.flg{flex:none;border-radius:2px;box-shadow:0 0 0 1px var(--hair);vertical-align:-.15em;overflow:hidden}
 html.night svg.flg{box-shadow:0 0 0 1px #ffffff26}
 .cflag{color:var(--text)}
-/* ---- üst bilgi ---- */
+
 header{background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 14px 0}
 .hrow{gap:10px}
 #nameBtn{gap:10px;padding:2px 4px 2px 0}
@@ -37,7 +33,7 @@ header{background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env
 #saveTick{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--green);opacity:0;transition:opacity .4s ease;white-space:nowrap}
 #saveTick.on{opacity:1}
 #saveTick svg.lic{width:14px;height:14px}
-/* ---- harita ---- */
+
 #mapWrap{background:var(--sea)}
 #map path,#map circle{stroke:var(--mapLine);stroke-width:.45}
 #map .mine{stroke:var(--mapMine);stroke-width:1.6}
@@ -48,11 +44,11 @@ header{background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env
 #toast{left:12px;right:64px;top:10px}
 #toast div{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--blue);box-shadow:var(--sh1);color:var(--text);border-radius:12px}
 #toast div.bad{border-left-color:var(--red)}#toast div.good{border-left-color:var(--green)}
-/* ---- ay sonu çubuğu ---- */
+
 #turnbar{background:var(--bg);border-top:1px solid var(--line);padding:8px 14px}
 #turnInfo{color:var(--mute)}
 #endBtn{background:var(--pri);color:var(--priInk);border-radius:12px;padding:12px 20px;font-weight:800;box-shadow:var(--sh1);font-size:15px}
-/* ---- alt menü ---- */
+
 nav{background:var(--panel);border-top:1px solid var(--line);padding:4px 0 calc(env(safe-area-inset-bottom) + 4px)}
 nav button{color:var(--mute);font-size:10.5px;font-weight:600;padding:7px 0 5px;gap:3px}
 nav button span{height:26px;display:flex;align-items:center;justify-content:center;filter:none}
@@ -61,14 +57,14 @@ nav button.on{color:var(--navOn)}
 nav button.on:before{top:-4px;left:30%;right:30%;height:2px;background:var(--navOn)}
 nav button.on svg.lic{stroke-width:2}
 nav button em{font-style:normal}
-/* ---- alt panel ---- */
+
 #sheet{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:var(--sh2)}
 #sheet:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line2);margin:8px auto 0;flex:none}
 #sheetHead{padding:8px 16px 8px}
 #sheetHead h2{font-family:var(--fh);font-size:21px;font-weight:800;color:var(--title)}
 #sheetHead button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;width:36px;height:36px;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
 #sheetBody{padding:0 16px 20px}
-/* ---- kartlar ---- */
+
 .card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .card h3{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;align-items:center;gap:6px;justify-content:flex-start}
 .card h3>span:last-child:not(.icw),.card h3>b:last-child,.card h3>.chip:last-child{margin-left:auto}
@@ -87,7 +83,7 @@ nav button em{font-style:normal}
 .grp>span svg.lic{width:20px;height:20px}
 .res4 div{background:var(--track);border-radius:12px}
 .log{border-bottom:1px solid var(--hair)}
-/* ---- düğmeler ve seçiciler ---- */
+
 .btn{background:var(--steel);border:1px solid var(--steel2);color:var(--text);border-radius:12px;font-weight:700}
 .btn.gold{background:var(--pri);border-color:var(--pri);color:var(--priInk)}
 .btn.red{background:var(--redBg);border-color:var(--redLine);color:var(--redInk)}
@@ -107,7 +103,7 @@ input[type=range]{accent-color:var(--gold)}
 .rbub{background:var(--pri);color:var(--priInk)}.rbub:after{border-top-color:var(--pri)}
 .search{background:var(--inputBg);border:1px solid var(--line);color:var(--text);border-radius:12px}
 .search::placeholder{color:var(--mute)}
-/* ---- pencereler ---- */
+
 .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh3)}
 .modal h2{font-family:var(--fh);font-weight:800;color:var(--title)}
 .modal .opt>b,.rsec h4,.subh,.opt>b{color:var(--mute);font-weight:700;letter-spacing:.08em}
@@ -117,7 +113,7 @@ input[type=range]{accent-color:var(--gold)}
 .swl{display:flex;flex-direction:column;gap:2px}
 .swl b{font-size:15px}.swl small{color:var(--mute);font-size:12px}
 .swl .icw{display:none}
-/* ---- açılış ekranı ---- */
+
 .splash{background:radial-gradient(ellipse at 50% 40%,var(--g1),var(--g2) 75%)}
 .splash>svg{opacity:.22}
 html.night .splash>svg{opacity:.13}
@@ -125,7 +121,7 @@ html.night .splash>svg{opacity:.13}
 .sp-s b{color:var(--text)}
 .sp-b{background:var(--pri)!important;color:var(--priInk)!important;border-color:var(--pri)!important}
 .spgear{background:var(--panel2)}
-/* ---- menü, kurulum ve kayıtlar ---- */
+
 .overlay,.pick{background:var(--bg)}
 .stTop b{font-family:var(--fh);font-weight:800;font-size:21px;color:var(--title)}
 .stTop .hbtn{box-shadow:none}
@@ -150,7 +146,7 @@ html.night .splash>svg{opacity:.13}
 #start .opt{background:var(--panel2);border:1px solid var(--line);border-radius:16px}
 .slotMain{background:var(--panel2);border:1px solid var(--line);border-radius:16px}
 .slotMain svg.flg{width:36px;height:24px}
-/* ---- ülke seçimi (v4.4: harita + arama + liste) ---- */
+
 .pinner{padding:calc(env(safe-area-inset-top) + 10px) 0 0}
 .pinner>.stTop{padding:0 14px}
 .pmap2{position:relative;flex:0 0 auto!important;height:min(38dvh,330px);background:var(--sea);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -175,7 +171,7 @@ html.night .splash>svg{opacity:.13}
 .pfoot .btn{min-height:52px;font-size:16px}
 #pmap path,#pmap circle{stroke:var(--mapLine);stroke-width:.5}
 #pmap .psel{stroke:var(--mapMine);stroke-width:1.8}
-/* ---- piyasa grafiği ---- */
+
 .pxc{margin-top:8px}
 .pxc svg{width:100%;height:150px;display:block;overflow:visible}
 .pxc .ax{font-size:10px;fill:var(--mute);font-family:var(--fb)}
@@ -191,11 +187,11 @@ html.night .splash>svg{opacity:.13}
 .pxstat small{display:block;font-size:10.5px;color:var(--mute)}
 .pxstat b{font-size:13px;font-variant-numeric:tabular-nums}
 .spark polyline{stroke:var(--gold)}
-/* ---- eğitim ---- */
+
 .tframe{border-color:var(--gold)}
 .tcard{border-color:var(--line)}
 .tskip{background:var(--panel2);border-color:var(--line)}
-/* ---- geniş ekran ---- */
+
 @media(min-width:760px){
  .pmap2{height:42dvh}
  .plistWrap{max-width:760px;margin:0 auto;width:100%}
@@ -212,18 +208,17 @@ html.night .splash>svg{opacity:.13}
 [dir=rtl] .st:first-child{border-right:0}
 [dir=rtl] .card h3>span:last-child:not(.icw),[dir=rtl] .card h3>b:last-child{margin-left:0;margin-right:auto}
 [dir=rtl] #saveTick{right:auto;left:0}
-/* ---- v4.4.1 ---- */
-/* başlıklarda görsel yok (kart, alt başlık, pencere başlıkları); üs türü başlıkları hariç */
+
 .card h3 .icw,.subh .icw,.rsec h4 .icw,.modal h2 .icw,.opt>b .icw,#sheetHead h2 .icw{display:none}
 .card[data-k] h3 .icw{display:inline-flex}
-/* kaydırıcı değer balonu: kahverengi zemin, beyaz ve ince yazı */
+
 .rbub{background:var(--gold);color:#fff;font-weight:600}.rbub:after{border-top-color:var(--gold)}
-/* bölüm seçici: ikon + yazı */
+
 .segTop button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
 .segTop button svg.lic{width:17px;height:17px}
 .segTop button svg.flg{width:20px;height:14px}
 .segTop button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* gazete */
+
 .paper{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:14px 16px 6px;margin-top:4px;box-shadow:var(--sh1)}
 .pmast{text-align:center;border-bottom:3px double var(--text);padding-bottom:8px;margin-bottom:4px}
 .pname{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;line-height:1.1;color:var(--title);letter-spacing:.01em}
@@ -237,7 +232,7 @@ html.night .splash>svg{opacity:.13}
 .paper .plead.bad:before,.paper .pitem.bad:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:.15em}
 .paper .pitem.bad,.paper .pitem.good,.paper .pitem.warn{color:var(--text)}
 .paper .plead.good:before,.paper .pitem.good:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:.15em}
-/* onay kutusu */
+
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:10px 0 2px}
 .chk input{width:18px;height:18px;accent-color:var(--gold)}
 .segTop{background:linear-gradient(var(--track),var(--track)),var(--panel)}

@@ -1,4 +1,3 @@
-// ---------- üst bilgi ----------
 function renderHeader(){
   const P=P_(),e=econ(P);
   {const hf=$('#hFlag'),iso=isoOf(S.player);if(hf.dataset.iso!==iso){hf.dataset.iso=iso;hf.innerHTML=flagSVG(iso,40);}}
@@ -17,7 +16,6 @@ function renderHeader(){
     knownPlans().length?`<b class="neg">${t('threatInfo',{x:knownPlans().length})}</b><br>${t('threatHint')}`:
     `${t('ready')}: <b>${fmtN(av)}</b>${S.tired?' · '+t('tired')+' '+fmt(S.tired):''}<br>${t('tapRegion')}`;
 }
-// ---------- isim menüsü (madde 4) ----------
 $('#nameBtn').onclick=()=>{
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${natName(S.player)}</h2><div class="menuList">
    <button class="btn" id="mMain">🏠 ${t('mainMenu')}</button>
@@ -32,7 +30,6 @@ $('#nameBtn').onclick=()=>{
     $('#eYes').onclick=()=>{S.over={type:'lose',k:'O_quit',p:{}};showOver();};
   };
 };
-// ---------- panel ----------
 function openSheet(title,html){const sb=$('#sheetBody');const same=$('#sheetTitle').textContent===title&&$('#sheet').classList.contains('open');const y=sb.scrollTop;
   $('#sheetTitle').textContent=title;sb.innerHTML=html;sb.scrollTop=same?y:0;$('#sheet').classList.add('open');}
 function closeSheet(){$('#sheet').classList.remove('open');tab=null;selected=null;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(S&&inGame)paintMap();}
@@ -46,7 +43,6 @@ function renderTab(){
 function refresh(){if(!inGame)return;renderHeader();paintMap();if($('#sheet').classList.contains('open'))renderTab();save();}
 function toast(msg,type){const d=document.createElement('div');d.className=type||'';d.innerHTML=msg;$('#toast').appendChild(d);setTimeout(()=>d.remove(),3500);const tt=$('#toast');while(tt.children.length>2)tt.firstChild.remove();}
 
-// ---------- öğretici onay ----------
 function tutorialOn(){return S.tut&&S.month<5;}
 function act(title,lines,doIt,undo){
   if(!tutorialOn()){doIt();return;}

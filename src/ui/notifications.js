@@ -1,4 +1,3 @@
-// ---------- Bildirimler (madde 7: tüm dünya olayları) ----------
 function renderLog(){
   const F=['all','me','war','dip','eco'];
   const list=S.log.filter(l=>logFilter==='all'||l.cat===logFilter).slice(0,200);

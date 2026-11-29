@@ -1,4 +1,3 @@
-// ---------- Ayı bitir + rapor ----------
 let busy=false;
 $('#endBtn').onclick=()=>{
   if(busy||S.over)return;busy=true;$('#endBtn').disabled=true;
@@ -26,7 +25,8 @@ function showReport(rep){
    ${sec(t('repNews'),news)}${quiet?`<div class="rline mute">${t('repQuiet')}</div>`:''}${sec(t('repWorld'),world)}
    <button class="btn gold" id="rOk" style="width:100%;margin-top:10px">${t('cont2')}</button></div></div>`;
   $('#rOk').onclick=()=>{$('#modalRoot').innerHTML='';busy=false;$('#endBtn').disabled=false;if(S.over)showOver();
-    else if(S.month===5&&S.tut){S.tut=false;toast(t('tutEnd'));}};
+    else if(S.month===5&&S.tut){S.tut=false;toast(t('tutEnd'));}
+    else Money.adBreak();};
 }
 function showOver(){
   const o=S.over,P=P_();

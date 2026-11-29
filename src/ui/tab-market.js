@@ -1,12 +1,10 @@
-// ---------- Piyasa (madde 6) ----------
 function spark(arr,col){if(arr.length<2)return '';const mn=Math.min(...arr),mx=Math.max(...arr),w=300,h=46;
   const pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-3-(v-mn)/((mx-mn)||1)*(h-6)).toFixed(1)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" style="stroke:${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;}
 function fmtAmt(v){if(v<=0.0005)return '0';return v<0.1?fmtDec(v,3):v<1?fmtDec(v,2):v<10?fmtDec(v,1):fmtN(v);}
-function resIcon(k,sz){ // her yerde aynı külçe görseli
+function resIcon(k,sz){
   return RES_IMG[k]?`<img src="${RES_IMG[k]}" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain;vertical-align:middle">`:`<span style="font-size:${Math.round(sz*0.8)}px;line-height:1;vertical-align:middle">💎</span>`;}
 
-// v4.4: 12 aylık fiyat grafiği (ay adları, fiyat ekseni, en yüksek/en düşük, 12 aylık değişim)
 let pxRange=12;
 function pxChart(k,pr){const h=S.pxHist[k]||[1];const n=pxRange===12?Math.min(h.length,13):h.length;const a=h.slice(-n),last=a[a.length-1]||1;
   const v=a.map(x=>x/last*pr);const mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||mx*0.05||1;

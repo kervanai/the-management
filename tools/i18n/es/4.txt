@@ -147,7 +147,7 @@ cbrInf|Efecto en la inflación
 cbrGrow|Efecto en la economía
 cbrDebt|Tipo de la nueva deuda
 cbrApL|Efecto en la aprobación
-cbrNote|Tipo del banco central. Puedes moverlo como máximo ±1 punto al mes (rango 0,5%–20%).
+cbrNote|Tipo del banco central. Puedes moverlo como máximo ±1 punto al mes (rango 0,5%-20%).
 cbrE1|Si lo subes, baja la inflación, llega inversión extranjera y los jubilados (ahorradores) se alegran; pero la economía se frena, pedir prestado se encarece y trabajadores y jóvenes (deudores) se enfadan.
 cbrE2|Si lo bajas, la economía se acelera y la deuda se abarata; pero sube la inflación y los ahorros de los jubilados se derriten.
 cbrTitleC|🏦 Tipo oficial: {a} > {b}

@@ -1,4 +1,3 @@
-/* Tema: lacivert zemin, koyu mavi yüzeyler, kırık beyaz vurgu, açık gri ikincil metin */
 :root{ --fb:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
  --fh:"Avenir Next","Avenir","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -130,8 +129,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 .hidden{display:none!important}
 .badge{font-size:11px;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red);font-weight:700}
 
-/* Üst çubuk düğmeleri (🔔 ⚙️): mobil tarayıcıların varsayılan düğme dolgusu ve emoji taban çizgisi ikonu kaydırıyordu.
-   Dolgu sıfırlanır, içerik flex ile tam ortalanır, emoji yazı tipi sabitlenir, rozet düğme kutusunun içinde konumlanır. */
 .hbtn{position:relative;width:38px;height:38px;min-width:38px;padding:0;margin:0;border-radius:12px;border:1px solid var(--line);background:var(--panel);flex:none;
  display:inline-flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;line-height:1;overflow:visible;touch-action:manipulation}
 .hbtn .ico{display:block;font-size:18px;line-height:1;width:20px;height:20px;text-align:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;pointer-events:none}
@@ -193,7 +190,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 #pmap path,#pmap circle{stroke:var(--mapLine);stroke-width:.4;vector-effect:non-scaling-stroke;cursor:pointer}
 .pmapHint{position:absolute;left:8px;bottom:6px;right:8px;font-size:11px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:3px 8px;border-radius:8px;pointer-events:none}
 .pfoot{display:none;padding:4px 0 calc(env(safe-area-inset-bottom) + 10px)}.pfoot.show{display:block}
-/* geniş ekranlar */
+
 #start>.stTop,#start>.menuHero,#start>.opt,#start>.note,#start>.clist,#start>.big2{max-width:560px;margin-left:auto;margin-right:auto}
 #start>.big2{display:flex}
 @media(min-width:760px){
@@ -210,7 +207,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 nav button{font-size:10px}
 .pcRow{display:flex;align-items:center;gap:6px}.pchip .diff{font-size:10px;padding:1px 6px}
 .diff{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap}
-/* v4 */
+
 .toggle.on{background:var(--accent)}.toggle.on:after{left:23px;background:var(--accentInk)}
 .hflag{font-size:19px;line-height:1;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .rbadge{display:inline-block;font-weight:800;font-size:12px;padding:1px 7px;border-radius:8px;border:1px solid;letter-spacing:.03em}
@@ -218,7 +215,7 @@ nav button{font-size:10px}
 .mix{display:flex;height:14px;border-radius:6px;overflow:hidden;margin:4px 0 6px}.mix i{display:block;height:100%}
 nav button span{font-size:19px}
 @media(max-width:380px){nav button{font-size:9px}nav button span{font-size:17px}}
-/* v4.1 açılış ekranı */
+
 .splash{position:fixed;inset:0;z-index:24;background:radial-gradient(ellipse at 50% 38%,var(--g1),var(--g2) 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;transition:opacity .45s ease;padding:24px}
 .splash.out{opacity:0;pointer-events:none}
 .splash>svg{position:absolute;inset:-4%;width:108%;height:108%;opacity:.13;pointer-events:none}

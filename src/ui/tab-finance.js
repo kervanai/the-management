@@ -1,4 +1,3 @@
-// ---------- Gelir-Gider ----------
 const INC_K=['tax','agri','tour','exp','xl','xs','xa','port','food','energy','arms','trib','col'],COST_K=['wel','pen','edu','army','admin','eq','bases','pwr','port','cg','interest','food','energy','proj','debt','loan','fleet','integ','trib','col'];
 const INC_COL={tax:'#6aa4e8',agri:'#7fc96b',tour:'#d8b98a',exp:'#8f9bb0',xl:'#c9a67a',xs:'#6f9fd8',xa:'#b9c4d6',port:'#3d8fd6',food:'#a8d86a',energy:'#e0a050',arms:'#b48cf0',trib:'#f2b630',col:'#c0703a'};
 function netChart(arr){

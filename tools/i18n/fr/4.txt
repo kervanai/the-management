@@ -147,7 +147,7 @@ cbrInf|Effet sur l'inflation
 cbrGrow|Effet sur l'économie
 cbrDebt|Taux de la nouvelle dette
 cbrApL|Effet sur l'approbation
-cbrNote|Taux de la banque centrale. Tu peux le bouger d'au plus ±1 point par mois (plage 0,5%–20%).
+cbrNote|Taux de la banque centrale. Tu peux le bouger d'au plus ±1 point par mois (plage 0,5%-20%).
 cbrE1|Si tu le montes, l'inflation baisse, les investissements étrangers arrivent, les retraités (épargnants) sont contents ; mais l'économie ralentit, l'emprunt coûte cher, et travailleurs et jeunes (emprunteurs) se fâchent.
 cbrE2|Si tu le baisses, l'économie accélère et la dette coûte moins cher ; mais l'inflation monte et l'épargne des retraités fond.
 cbrTitleC|🏦 Taux directeur : {a} > {b}

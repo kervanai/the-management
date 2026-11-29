@@ -1,9 +1,7 @@
-// ---- Kalkınma sekmesi ----
 function renderDevRes(){
   const P=P_(),e=econ(P),f=e.food,fm=f.stock/Math.max(1,f.cons),cap=P.cap;
   const sf=seasonF(cap,S.month),sea=sf>1.15?t('seasonHi'):sf<0.85?t('seasonLo'):t('seasonMid');
   const fst=P.famine?`<span class="neg">${t('foodBad')}</span>`:fm<1.2?`<span class="warn">${t('foodWarn')}</span>`:`<span class="pos">${t('foodOk')}</span>`;
-  // önerilen projeler
   const sug=[];const regs=owned(S.player).sort((a,b)=>S.reg[b].pop-S.reg[a].pop).slice(0,30);
   for(const i of regs)for(const k in PROJ){if(projCanBuild(P,i,k))continue;const pb=pjPayback(P,i,k,e);if(pb>0)sug.push({i,k,pb,c:projCost(P,i,k,e)});}
   sug.sort((a,b)=>a.pb-b.pb);
@@ -45,7 +43,6 @@ function bindDevRes(){const P=P_();bindPwr();
   bindPj(renderDev);
 }
 
-// ---- v4.2: Kalkınma sekmesi bölümleri: Lojistik | Kaynaklar | Projeler ----
 let devSeg='logi';
 function renderDev(){
   const cx=CX(),segs=cx?['logi','res','proj']:['logi'];if(!segs.includes(devSeg))devSeg=segs[0];

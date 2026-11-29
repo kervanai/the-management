@@ -1,4 +1,3 @@
-// ---------- Ticaret çarpanı ve boğaz geliri (liman/ihracat: engine/logistics.js) ----------
 function tradeMul(n){
   let m=1;const id=n.id;
   if(S.ta)for(const k in S.ta){const [a,b]=k.split('-').map(Number);if((a===id||b===id)&&nat(a).alive&&nat(b).alive)m+=0.03;}

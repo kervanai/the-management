@@ -1,6 +1,3 @@
-// ===================== KAYIT TAŞIMA =====================
-// v4.2: harita 200 bölgeden 199'a indi (146 numaralı bölge 170 numaralı bölgeyle birleşti, Filistin).
-// Eski kayıtlardaki bütün ülke/bölge numaraları yeni düzene çevrilir.
 const MERGE42={len:200,drop:146,into:170};
 function mapId42(i){if(typeof i!=='number'||i<0)return i;if(i===MERGE42.drop)return MERGE42.into-1;return i>MERGE42.drop?i-1:i;}
 function needsMerge42(st){return st&&st.reg&&st.reg.length===MERGE42.len&&REG.length===MERGE42.len-1;}
@@ -12,7 +9,6 @@ function migrate42(st){
     const nk=mm[1]+m(+mm[2]);if(r[nk]===undefined||+mm[2]!==D)r[nk]=o[k];}return r;};
   const pairKeys=(o,sep)=>{if(!o)return o;const r={};for(const k in o){const [a,b]=k.split(sep).map(Number);const A=m(a),B=m(b);if(A===B)continue;
     const nk=sep==='-'?(A<B?A+'-'+B:B+'-'+A):A+sep+B;r[nk]=Math.max(r[nk]||0,o[k]);}return r;};
-  // bölgeler
   const rd=st.reg[D],ri=st.reg[I],pl=st.player;
   const owner=(rd.o===pl||ri.o===pl)?pl:(rd.pop>ri.pop?rd.o:ri.o);
   const merged=Object.assign({},ri,{pop:(ri.pop||0)+(rd.pop||0),o:owner,dep:(ri.dep||0)+(rd.dep||0)});
@@ -20,7 +16,6 @@ function migrate42(st){
   if(merged.port===undefined&&rd.port!==undefined){merged.port=rd.port;merged.pl=rd.pl;}
   st.reg[I]=merged;st.reg.splice(D,1);
   for(const s of st.reg){s.o=m(s.o);s.home=m(s.home);}
-  // ülkeler: iki ülke de yaşıyorsa birleşir; yalnızca biri yaşıyorsa onun devleti devam eder
   const nd=st.nat[D],ni=st.nat[I];let keep=ni;
   if(nd.alive&&(!ni.alive||pl===D)){keep=nd;if(ni.alive){for(const k in keep.res)keep.res[k]+=(ni.res[k]||0);keep.treasury+=ni.treasury;keep.army+=ni.army;}}
   else if(nd.alive&&ni.alive){for(const k in keep.res)keep.res[k]+=(nd.res[k]||0);keep.treasury+=nd.treasury;keep.army+=nd.army;}
@@ -44,7 +39,6 @@ function migrate42(st){
   st.mergedV42=true;
   return st;
 }
-// v4.2: eski tek liman (s.port, s.pl) + ulusal filo (n.fleet) > tesis listesi; "hava kuvvetleri" ekipmanı > hava üssü ve savaş uçakları; "askerî üs" projesi > kara üssü
 function migrateFac42(){
   if(S.fac42)return;S.fac42=true;
   for(let i=0;i<S.reg.length;i++){const s=S.reg[i];s.fac=s.fac||[];
@@ -58,13 +52,12 @@ function migrateFac42(){
     const L=(n.eq&&n.eq.air)||0;if(n.eq)delete n.eq.air;
     if(!n.alive)continue;
     if(!natFacs(n.id,'lnd').length)facsOf(n.cap).push({k:'lnd',lv:1,b:-1,u:[],um:-1,iv:0});
-    if(L>0){// eski hava ekipmanının saldırı katkısı (%8/seviye) yaklaşık korunur
+    if(L>0){
       const f={k:'afb',lv:clamp(Math.ceil(L/2),1,5),b:-1,u:[],um:-1,iv:0};const cnt=Math.min(facSlots(f),L*2),per=6.7*L/cnt,lv=clamp(Math.round(1+(per-1)*2),1,5);
       for(let j=0;j<cnt;j++)f.u.push({lv});facsOf(n.cap).push(f);}
     if(n.alive&&n._X===undefined){const e=econ(n);n._X=tradeBase(e.X,e.base);}
   }
 }
-// v4.2: eski enerji projeleri > santraller
 function migratePwr42(){
   if(S.pwr42)return;S.pwr42=true;const map={solar:['sol',3],hydro:['hyd',2],nuke:['nuc',2]};
   for(let i=0;i<S.reg.length;i++){const s=S.reg[i];if(!s.pj)continue;

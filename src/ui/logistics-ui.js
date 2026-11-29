@@ -1,9 +1,7 @@
-// ===================== v4.2 ARAYÜZ: LOJİSTİK (Kalkınma > Lojistik) =====================
 function lvPips(lv,max){return `<span class="lvp">${Array.from({length:max||5},(_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</span>`;}
 function facName(i,f,k){return `${regName(i)} · ${t('fac_'+f.k)} ${k}`;}
 function facState(f){if(!facReady(f))return `<span class="warn">${t('fq_buildN',{x:f.b-S.month})}</span>`;if(f.up!==undefined)return `<span class="warn">${t('fq_upN',{x:f.lv+1,y:f.up-S.month})}</span>`;return '';}
 function whyTxt(w){return w?t(w):'';}
-// tesis listesi kartı (liman/havalimanı ve üsler için ortak)
 function facRows(k){
   const P=P_(),list=natFacs(S.player,k),uk=FAC_UNIT[k],seen={};
   return list.map(({i,f})=>{const fidx=seen[i]=(seen[i]===undefined?0:seen[i]+1);
@@ -97,11 +95,9 @@ function routeAsk(j){
   $('#rtNo').onclick=()=>$('#modalRoot').innerHTML='';
   document.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{const d=ds.find(z=>z.id===+b.dataset.dest);if(sendShip(P,x.u,d)){addLog('L_shipOut',{n:d.id,x:d.mo},'','eco');toast(t('shipSent',{n:d.id,x:d.mo}),'good');}$('#modalRoot').innerHTML='';refresh();});
 }
-// bölge paneli: o bölgedeki tesisler (yönetim Kalkınma > Lojistik ve Ordu > Üsler sekmelerinde)
 function facSummary(i){const fs=S.reg[i].fac||[];if(!fs.length)return '';const g={};for(const f of fs){g[f.k]=g[f.k]||{c:0,lv:0,b:0};g[f.k].c++;g[f.k].lv=Math.max(g[f.k].lv,f.lv);if(!facReady(f))g[f.k].b++;}
   return `<div class="mlist">${['port','apt','lnd','nav','afb'].filter(k=>g[k]).map(k=>`<span>${FAC[k].i} ${t('fac_'+k)} ×${g[k].c}${g[k].b?' ⏳':''}</span>`).join('')}</div>`;}
 
-// ---- Kalkınma > Kaynaklar: enerji santralleri ----
 function pwrCard(){
   const P=P_(),e=econ(P),regs=owned(S.player),pn=pwrNat(S.player,regs);
   const rows=PWR_K.map(k=>facRows(k)).join('');

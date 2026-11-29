@@ -1,11 +1,9 @@
-// ---------- Menü, kayıtlar, seçim ekranı ve öğretici metinleri ----------
 Object.assign(STR.tr,{
  savedGames:'📂 Kayıtlı oyunlar',newGameBtn:'+ Yeni oyun',slotsTitle:'Kayıtlı oyunlar',slotCount:'{x}/3 kayıt',noSlots:'Henüz kayıtlı oyun yok.',
  slotsFull:'En fazla 3 kayıtlı oyun olabilir. Yeni oyun başlatmak için önce bir kaydı sil.',toSlots:'Kayıtlı oyunlara git',
  delTitle:'🗑️ Kaydı sil',delQ:'{n} kaydını silmek istediğine emin misin? Bu işlem geri alınamaz.',delYes:'Evet, sil',lastPlayed:'Son oynama: {v}',
  setupTitle:'Yeni oyun',next:'Devam ▸',pickTitle:'Ülkeni seç',takeoverBtn:'Ülkeyi devral',pickHint:'Bir ülkeye dokun: haritada yeşil görünür. Tekrar dokununca seçim kalkar.',
  tutStart:'📘 Öğreticiyi başlat',tutSkip:'Öğreticiyi geç ✕',ok:'Tamam',
- // öğretici adımları: başlık | açıklama
  tut_intro:['📘 Öğretici','Şimdi ekrandaki her bölümü ve her kararın sana ne kazandırıp ne kaybettireceğini adım adım anlatacağım. Her maddeden sonra <b>Tamam</b>\'a bas. İstersen sağ üstten öğreticiyi geçebilirsin.'],
  tut_money:['💰 Hazine','Devletin kasası. Altındaki sayı <b>aylık net</b>: gelir eksi gider. Yeşilse kasa büyür, kırmızıysa erir.<br>▼ Hazine eksiye düşerse borç faizi başlar, enflasyon artar ve borç limiti dolarsa asker maaşları ödenemez: 3 ay ödenmezse darbe olur.'],
  tut_sup:['🗳️ Destek','Halkın sana verdiği oyun tahmini (anket). Altında seçime kalan ay yazar.<br>▲ Seçimde %50 ve üstü: yeniden seçilirsin.<br>▼ %50 altı: tahttan inersin, oyun biter.'],

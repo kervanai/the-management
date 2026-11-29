@@ -1,5 +1,3 @@
-// batch.mjs çıktılarını özetler: node tools/sim/analyze.mjs <çıktı1.jsonl> [çıktı2.jsonl ...] [--cap=96] [--json=özet.json]
-// Her oyun 96. ayda kesilmiş sayılır (daha uzun koşmuş oyunlar 96. ayda "ayakta" kabul edilir).
 import fs from 'node:fs';
 const args = process.argv.slice(2);
 const CAP = +((args.find(a => a.startsWith('--cap=')) || '--cap=96').slice(6));
@@ -8,7 +6,6 @@ const files = args.filter(a => !a.startsWith('--'));
 
 const rows = [];
 for (const f of files) for (const l of fs.readFileSync(f, 'utf8').split('\n')) if (l.trim()) rows.push(JSON.parse(l));
-// --per=100 --jobs=a.json,b.json: her mod için hedef sayıda oyun (Gerçekçi: kolay ülke 34, orta 33, zor 33), iş listesi sırasıyla
 const PER = +((args.find(a => a.startsWith('--per=')) || '--per=0').slice(6));
 const JOBS = (args.find(a => a.startsWith('--jobs=')) || '').slice(7);
 if (PER) {
@@ -19,7 +16,6 @@ if (PER) {
   for (const r of rows) { const c = `${r.cx}/${r.mode}/${r.diff}/${r.mode === 'real' ? 'L' + r.lab : 'rnd'}`; cnt[c] = (cnt[c] || 0) + 1; if (cnt[c] <= tgt(r)) keep.push(r); }
   rows.length = 0; rows.push(...keep);
 }
-// kesme: CAP'ten sonra biten ya da CAP'i aşan oyunlar CAP'te ayakta
 for (const r of rows) { r.m = Math.min(r.months, CAP); r.alive = r.end === 'alive' || r.months > CAP; r.endC = r.alive ? 'alive' : r.end; }
 const CX = { s: 'Yüzeysel', c: 'Detaylı' }, MODE = { real: 'Gerçekçi', bal: 'Dengeli' }, DIFF = ['Kolay', 'Orta', 'Zor'];
 const END = { alive: 'ayakta (8 yıl)', O_elect: 'seçim kaybı', O_conf: 'güven oylaması', O_revolt: 'halk ayaklanması', O_wiped: 'işgal edilip silindi', O_unpaid: 'maaş ödenemedi, darbe', O_coup: 'ordu darbesi', O_quit: 'çekildi', O_default: 'iflas' };
@@ -50,19 +46,15 @@ for (const cx of ['s', 'c']) for (const mode of ['real', 'bal']) for (const diff
   out.modes.push({ cx, mode, diff, label: `${CX[cx]} · ${MODE[mode]} · ${DIFF[diff]}`, ...summarize(list) });
   if (mode === 'real') for (const c of [0, 1, 2]) { const l2 = list.filter(r => r.lab === c); if (l2.length) out.classes.push({ cx, diff, cls: c, label: `${CX[cx]} · ${DIFF[diff]} · ${['kolay', 'orta', 'zor'][c]} ülke`, countries: [...new Set(l2.map(r => r.name))].length, ...summarize(l2) }); }
 }
-// dengeli modda ülke büyüklüğüne göre
 const balAll = rows.filter(r => r.mode === 'bal');
 out.balBySize = {};
 for (const r of balAll) { const k = r.regs0 > 1 ? 'çok bölgeli' : 'tek bölge'; (out.balBySize[k] = out.balBySize[k] || []).push(r); }
 for (const k in out.balBySize) out.balBySize[k] = summarize(out.balBySize[k]);
-// dengeli modda en çok/ en az kazanılan ülkeler (en az 3 oyun)
 const byC = {}; for (const r of balAll) (byC[r.name] = byC[r.name] || []).push(r);
 out.balCountries = Object.entries(byC).filter(([, l]) => l.length >= 3).map(([c, l]) => ({ c, n: l.length, win: pct(l.filter(r => r.alive).length, l.length), avgM: +avg(l.map(r => r.m)).toFixed(0) })).sort((a, b) => b.win - a.win || b.avgM - a.avgM);
-// eksen özetleri
 const axis = (key, vals, names) => vals.map(v => { const l = rows.filter(r => r[key] === v); return { k: names[v] ?? v, ...summarize(l) }; });
 out.byCx = axis('cx', ['s', 'c'], CX); out.byMode = axis('mode', ['real', 'bal'], MODE); out.byDiff = axis('diff', [0, 1, 2], DIFF);
 if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1));
-// konsol tablosu
 const line = m => `${m.label.padEnd(30)} n=${String(m.n).padStart(3)}  kazanma %${String(m.win).padStart(3)}  ort.ay ${String(m.avgM).padStart(5)}  medyan ${String(m.medM).padStart(3)}  hayatta 12/36/48/72/96: ${[m.s12, m.s36, m.s48, m.s72, m.s96].join('/')}  ${Object.entries(m.ends).map(([k, v]) => (END[k] || k) + ':' + v).join(', ')}`;
 console.log(`Toplam oyun: ${rows.length} (sınır ${CAP} ay)`);
 for (const m of out.modes) console.log(line(m));

@@ -1,4 +1,3 @@
-// İngilizce metinleri çeviri için parçalara böler: tools/i18n/src/en.N.txt  (satır: anahtar|değer; dizi/nesne değerleri JSON)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';

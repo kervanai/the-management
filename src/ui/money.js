@@ -1,0 +1,80 @@
+// reklamlar (AdMob) ve reklamsiz surum satin alimi. tarayicida hicbiri calismaz.
+// yayindan once: test:false yap, gercek reklam birimi kimliklerini yaz (docs/YAYIN.md)
+const ADS={
+  test:true,
+  ios:{inter:'ca-app-pub-3940256099942544/4411468910'},
+  android:{inter:'ca-app-pub-3940256099942544/1033173712'},
+  everyMonths:6,  // en az bu kadar oyun ayinda bir
+  minGap:240,     // iki reklam arasi en az saniye
+  grace:300,      // uygulama acildiktan sonra ilk reklama kadar saniye
+};
+const NOADS={id:'remove_ads',type:'inapp'};
+const PRIVACY_URL='https://melihdurmazoglu.github.io/the-management/public/privacy.html';
+
+const Money={ready:false,adOk:false,loaded:false,lastAd:0,months:0,start:Date.now(),price:null,AdMob:null,IAP:null,
+  get adFree(){return !!SET.adFree;},
+  async init(){
+    if(!CAP)return;
+    this.AdMob=capPlugin('AdMob');this.IAP=capPlugin('NativePurchases');
+    await this.refresh();
+    this.loadPrice();
+    if(!this.adFree)await this.startAds();
+    this.ready=true;
+  },
+  async refresh(){
+    try{const {purchases}=await this.IAP.getPurchases({productType:NOADS.type});
+      const own=(purchases||[]).some(p=>p.productIdentifier===NOADS.id&&(p.purchaseState===undefined||p.purchaseState==='PURCHASED'||p.purchaseState==='1')&&(NOADS.type!=='subs'||p.isActive!==false));
+      if(own!==!!SET.adFree){SET.adFree=own;saveSet();}
+    }catch(e){}
+  },
+  async loadPrice(){try{const {products}=await this.IAP.getProducts({productIdentifiers:[NOADS.id],productType:NOADS.type});if(products&&products[0])this.price=products[0].priceString;}catch(e){}},
+  async startAds(){
+    const A=this.AdMob;
+    try{
+      let c=await A.requestConsentInfo();
+      if(c.isConsentFormAvailable&&c.status==='REQUIRED')c=await A.showConsentForm();
+      if(!c.canRequestAds)return;
+      if(CAP.getPlatform()==='ios'){try{const s=await A.trackingAuthorizationStatus();if(s.status==='notDetermined')await A.requestTrackingAuthorization();}catch(e){}}
+      await A.initialize({initializeForTesting:ADS.test});
+      this.adOk=true;this.prepare();
+    }catch(e){this.adOk=false;}
+  },
+  async prepare(){
+    if(!this.adOk||this.adFree)return;
+    try{await this.AdMob.prepareInterstitial({adId:ADS[CAP.getPlatform()].inter,isTesting:ADS.test});this.loaded=true;}catch(e){this.loaded=false;}
+  },
+  // ay raporu kapaninca cagrilir
+  async adBreak(){
+    this.months++;
+    if(!this.adOk||this.adFree||!this.loaded||S.tut)return;
+    const now=Date.now();
+    if(this.months<ADS.everyMonths||now-this.start<ADS.grace*1000||now-this.lastAd<ADS.minGap*1000)return;
+    this.loaded=false;this.months=0;this.lastAd=now;
+    const wasOn=typeof BGM!=='undefined'&&BGM&&!BGM.paused;if(wasOn)musicStop();
+    try{await this.AdMob.showInterstitial();}catch(e){}
+    if(wasOn&&SET.music)musicPlay();
+    this.prepare();
+  },
+  async buy(){
+    if(!CAP)return false;
+    try{await this.IAP.purchaseProduct({productIdentifier:NOADS.id,productType:NOADS.type,quantity:1});SET.adFree=true;saveSet();this.adOk=false;return true;}
+    catch(e){return false;}
+  },
+  async restore(){
+    if(!CAP)return false;
+    try{await this.IAP.restorePurchases();}catch(e){}
+    await this.refresh();if(this.adFree)this.adOk=false;return this.adFree;
+  },
+};
+
+function noAdsCard(){
+  if(!CAP)return '';
+  if(Money.adFree)return `<div class="opt"><b>${t('noAdsT')}</b><p>✓ ${t('noAdsOwned')}</p></div>`;
+  return `<div class="opt"><b>${t('noAdsT')}</b><p>${t('noAdsD')}</p>
+   <button class="btn gold" id="naBuy" style="width:100%;margin-bottom:6px">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>
+   <button class="btn" id="naRes" style="width:100%">${t('restorePurch')}</button></div>`;
+}
+function bindNoAds(){
+  if($('#naBuy'))$('#naBuy').onclick=async()=>{const ok=await Money.buy();toast(ok?'✓ '+t('noAdsThanks'):'⚠️ '+t('purchFail'),ok?'good':'bad');openSettings();};
+  if($('#naRes'))$('#naRes').onclick=async()=>{const ok=await Money.restore();toast(ok?'✓ '+t('noAdsOwned'):t('restoreNone'),ok?'good':'warn');openSettings();};
+}

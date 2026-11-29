@@ -1,4 +1,3 @@
-# Her main/master gönderiminde: derle, motor testini çalıştır, tek dosyalık oyunu GitHub Pages'e yayınla.
 name: Derle ve yayınla
 on:
   push:

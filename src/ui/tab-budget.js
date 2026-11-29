@@ -1,4 +1,3 @@
-// ---------- Bütçe ----------
 const POL=[['tax','💸',0.1,0.6,0.01],['wel','👷',0,2,0.05],['edu','🎓',0,2,0.05],['pen','👴',0,2,0.05],['pay','🪖',0.3,2,0.05],['adm','🏛️',0.3,2,0.05]];
 const COSTK={wel:'wel',edu:'edu',pen:'pen',pay:'army',adm:'admin'};
 function renderBudget(){

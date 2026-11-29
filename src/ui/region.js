@@ -1,4 +1,3 @@
-// ---------- Bölge + diplomasi ----------
 let lootOn=true;
 function selectRegion(i){selected=i;tab='region';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));renderRegion(i);paintMap();}
 function relLabel(v){const L=t('relLbl');return L[v<-50?0:v<-20?1:v<-5?2:v<10?3:v<40?4:5];}

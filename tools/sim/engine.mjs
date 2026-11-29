@@ -1,5 +1,3 @@
-// Oyun motorunu tarayıcı olmadan (Node vm) yükler. Arayüz dosyaları yüklenmez.
-// Kullanım: const G = loadEngine(); G.newGame(id,{...}); G.endMonth(); ...
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -16,7 +14,6 @@ export function loadEngine({ seed } = {}) {
   ctx.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
   vm.createContext(ctx);
   let src = ENGINE_FILES.map(p => fs.readFileSync(path.join(ROOT, p), 'utf8')).join('\n;\n');
-  // let/const bildirimleri bağlam nesnesinde görünmez: dışarıya erişim için küçük bir köprü
   src += `\n;buildStatic(MAP);globalThis.PROJ=PROJ;globalThis.PWR_K=PWR_K;globalThis.UNIT=UNIT;globalThis.__G={get S(){return S},set S(v){S=v},get REG(){return REG},get RND(){return RND},set RND(f){RND=f},DIFFS,EQ,RES,RK,PROJ,
     get LANG(){return LANG},set LANG(v){LANG=v},get INV_STEP(){return INV_STEP}};`;
   vm.runInContext(src, ctx, { filename: 'engine-bundle.js' });
@@ -28,8 +25,6 @@ export function loadEngine({ seed } = {}) {
 export function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export function regIdx(G, en) { return G.__G.REG.findIndex(r => r.en === en); }
 
-// Hızlı yükleyici: motor + politikalar tek bir fonksiyon kapsamında çalışır (vm global erişimi yavaş olduğu için).
-// Oyun kuralları aynıdır; yalnızca simülasyon için kullanılır.
 export function loadEngineFast({ seed, extra = '' } = {}) {
   const M = Object.create(Math); if (seed !== undefined) M.random = mulberry(seed);
   const ctx = { console, JSON, Date, setTimeout, clearTimeout, __M: M };

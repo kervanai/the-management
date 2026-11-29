@@ -1,10 +1,8 @@
-// ---------- menü ekranları ----------
 let screen='menu',OPT={size:200,diff:1,mode:'bal',cx:'c'},pickQ='',pickSel=null,pickList=[];
 function renderScreen(){({menu:screenMenu,slots:screenSlots,setup:screenSetup,pick:screenPick})[screen]();}
 function goMenu(){inGame=false;endTutorial();closeSheet();$('#start').classList.remove('hidden');screen='menu';renderScreen();}
 function topBar(back,title){return `<div class="stTop">${back?`<button class="hbtn" id="stBack" aria-label="back"><span class="ico"><svg class="lic"><use href="#i-chevl"/></svg></span></button>`:'<span style="width:38px"></span>'}<b>${title||''}</b><button class="hbtn" id="gear2" aria-label="settings"><span class="ico"><svg class="lic"><use href="#i-gear"/></svg></span></button></div>`;}
 function bindTop(back){$('#gear2').onclick=openSettings;if($('#stBack'))$('#stBack').onclick=()=>{screen=back;renderScreen();};}
-// v4.4: başındaki emoji/simgeyi kaldır (menü satırlarında kendi ikonumuz var)
 const plainLbl=x=>String(x).replace(/^[\s+]*(?:\p{Extended_Pictographic}\uFE0F?\s*)*/u,'').trim();
 function screenMenu(){
   const m=slotsMeta(),n=m.length,ls=lastSlot();
@@ -19,7 +17,7 @@ function screenMenu(){
    <div class="mnote">${t('autoSave')}</div>
    <div class="mfoot">v${VERSION}</div>`;
   $('#mSet').onclick=openSettings;
-  if($('#mCont'))$('#mCont').onclick=()=>{if(loadSlot(ls.id)){$('#start').classList.add('hidden');begin();focusRegion(S.nat[S.player].cap);}};
+  if($('#mCont'))$('#mCont').onclick=()=>openSlot(ls.id);
   $('#mSlots').onclick=()=>{screen='slots';renderScreen();};
   $('#mNew').onclick=()=>{
     if(slotsMeta().length>=3){
@@ -29,21 +27,51 @@ function screenMenu(){
       $('#fGo').onclick=()=>{$('#modalRoot').innerHTML='';screen='slots';renderScreen();};return;}
     screen='setup';renderScreen();};
 }
+function openSlot(id){loadSlot(id).then(ok=>{if(ok){$('#start').classList.add('hidden');begin();focusRegion(S.nat[S.player].cap);}});}
 function screenSlots(){
   const m=slotsMeta().sort((a,b)=>b.ts-a.ts);
   const when=ts=>new Date(ts).toLocaleString(locale(),{dateStyle:'medium',timeStyle:'short'});
+  const where=Cloud.on?t('saveCloud'):Store.fs&&Store.fs.kind==='device'?t('saveDevice'):t('saveBrowser');
   $('#start').innerHTML=`${topBar('menu',t('slotsTitle'))}<div class="note" style="margin:4px 2px 10px">${t('slotCount',{x:m.length})}</div>
    <div class="clist">${m.length?m.map(s=>`<div class="slot">
      <button class="slotMain" data-load="${s.id}">${flagSVG(REG[s.cap].iso,30)}
       <span class="tx"><b>${regName(s.cap)}</b><small>${dateStr(s.month)} · ${t('cx_'+(s.cx||'c'))} · ${t('mode_'+(s.mode||'bal'))} · ${t('nCountries',{x:s.size})} · ${t('d'+s.diff)}</small><small>${t('lastPlayed',{v:when(s.ts)})}</small></span></button>
-     <button class="hbtn trash" data-del="${s.id}" aria-label="delete"><span class="ico">🗑️</span></button></div>`).join(''):`<div class="note">${t('noSlots')}</div>`}</div>`;
+     <button class="hbtn" data-opt="${s.id}" aria-label="options"><span class="ico">⋯</span></button></div>`).join(''):`<div class="note">${t('noSlots')}</div>`}</div>
+   <button class="btn big2" id="slImport" style="margin-top:12px">${t('importSave')}</button>
+   <div class="note" style="margin:10px 2px">${where}</div>`;
   bindTop('menu');
-  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{if(loadSlot(b.dataset.load)){$('#start').classList.add('hidden');begin();focusRegion(S.nat[S.player].cap);}});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const s=m.find(x=>x.id===b.dataset.del);
+  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>openSlot(b.dataset.load));
+  document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>slotOptions(m.find(x=>x.id===b.dataset.opt)));
+  $('#slImport').onclick=async()=>{
+    if(slotsMeta().length>=MAX_SLOTS){toast(t('slotsFull'),'warn');return;}
+    const text=await pickSaveFile();if(!text)return;
+    const r=await importSaveText(text);
+    toast(r.ok?'✓ '+t('importOk'):'⚠️ '+t(r.why==='full'?'slotsFull':'importBad'),r.ok?'good':'bad');if(r.ok)renderScreen();};
+}
+function slotOptions(s){
+  const close=()=>$('#modalRoot').innerHTML='';
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${regName(s.cap)}</h2><p class="note">${dateStr(s.month)} · ${t('d'+s.diff)}</p>
+   <div class="clist" style="margin:12px 0">
+    <button class="btn" id="oExp">${t('exportSave')}</button>
+    <button class="btn" id="oBak">${t('backups')}</button>
+    <button class="btn red" id="oDel">${plainLbl(t('delTitle'))}</button></div>
+   <div class="btns"><button class="btn" id="oNo">${t('close')}</button></div></div></div>`;
+  $('#oNo').onclick=close;
+  $('#oExp').onclick=async()=>{close();if(!(await exportSlot(s.id)))toast('⚠️ '+t('loadFail'),'bad');};
+  $('#oBak').onclick=async()=>{
+    const list=await listBackups(s.id);
+    $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${t('backups')}</h2><p>${t('backupsD')}</p>
+     <div class="clist" style="margin:12px 0">${list.length?list.map(b=>`<button class="btn" data-bk="${b.name}">${b.name.endsWith('.bak')?t('prevSave')+' · ':''}${dateStr(b.month)}</button>`).join(''):`<div class="note">${t('noBackups')}</div>`}</div>
+     <div class="btns"><button class="btn" id="bNo">${t('close')}</button></div></div></div>`;
+    $('#bNo').onclick=close;
+    document.querySelectorAll('[data-bk]').forEach(b=>b.onclick=async()=>{const ok=await restoreBackup(s.id,b.dataset.bk);close();toast(ok?'✓ '+t('restored'):'⚠️ '+t('loadFail'),ok?'good':'bad');renderScreen();});
+  };
+  $('#oDel').onclick=()=>{
     $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${t('delTitle')}</h2><p>${t('delQ',{n:regName(s.cap)})}</p>
      <div class="btns"><button class="btn" id="dNo">${t('cancel')}</button><button class="btn red" id="dYes">🗑️ ${t('delYes')}</button></div></div></div>`;
-    $('#dNo').onclick=()=>$('#modalRoot').innerHTML='';
-    $('#dYes').onclick=()=>{deleteSlot(s.id);$('#modalRoot').innerHTML='';renderScreen();};});
+    $('#dNo').onclick=close;
+    $('#dYes').onclick=()=>{deleteSlot(s.id).then(()=>renderScreen());close();renderScreen();};
+  };
 }
 function screenSetup(){
   $('#start').innerHTML=`${topBar('menu',t('setupTitle'))}
@@ -59,10 +87,8 @@ function screenSetup(){
   seg('oSize','size');seg('oDiff','diff');
   $('#sNext').onclick=()=>{pickSel=null;pickQ='';screen='pick';renderScreen();};
 }
-// ---------- ülke seçimi: yatay kayan ülke şeridi, detay, harita, sabit devral düğmesi ----------
 function buildPreview(){resetProd();newGame(REG.findIndex(r=>r.en==='China'),{...OPT});
   pickList=S.nat.filter(n=>n.alive).map(n=>{const e=econ(n);return {id:n.id,pop:e.pop,rev:e.revenue,lab:OPT.mode==='real'?realDifficulty(n.id):-1};}).sort((a,b)=>b.pop-a.pop);}
-// v4.4: harita her bölgeyi sahibinin bayrağıyla boyar (vektör desen); seçili ülke koyu çerçeveyle öne çıkar
 function pickFlagDefs(){const out=[];for(const r of REG){const b=terrBox(r);const k=flagSym(REG[S.nat[S.reg[r.id].o].cap].iso)||flagSym(r.iso);
   out.push(`<pattern id="pf${r.id}" patternUnits="userSpaceOnUse" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}"><rect width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" fill="#8a8f99"/>${k?`<use href="#fl-${k}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}"/>`:''}</pattern>`);}
   return `<defs>${out.join('')}</defs>`;}

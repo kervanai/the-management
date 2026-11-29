@@ -1,4 +1,3 @@
-// ---------- Oyuncu eylemleri ----------
 function soldierUnitCost(n){return 12*P_BASE*S.reg[n.cap].dev*0.3*n.pay*n.price*(REG[n.cap].warrior?0.85:1);}
 function recruitCost(n,c){return c*soldierUnitCost(n)*2;}
 function maxRecruit(n){const e=econ(n);return Math.max(0,Math.floor(Math.min(e.workAge*0.6-n.army,recruitRoom(n))));}

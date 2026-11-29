@@ -4,7 +4,6 @@ from npfit import *
 rs = load('/tmp/cal/s2-*.jsonl')
 BREC = {'bal': {'s': [18, -13, -16.5], 'c': [-5.5, -26, -25.5]}}
 DAP = [4, -2, -5]
-# Dengeli: kayıttaki etkin kaydırma = 0.2*(b+u-d) (kurulumdaki apOff %80'ini siliyordu). Etkin birime çevir.
 for r in rs:
     if r['mode'] == 'bal':
         r['u'] = 0.2 * (BREC['bal'][r['cx']][r['diff']] + r.get('u', 0) - DAP[r['diff']])
@@ -31,7 +30,6 @@ else:
     cur = json.load(open('/tmp/cal/best3.json'))
 e, sol, prof = evaluate(data, mk(cur), True)
 print('err', round(e), cur)
-# yeni BAL değerleri
 BR = {'s': [[4.5, 4.5, 13], [-7, 2.5, 7.5], [-15.5, 3.5, 9]], 'c': [[-4.5, -1, 5], [-14.5, -3.5, 0.5], [-22.5, -5, 9]]}
 out = {'real': {'s': [[0]*3 for _ in range(3)], 'c': [[0]*3 for _ in range(3)]}, 'bal': {'s': [0]*3, 'c': [0]*3}}
 for (cx, mo, d, ci), D in sol.items():

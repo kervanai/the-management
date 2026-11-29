@@ -1,6 +1,3 @@
-// Yatırım getirisi denetimi: her yatırım türü için maliyet / aylık net kazanç = geri ödeme süresi (ay).
-// Kullanım: node tools/sim/roi.mjs [mod=real] [ülkeler virgülle]
-// Hedef: hepsi uzun vadede kâr etsin (geri ödeme ~20-80 ay), aralarında fark olsun, hiçbiri aşırı kârlı olmasın.
 import { loadEngine, regIdx } from './engine.mjs';
 const MODE = process.argv[2] || 'real';
 const WHO = (process.argv[3] || 'Turkey,Greece,Brazil,Germany,Kenya,Bolivia,Indonesia,Egypt').split(',');
@@ -15,7 +12,7 @@ function measure(who, name, apply, prep) {
   const P = S.nat[S.player]; P.treasury = Math.abs(P.treasury) + G.econ(P).revenue * 200;
   if (prep && prep(G, S, P) === false) return;
   const n0 = G.econ(P).net, t0 = P.treasury;
-  const extra = apply(G, S, P);           // false: uygulanamadı; sayı: ek aylık kazanç (ör. gemi seferi)
+  const extra = apply(G, S, P);
   if (extra === false) return;
   const cost = t0 - P.treasury; if (cost <= 0) return;
   const gain = G.econ(P).net - n0 + (typeof extra === 'number' ? extra : 0);

@@ -1,10 +1,7 @@
-// Ülke adlarını (TR ve EN dışındaki diller) ICU'dan üretir: src/data/names-i18n.js
-// Kullanım: node tools/i18n/names.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEngine, ROOT } from '../sim/engine.mjs';
 import { XLANGS } from './langs.mjs';
-// ICU'nun uzun/resmî biçimleri yerine oyunda kullanılan kısa adlar
 const OV = {
   PS: { zh: '巴勒斯坦', es: 'Palestina', it: 'Palestina', ru: 'Палестина', de: 'Palästina', pt: 'Palestina', fr: 'Palestine', hi: 'फ़िलिस्तीन', ar: 'فلسطين' },
   CD: { zh: '刚果（金）', es: 'RD del Congo', it: 'RD del Congo', ru: 'ДР Конго', de: 'DR Kongo', pt: 'RD do Congo', fr: 'RD du Congo', hi: 'कांगो लोकतांत्रिक गणराज्य', ar: 'الكونغو الديمقراطية' },
@@ -28,6 +25,6 @@ for (const l of XLANGS) {
     out[l][r.en] = n;
   }
 }
-const body = `// OTOMATİK ÜRETİLDİ: node tools/i18n/names.mjs (Unicode CLDR verisi). Elle düzenlemeyin.\n// TR ve EN adları world haritasındadır; burada eksik olan ülke İngilizce adıyla gösterilir.\nconst REG_I18N=${JSON.stringify(out)};\n`;
+const body = `// tools/i18n/names.mjs ile üretilir (CLDR)\nconst REG_I18N=${JSON.stringify(out)};\n`;
 fs.writeFileSync(path.join(ROOT, 'src/data/names-i18n.js'), body);
 console.log('yazıldı', Object.keys(out).map(l => l + ':' + Object.keys(out[l]).length).join(' '), 'eksik:', miss.join(', '));

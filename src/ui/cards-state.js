@@ -1,4 +1,3 @@
-// ---- Devlet sekmesi kartları ----
 function dashCard(){
   const P=P_(),e=econ(P),fm=e.food.stock/Math.max(1,e.food.cons);
   const cell=(ic,l,v,cls)=>`<div><small>${ic} ${l}</small><b class="${cls||''}">${v}</b></div>`;
@@ -33,7 +32,6 @@ function warsCard(){
 }
 function bindWars(){document.querySelectorAll('[data-peace]').forEach(b=>b.onclick=()=>peaceAsk(+b.dataset.peace));
   document.querySelectorAll('[data-pacc]').forEach(b=>b.onclick=()=>{acceptPeaceOffer(+b.dataset.pacc);toast(logText(S.log[0]),'good');refresh();});}
-// ---- Finans: borç kartı ----
 function debtCard(){
   const P=P_(),e=econ(P),lim=bondLimit(P,e),rr=mktRate(P),def=(P.defU||-1)>S.month;
   const rep=Math.min(P.debt||0,Math.max(0,P.treasury));

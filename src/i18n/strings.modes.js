@@ -1,4 +1,3 @@
-// ---------- v4.1 metinleri ----------
 Object.assign(STR.tr,{
  sp_slogan:'Ülkeni yönet. Dünyaya yön ver.',sp_sub:'Her ay bir karar, her karar bir miras.',sp_play:'▶ Oyna',
  cxLbl:'Oyun tarzı',cx_s:'🎈 Yüzeysel',cx_c:'🧠 Detaylı',
@@ -6,7 +5,7 @@ Object.assign(STR.tr,{
  cx_c_d:'Bütün sistemler açık: gıda, enerji, projeler, borç ve kredi notu, politika faizi, konuşlanma ve üsler. Hamlelerin etkisi küçük ve kademeli birikir; asker alımı ve ekipman ayda sınırlı. Her ay daha fazla karar gerekir.',
  perYr:' /yıl',
  cbrTitle:'🏦 Politika faizi',cbrNeutral:'nötr {s}',cbrInf:'Enflasyon etkisi',cbrGrow:'Ekonomi etkisi',cbrDebt:'Yeni borç faizi',cbrApL:'Memnuniyet etkisi',
- cbrNote:'Merkez bankası faizi. Ayda en fazla ±1 puan değiştirebilirsin (aralık %0,5–%20).',
+ cbrNote:'Merkez bankası faizi. Ayda en fazla ±1 puan değiştirebilirsin (aralık %0,5-%20).',
  cbrE1:'Faiz yükselirse enflasyon düşer, yabancı yatırım gelir, emekliler (mevduat) memnun olur; ama ekonomi yavaşlar, borçlanma pahalanır, işçiler ve gençler (kredi) kızar.',
  cbrE2:'Faiz düşerse ekonomi hızlanır ve borç ucuzlar; ama enflasyon yükselir ve emeklilerin birikimi erir.',
  cbrTitleC:'🏦 Politika faizi: {a} > {b}',
@@ -44,7 +43,7 @@ Object.assign(STR.en,{
  cx_c_d:'Every system on: food, energy, projects, debt and credit rating, policy rate, deployment and bases. Moves have small effects that build up gradually; recruiting and equipment are limited per month. Each month needs more decisions.',
  perYr:' /yr',
  cbrTitle:'🏦 Policy rate',cbrNeutral:'neutral {s}',cbrInf:'Inflation effect',cbrGrow:'Economy effect',cbrDebt:'New debt rate',cbrApL:'Approval effect',
- cbrNote:'Central bank rate. You can move it by at most ±1 point a month (range 0.5%–20%).',
+ cbrNote:'Central bank rate. You can move it by at most ±1 point a month (range 0.5%-20%).',
  cbrE1:'Raise it and inflation falls, foreign investment comes in, retirees (savers) are pleased; but the economy slows, borrowing gets expensive, and workers and the young (borrowers) get angry.',
  cbrE2:'Cut it and the economy speeds up and debt gets cheaper; but inflation rises and retirees\' savings melt.',
  cbrTitleC:'🏦 Policy rate: {a} > {b}',

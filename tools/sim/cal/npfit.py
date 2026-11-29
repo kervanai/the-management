@@ -1,7 +1,7 @@
 import json, glob, math, sys
 import numpy as np
 from collections import defaultdict
-from scipy.special import ndtr  # normal CDF
+from scipy.special import ndtr
 
 def load(pattern):
     rs = []
@@ -33,7 +33,6 @@ class Data:
                     a = np.array(v); xs.append(a[:, 0] - a[:, 0].mean()); ys.append(a[:, 1] - a[:, 1].mean())
                 x = np.concatenate(xs); y = np.concatenate(ys)
                 k[m] = (x * y).sum() / max(1e-9, (x * x).sum())
-            # yumuşat
             ks = k.copy()
             for m in range(1, 97): ks[m] = k[max(1, m - 3):min(97, m + 4)].mean()
             self.K[(cx, mo)] = ks
@@ -49,14 +48,13 @@ class Data:
             self.G[key] = (S, u, dead)
 
 def curves(data, key, D, P, bw=6.0):
-    """D: aday kaydırmalar dizisi (nd). Dönüş: (nd, 97) ağırlıklı ortalama hayatta kalma."""
     S, u, dead = data.G[key]
     cx, mode, diff, cls = key
     K = data.K[(cx, mode)]
     D = np.atleast_1d(np.asarray(D, float))
-    du = D[:, None] - u[None, :]                     # (nd, n)
+    du = D[:, None] - u[None, :]
     fat = P.get('fat', [0, 0, 0])[diff] * np.arange(97) / 12.0
-    X = S[None, :, :] + (du[:, :, None] - fat[None, None, :]) * K[None, None, :]  # (nd, n, 97)
+    X = S[None, :, :] + (du[:, :, None] - fat[None, None, :]) * K[None, None, :]
     sig = P['sigma']; ct = P['conf'][diff]; rt = P['riot_t']; rp = P['riot'][diff]
     haz = np.ones_like(X)
     if rp > 0:
@@ -70,7 +68,7 @@ def curves(data, key, D, P, bw=6.0):
     f[:, :, 0] = 1.0
     surv = np.cumprod(f, axis=2)
     months = np.arange(97)
-    alive_mask = months[None, :] < dead[:, None]     # (n, 97)
+    alive_mask = months[None, :] < dead[:, None]
     surv = surv * alive_mask[None, :, :]
     w = np.exp(-((u[None, :] - D[:, None]) ** 2) / (2 * bw * bw)) if bw else np.ones_like(du)
     return (surv * w[:, :, None]).sum(1) / w.sum(1)[:, None]
@@ -78,7 +76,6 @@ def curves(data, key, D, P, bw=6.0):
 DGRID = np.arange(-24, 14.01, 0.5)
 def solve(data, key, t96, P):
     c = curves(data, key, DGRID, P)[:, 96]
-    # c azalan değil, artan (D büyüdükçe kolaylaşır): hedefe en yakın
     i = int(np.argmin(np.abs(c - t96)))
     return DGRID[i], c[i]
 

@@ -1,5 +1,17 @@
 # Değişiklik günlüğü
 
+## v4.6.0
+
+Mağaza sürümü için hazırlık.
+
+- iOS ve Android projeleri (Capacitor 8): `ios/`, `android/`. `npm run app` oyunu derleyip iki projeye kopyalar, `npm run ios` / `npm run android` Xcode ya da Android Studio'yu açar.
+- Kayıtlar artık uygulamanın kendi dosyalarında (tarayıcıda IndexedDB). Geçici dosyaya yazıp doğrulama, CRC32 sağlama, bir önceki kayıt ve yıllık yedekler (son 3), ani kapanmada acil kopya, bozuk kayıtta otomatik yedekten açma.
+- iPhone'da iCloud eşitleme (`ios/App/App/CloudSaves.swift`), Android'de otomatik uygulama yedeği.
+- Kayıtlı oyunlar > ⋯: dışa aktar (.tmsave), yedekler, sil. "Kayıt dosyası yükle" ile içe aktarma.
+- AdMob geçiş reklamı (ay raporundan sonra, en fazla 6 oyun ayında bir) ve tek seferlik "Reklamları kaldır" satın alımı, geri yükleme düğmesi. Şimdilik test kimlikleri.
+- Gizlilik politikası sayfası (`public/privacy.html`), Ayarlar'da bağlantısı.
+- Eski sürüm kayıtları ilk açılışta yeni sisteme taşınır.
+
 ## v4.5.0
 
 **Denge: hedeflenen kazanma oranları**
@@ -23,7 +35,7 @@ Oyuncunun kaybetme ihtimali, istenen yıllık hayatta kalma ve ülke sınıfı t
 
 **Simülasyon araçları**
 - `tools/sim/batch.mjs`: kayıt modu (`imm`: oylamalar oyunu bitirmez, her ayın oylama desteği kaydedilir), oyun başına ek kaydırma (`u`) ve `BAL` üzerine yazma (`bal`).
-- `tools/sim/analyze.mjs` ve `report.mjs`: Gerçekçi modda ülke sınıflarına göre özet, 2–3. yıl sütunu, yeni bitiş nedenleri, hedef aralıklarıyla karşılaştırma (`docs/sim/hedefler-v45.json`).
+- `tools/sim/analyze.mjs` ve `report.mjs`: Gerçekçi modda ülke sınıflarına göre özet, 2-3. yıl sütunu, yeni bitiş nedenleri, hedef aralıklarıyla karşılaştırma (`docs/sim/hedefler-v45.json`).
 - `tools/sim/cal/`: kalibrasyon betikleri.
 
 ## v4.4.1

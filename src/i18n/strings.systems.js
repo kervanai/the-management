@@ -1,4 +1,3 @@
-// ---------- v4 metinleri ----------
 Object.assign(STR.tr,{
  tabDev:'Kalkınma',pjCount:'{x} proje',commTitle:'📦 Emtia fiyatları',tabFinance:'Finans',verLbl:'Sürüm {v}',
  pj_irr:'Sulama kanalları',pj_mech:'Tarım makineleri',pj_green:'Seralar',pj_fdind:'Gıda sanayii',pj_fish:'Balıkçılık filosu',pj_solar:'Güneş ve rüzgâr santrali',pj_hydro:'Baraj ve HES',pj_nuke:'Nükleer santral',

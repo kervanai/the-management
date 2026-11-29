@@ -1,4 +1,3 @@
-// ---------- Devlet ----------
 const GCOL={w:'#6f9fd8',s:'#a78bd6',r:'#d8b98a',a:'#e06a63',u:'#4c5a70'};
 function apBar(k,v,tt){const c=v<30?'var(--red)':v<50?'var(--warn)':'var(--green)';const ar=tt===undefined?'':tt>v+1?' ↑':tt<v-1?' ↓':'';
   return `<div class="grp"><span>${GI[k]}</span><div><small>${tg(k)}</small><div class="bar"><i style="width:${v}%;background:${c}"></i></div></div><em>${v.toFixed(0)}${ar}</em></div>`;}

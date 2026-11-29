@@ -1,4 +1,3 @@
-// Denge simülasyonu: node tools/sim/run.mjs [ay=120] [koşu=6] [politika=passive|active] [senaryo filtresi]
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';

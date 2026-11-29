@@ -1,4 +1,3 @@
-// ---------- Ayı bitir ----------
 function endMonth(){
   if(S.over)return null;
   const P=nat(S.player);
@@ -13,10 +12,8 @@ function endMonth(){
     const troops=Math.min(o.troops,P.army);if(troops<1)continue;
     const frac=troops/Math.max(1,P.army);
     const did=s.o,D=nat(did);
-    // v4: ateşkesi bozmak ağır diplomatik ve finansal bedel getirir
     if(truce(S.player,did)){delete S.truce[warKey(S.player,did)];P.truceBrk=S.month;for(const m of S.nat)if(m.alive&&m.id!==S.player)S.op[m.id]=(S.op[m.id]||0)-10;
       addLog('L_truceBrk',{n:did},'bad','me');if(P.bloc>=0&&RND()<0.4){const b=P.bloc;leaveBloc(S.player);addLog('L_expelled',{b},'bad','dip');}}
-    // savunma paktı: üyeler otomatik olarak savaşa girer
     if(D.bloc>=0&&blocType(D.bloc)==='def'){for(const m of blocMembers(D.bloc))if(m!==did&&m!==S.player){setWar(S.player,m,12);}if(!rep.pact)rep.pact=[];if(!rep.pact.includes(D.bloc)){rep.pact.push(D.bloc);addLog('L_defPact',{b:D.bloc},'bad','dip');}}
     grudge(did);
     if(o.loot===false)S.op[did]=(S.op[did]||0)+20;
@@ -79,8 +76,6 @@ function nextMonthCore0(rep){
     let target=r.ctrl;
     if(s.home!==n.id)target=r.ctrl*0.85*clamp(1-dist/1600,0.45,1);
     target=Math.min(1,target+projEff(i,'ctrl'));if(s.occ===2)target=Math.max(target,0.85);
-    // İdare %100 üstü: kontrol hedefi tam kontrole doğru yükselir (%200'de tam kontrol) ve kontrol daha hızlı yaklaşır.
-    // İdare %100 altı: hedef düşer.
     const adm=Math.min(n.adm,2);
     if(adm>=1)target=target+(1-target)*(adm-1);else target*=0.7+0.3*adm;
     const rate=0.04*(adm>1?1+(adm-1)*3:1);

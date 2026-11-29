@@ -1,4 +1,3 @@
-// ---------- Yapay zekâ ----------
 function aiEconomy(n,e){
   const D=DIFFS[S.opt.diff];
   const months=e.net<0?n.treasury/Math.max(1,-e.net):99;
@@ -38,7 +37,6 @@ function aiWars(rep){
     addLog(res.win?'L_invaded':'L_repelled',{n:A.id,r:pl.reg},res.win?'bad':'good','me');
     if(owned(S.player).length===0)return;
   }
-  // oyuncuya komşu botların saldırı kararı (kin bu kararı güçlendirir)
   if(S.month>D.start){
     const seen=new Set();
     for(const i of owned(S.player))for(const j of REG[i].nb){
@@ -52,7 +50,6 @@ function aiWars(rep){
         const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def);if(p>=thr&&(!best||p>best.p))best={tt,p};}
       if(best){const hid=RND()>D.spy;S.plans.push({a:A.id,reg:best.tt,hid});warPrep(A);if(!hid){addLog('L_intel',{n:A.id,r:best.tt},'bad','me');rep&&rep.intel.push({a:A.id,reg:best.tt});}}
     }
-    // denizden çıkarma planları: limanı olan, sınırdaş olmayan botlar
     const coastP=owned(S.player).filter(i=>REG[i].coast);
     if(coastP.length)for(const A of S.nat){
       if(!A.alive||A.id===S.player||seen.has(A.id)||sameBloc(A.id,S.player)||A.treasury<0||S.plans.some(p=>p.a===A.id)||!navBases(A.id).length||truce(A.id,S.player))continue;
@@ -84,8 +81,6 @@ function aiWars(rep){
   }
 }
 
-// ---- v4.2: savaş hazırlığı ve ortak saldırı ----
-// Plan yapan bot o ay ek asker alır ve mühimmatını tamamlar; savunma paktı müttefikleri sefere asker katar.
 function warPrep(A){
   const D=DIFFS[S.opt.diff];if(!D.prep)return;const e=econ(A);
   const add=Math.round(Math.min(A.army*D.prep,Math.max(0,e.workAge*0.5-A.army)));
@@ -102,5 +97,4 @@ function warHelpers(aid,regId){
   return out.slice(0,3);
 }
 function helpPower(h){let v=0;for(const x of h||[])v+=attackPower(nat(x.id),x.tr);return v;}
-// istihbaratla görülen saldırı hazırlıkları (gizli planlar arayüzde görünmez)
 function knownPlans(){return S.plans.filter(p=>!p.hid);}

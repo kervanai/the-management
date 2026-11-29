@@ -1,4 +1,3 @@
-// ===================== v4.2 ARAYÜZ: ASKERÎ ÜSLER (Ordu > Üsler) =====================
 function basesCards(){
   const P=P_(),regs=owned(S.player),coast=regs.some(i=>REG[i].coast);
   const nbs=nbNations(S.player).filter(id=>!sameBloc(id,S.player)).sort((a,b)=>navScore(b)+airScore(b)-navScore(a)-airScore(a)).slice(0,3);

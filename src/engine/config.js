@@ -1,20 +1,12 @@
-// ---------- Ayarlar ----------
-// atk: botlar arası savaş sıklığı, pThr: oyuncuya saldırı planı için gereken kazanma şansı, pRate: plan sıklığı,
-// exThr: plan uygulanırken gereken asgari şans, cm: botun boştaki ordusundan sefere ayırdığı pay, prep: plan ayında yapılan ek asker alımı (ordunun payı),
-// edge: botların oyuncuya karşı saldırı üstünlüğü (zorluk), spy: saldırı hazırlığının istihbaratla önceden görülme olasılığı, mob: seferberliğin savunma çarpanı
-// join: saldırganın savunma paktı müttefiklerinin sefere kattığı pay, start: oyuncuya saldırı planlarının başladığı ay, build: bot altyapı/üs yatırım sıklığı
-// ===================== v4.5 DENGE AYARLARI =====================
-// Uzman bot simülasyonuyla kalibre edildi (docs/DENGE-ANALIZI.md). Yalnızca oyuncu ülkesine uygulanır;
-// yapay zekâ ülkeleri DIFFS.ap kullanmaya devam eder.
+// sadece oyuncu icin. bal: [s|c][zorluk], real: [s|c][zorluk][ulke sinifi]
 const BAL={
-  // destek hedefi kaydırması (işçi, genç ve emekli kesimlerine eklenen puan; ordu sadakati DIFFS.ap ile kalır)
-  bal:{s:[12,-8,-16.5],c:[-10,-21.5,-27]},               // Dengeli mod: [Yüzeysel|Detaylı][Kolay, Orta, Zor]
-  real:{s:[[3,3,12],[-6,1.5,1.5],[-18,-3,2]],           // Gerçekçi mod: [zorluk][ülke sınıfı: kolay, orta, zor]
+  bal:{s:[12,-8,-16.5],c:[-10,-21.5,-27]},
+  real:{s:[[3,3,12],[-6,1.5,1.5],[-18,-3,2]],
         c:[[-11.5,0.5,6.5],[-13,-5.5,-1.5],[-22.5,-2.5,-2.5]]},
-  fat:[1,0,0.5],fatCap:12,    // iktidar yıpranması: iktidardaki her yıl için destek hedefinden düşülen puan (zorluğa göre)
-  sigma:5,                    // sandık sapması: oy oranı = anketteki destek ± bu kadar puan (normal dağılım, 1 standart sapma)
-  conf:[44,45,45],            // ara dönem güven oylaması eşiği (zorluğa göre); her seçimden 24 ay sonra yapılır
-  riot:{t:40,p:[0,0.05,0.05]},// halk ayaklanması: destek t'nin altındayken her 10 puanlık açık için aylık düşme ihtimali
+  fat:[1,0,0.5],fatCap:12,
+  sigma:5,
+  conf:[44,45,45],
+  riot:{t:40,p:[0,0.05,0.05]},  // destek t altindaysa aylik dusme ihtimali, 10 puanlik acik basina
 };
 const DIFFS=[
  {atk:0.55,pBias:0.5,pThr:0.75,pRate:0.008,exThr:0.55,cm:0.6,prep:0,join:0,start:24,edge:0.9,spy:1,mob:2,ap:4,cash:1.5,eq:0.04,risk:0.8,dir:0.7,coal:1.4,wr:-0.005,build:0.7},
@@ -29,15 +21,12 @@ const EQ={
 };
 const EQ_MAX=10;
 let FORT_RATIO=1.6;
-const SECT=0.25;let INV_STEP=0.25, INV_MAX=10;   // sektör gelir katsayısı, yatırım başına artış (%25), en fazla 10 seviye
+const SECT=0.25;let INV_STEP=0.25, INV_MAX=10;
 const INV={agri:{i:'🌾'},tour:{i:'🏖️'},exp:{i:'🚢'}};
-// v4.2: maliyet sektörün büyüklüğüne göre ölçeklenir; küçük sektöre yatırım ucuz, büyük sektöre pahalı (her ülkede geri ödeme benzer, 40-90 ay)
 function invCost(n,k){const lv=n.inv?n.inv[k]:0,e=econ(n);const sec=k==='exp'?(e.X||0):(e.inc[k]||0);const f=clamp(sec/Math.max(1,e.revenue)/0.1,0.4,1.5);
   return Math.max(1,e.revenue*f*(CX()?0.25*(1+0.1*lv):0.5*(1+0.25*lv)));}
 function invGain(n,k){const e=econ(n);const lv=invEff(n,k);const cur=e.inc[k==='tour'?'tour':k];const flatPart=k==='tour'?0:0;return (cur/(1+INV_STEP*lv))*INV_STEP;}
 function invest(n,k){if(n.inv[k]>=INV_MAX)return 0;const c=invCost(n,k);n.treasury-=c;n.inv[k]++;if(CX())(n.invQ=n.invQ||[]).push({k,m:S.month});return c;}
-// madenler: base = birim başına başlangıç fiyatı, vol = aylık oynaklık, war = savaş başına etkisi, mkt = dünya piyasa derinliği
-// hepsi ton başına fiyat; hiyerarşi: altın ~ elmas > gümüş > bakır (enforceOrder ile korunur)
 const RES={
  gold:{i:'🪙',u:'u_t',base:6e7,vol:0.03,drift:0.003,war:0.003,mkt:20000},
  diamond:{i:'💎',u:'u_t',base:5.5e7,vol:0.05,drift:0.002,war:-0.002,mkt:820},
@@ -51,7 +40,6 @@ function enforceOrder(){
   if(worldPrice('copper')>0.85*worldPrice('silver'))S.px.copper=0.85*worldPrice('silver')/RES.copper.base;
 }
 const RK=['gold','diamond','silver','copper'];
-// v4.1: kampanyalar kısa süreli bir "hava" yaratır; kalıcı memnuniyet asıl politikalardan (bütçe kaydırıcıları) gelir
 const MEDIA=[
  {id:'gaz',i:'📰',eff:{r:4,w:1},t:4,cost:.25,cd:4},
  {id:'sos',i:'📱',eff:{s:4,w:1},t:4,cost:.25,cd:4},

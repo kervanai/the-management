@@ -1,4 +1,3 @@
-// Hızlı motor testi: birkaç ülke ve mod için 24 ay oynatır, hata ve tutarsızlık arar.
 import { loadEngine, regIdx } from './engine.mjs';
 let fails = 0;
 for (const [cx, mode, diff, who] of [['c', 'bal', 1, 'Turkey'], ['c', 'real', 1, 'Greece'], ['s', 'bal', 1, 'Brazil'], ['c', 'real', 2, 'Germany']]) {

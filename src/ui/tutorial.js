@@ -1,4 +1,3 @@
-// ---------- öğretici: sayfa sayfa, adım adım ----------
 const noEmo=x=>String(x).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/\s+/g,' ').trim();
 function cardBy(key){const s=noEmo(t(key)).split('{')[0].trim();return [...document.querySelectorAll('#sheetBody .card')].find(c=>{const h=c.querySelector('h3');return h&&noEmo(h.textContent).includes(s);});}
 const TUT=[

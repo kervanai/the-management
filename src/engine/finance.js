@@ -1,4 +1,3 @@
-// ---------- Finans: kredi notu, faiz ----------
 const RATINGS=[[88,'AAA',0.003,1.5],[80,'AA',0.006,1.3],[72,'A',0.010,1.1],[62,'BBB',0.018,0.9],[52,'BB',0.032,0.7],[42,'B',0.055,0.5],[30,'CCC',0.09,0.3],[18,'CC',0.13,0.15],[0,'C',0.18,0.05]];
 function ratingRow(n){if((n.defU||-1)>S.month)return [0,'D',0.25,0];const s=n.rs===undefined?70:n.rs;for(const r of RATINGS)if(s>=r[0])return r;return RATINGS[RATINGS.length-1];}
 function rating(n){return ratingRow(n)[1];}

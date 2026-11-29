@@ -1,4 +1,3 @@
-// ---------- harita ----------
 function initMap(){
   const g=$('#gLand');g.innerHTML='';REG.forEach(r=>{r._shape=null;});
   pathEls=REG.map(r=>{let el;
@@ -7,7 +6,6 @@ function initMap(){
     el.dataset.id=r.id;g.appendChild(el);return el;});
   REG.forEach(r=>{if(r.a<1.2&&r.d){const p=document.createElementNS(NS,'path');p.setAttribute('d',r.d);p.dataset.id=r.id;g.insertBefore(p,g.firstChild);r._shape=p;}});
 }
-// oyuncu bayrağı deseni: başkent bölgesinin en büyük kara parçasına oturur, diğer bölgelerde tekrarlanır
 function meFlagDefs(){const svg=$('#map');if(!svg)return;let d=svg.querySelector('defs.me');if(!d){d=document.createElementNS(NS,'defs');d.setAttribute('class','me');svg.prepend(d);}
   const cap=S.nat[S.player].cap,iso=REG[cap].iso,key=iso+':'+cap;if(d.dataset.k===key)return;d.dataset.k=key;
   const b=terrBox(REG[cap]),k=flagSym(iso);
@@ -21,7 +19,6 @@ function paintMap(){
     el.classList.toggle('ord',ord.has(i));el.classList.toggle('thr',thr.has(i));});
   const top=[...ord,...thr];if(selected!==null)top.push(selected);
   for(const i of top)pathEls[i].parentNode.appendChild(pathEls[i]);
-  // v4.2: limanlar haritada gösterilmez; bölgeye dokununca ve Lojistik bölümünde görünür
 }
 const VB0={x:0,y:0,w:1600,h:820};let vb={...VB0};
 function applyVB(){$('#map').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);}
@@ -41,7 +38,6 @@ function focusRegion(i){const r=REG[i];vb.w=Math.min(520,vb.w);vb.h=vb.w*820/160
     if(pts.size===0&&moved<8){const tt=document.elementFromPoint(e.clientX,e.clientY);if(tt&&tt.dataset&&tt.dataset.id!==undefined)selectRegion(+tt.dataset.id);}
     if(pts.size===1)last=[...pts.values()][0];};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  // panel açıkken harita kaydırma/yakınlaştırmaya tepki vermez; hareket panele kalır
   el.addEventListener('wheel',e=>{if(sheetOpen()||e.target.closest('#sheet,#zoomBtns'))return;e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY>0?1.15:0.87);},{passive:false});
   const mid=f=>{const r=$('#map').getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,f);};
   if($('#zIn')){$('#zIn').onclick=()=>mid(0.7);$('#zOut').onclick=()=>mid(1.4);$('#zHome').onclick=()=>{vb={...VB0};applyVB();};}

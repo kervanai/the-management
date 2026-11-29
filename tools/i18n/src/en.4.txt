@@ -147,7 +147,7 @@ cbrInf|Inflation effect
 cbrGrow|Economy effect
 cbrDebt|New debt rate
 cbrApL|Approval effect
-cbrNote|Central bank rate. You can move it by at most ±1 point a month (range 0.5%–20%).
+cbrNote|Central bank rate. You can move it by at most ±1 point a month (range 0.5%-20%).
 cbrE1|Raise it and inflation falls, foreign investment comes in, retirees (savers) are pleased; but the economy slows, borrowing gets expensive, and workers and the young (borrowers) get angry.
 cbrE2|Cut it and the economy speeds up and debt gets cheaper; but inflation rises and retirees' savings melt.
 cbrTitleC|🏦 Policy rate: {a} > {b}

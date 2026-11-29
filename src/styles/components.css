@@ -1,15 +1,14 @@
-/* ===== v4.2 bileşenleri: bölüm seçici, tesis satırları, birim çipleri, rota listesi, kaydırıcı balonu ===== */
 .segTop{position:sticky;top:0;z-index:3;margin:0 0 8px;background:var(--panel);box-shadow:0 6px 10px -8px #0003;border:1px solid var(--line)}
 .segTop button{padding:9px 0;font-size:13px;font-family:var(--fh);font-weight:600}
 .segTop button.on{background:var(--accent);color:var(--accentInk)}
 .capline{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mute);margin:8px 2px 0;line-height:1.3}
 .capline span:last-child{text-align:right;color:var(--text)}
-/* kaydırıcı değer balonu */
+
 .rwrap{position:relative;padding-top:30px;margin-top:2px}
 .rbub{position:absolute;top:0;transform:translateX(-50%);background:var(--accent);color:var(--accentInk);font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;font-family:var(--fh)}
 .rbub:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--accent)}
 .rends{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin:-2px 2px 6px}
-/* tesisler */
+
 .frm{padding:10px 0;border-bottom:1px solid var(--hair)}.frm:last-of-type{border-bottom:0}
 .frm .tx b{font-size:14px;display:block}
 .frm .tx small{color:var(--mute);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
@@ -26,45 +25,44 @@
 .newfac .btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
 .card h3 .chip{font-size:10px;padding:2px 7px;margin:0 0 0 6px;text-transform:none;letter-spacing:0}
-/* rota listesi */
+
 .rlist{display:flex;flex-direction:column;gap:6px;max-height:58vh;overflow:auto;-webkit-overflow-scrolling:touch}
 .rbtn{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "m p";gap:2px 10px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .rbtn .rn{grid-area:n}.rbtn .rm{grid-area:m;font-size:12px;color:var(--mute)}
 .rbtn .rp{grid-area:p;text-align:right;font-weight:800;align-self:center}.rbtn .rp small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
 .rbtn:disabled{opacity:.45}
-/* dokunma hedefleri */
+
 .btn.small{min-height:38px}
 @media(max-width:380px){.newfac{flex-direction:column}.newfac .btn{min-width:0}.segTop button{font-size:12px}}
 .sp-logo{position:relative;width:min(132px,32vw);height:auto;margin-bottom:-4px;animation:spIn 1.3s cubic-bezier(.2,.7,.2,1) both;filter:drop-shadow(0 8px 22px #0003)}
-/* yeni oyun ekranı: seçenek grupları arasında nefes alanı */
+
 #start .opt{margin:0 auto 14px;padding:14px 14px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:16px}
 #start .opt>b{margin-bottom:10px}
 #start .opt p{margin:10px 2px 0;line-height:1.5;font-size:12.5px;min-height:2.9em}
 #start .stTop{margin-bottom:16px}
 #start>.big2{margin-top:20px;margin-left:auto;margin-right:auto}
 #start .seg button.on{background:var(--panel2);color:var(--text);box-shadow:0 0 0 1px var(--line2),var(--sh1)}
-/* ülke seçimi haritası: yalnızca harita dokunmayı yakalar, ülke şeridi yatay kayar */
+
 #pmap{touch-action:none;cursor:grab}
 .pstrip{touch-action:pan-x}
 .pzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
 .pzoom button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--accent);font-size:18px;line-height:1;padding:0}
-/* tema seçici */
+
 .thg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .thg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px 8px;border-radius:12px;border:1px solid var(--line);background:var(--track);color:var(--mute);font-size:12px;font-family:var(--fh)}
 .thg button i{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff22}
 .thg button.on{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-/* menü ikonları: koyu zeminde her renkte görünür kalsın diye ince beyaz kenarlık */
 
 nav button span{height:24px;line-height:24px;display:flex;align-items:center;justify-content:center}
 @media(max-width:380px){nav button span{height:22px;line-height:22px}}
-/* ===== düğmeler: birincil düğmeler temanın rengini alır; kırık beyaz yalnızca "Ayı Bitir" ve "Oyna" için ===== */
+
 .btn.gold{background:var(--pri);border-color:var(--pri2);color:var(--priInk)}
 .btn.gold small{opacity:.85}
 .splash .btn.gold,#endBtn{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
 .segTop button.on,.tabs button.on{background:var(--pri);color:var(--priInk);border-color:var(--pri2)}
 .toggle.on{background:var(--green)}.toggle.on:after{background:#fff}
 .uchip b{color:var(--text)}
-/* basma geri bildirimi: hafif küçülme + parlama (dokunmatikte de görünür) */
+
 button{-webkit-tap-highlight-color:transparent;transition:transform .09s ease,filter .09s ease,background-color .15s ease}
 button:not(:disabled):active{transform:scale(.96)}
 button.tap{animation:btnTap .26s ease-out}
@@ -74,10 +72,9 @@ nav button.tap span{animation:btnTap .26s ease-out}
 .subh{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 2px}
 img.ri{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.28em;margin:0 .05em}
 
-/* dil seçici: 11 dil, 3 sütunlu ızgara */
 .seg.langGrid{display:grid;grid-template-columns:repeat(3,1fr)}
 .seg.langGrid button{padding:9px 2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* sağdan sola diller (Arapça) */
+
 [dir=rtl] body{text-align:right}
 [dir=rtl] .kv,[dir=rtl] .row,[dir=rtl] .top{direction:rtl}
 [dir=rtl] input[type=range]{direction:ltr}

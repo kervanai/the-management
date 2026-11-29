@@ -1,7 +1,5 @@
-// ===================== VERİ 2026 =====================
-// Ülke başına: [ISO, kişi başı GSYH (bin $), aktif asker (bin), savunma bütçesi (milyar $), enerji üretim/tüketim oranı, gıda kendine yeterlilik oranı]
-// Kaynak: IMF WEO, BM nüfus, IISS Military Balance, SIPRI, IEA/EIA, FAO verilerinin 2024-2026 tahminlerinden yuvarlanmış oyun değerleri.
-// null = veri yok, motor gelişmişlik ve araziden tahmin eder. Yeni yıl için yalnızca bu tabloyu güncellemek yeterlidir.
+// [iso, kişi başı gsyh (bin $), asker (bin), savunma (mlr $), enerji üretim/tüketim, gıda yeterliliği]
+// kaynak: IMF WEO, BM, IISS, SIPRI, IEA/EIA, FAO 2024-26 tahminleri, yuvarlandı
 const D26={
 'Russia':['RU',14.3,1150,149,1.85,1.4],'Canada':['CA',53.6,66,29,1.8,1.8],'United States of America':['US',89.1,1316,997,1.05,1.3],
 'China':['CN',13.7,2035,314,0.82,0.92],'Brazil':['BR',10.3,367,21,1.05,1.8],'Australia':['AU',64.5,58,34,2.8,2.0],'India':['IN',2.9,1475,86,0.62,1.08],
@@ -45,7 +43,7 @@ const D26={
 'Fiji':['FJ',6.3,4,0.1,0.4,0.8],'Montenegro':['ME',13,2,0.15,0.6,0.6],'Timor-Leste':['TL',1.4,2,0.05,3.0,0.6],'Kosovo':['XK',6.5,3,0.15,0.6,0.7],
 'Gambia':['GM',0.9,1,0.02,0.4,0.5],'Lebanon':['LB',3.8,60,0.6,0.05,0.3],'Qatar':['QA',72,17,15,5.5,0.1],'Jamaica':['JM',7.2,6,0.2,0.1,0.5],
 'Falkland Is.':['FK',70,0,0,0.5,0.8],'Puerto Rico':['PR',38,0,0,0.1,0.2],'Bahamas':['BS',36,1.5,0.1,0.05,0.2],'Brunei':['BN',34,7,0.5,4.0,0.3],
-'Trinidad and Tobago':['TT',19,5,0.3,2.0,0.3],'Cyprus':['CY',37,12,0.6,0.1,0.5],'Vanuatu':['VU',3.3,0,0,0.3,0.7],'Palestine':['PS',36,60,8,0.4,0.5],   // v4.2: haritada birleştirilen bölgenin ortak değerleri
+'Trinidad and Tobago':['TT',19,5,0.3,2.0,0.3],'Cyprus':['CY',37,12,0.6,0.1,0.5],'Vanuatu':['VU',3.3,0,0,0.3,0.7],'Palestine':['PS',36,60,8,0.4,0.5],
 'Luxembourg':['LU',137,1,0.7,0.1,0.6],'Mauritius':['MU',12.4,0,0.03,0.15,0.3],'Samoa':['WS',4.8,0,0,0.3,0.6],'Faeroe Is.':['FO',70,0,0,0.2,1.5],
 'Vatican':['VA',50,0.1,0,0,0],'Micronesia':['FM',4,0,0,0.1,0.4],'Marshall Is.':['MH',7,0,0,0.05,0.3],'N. Mariana Is.':['MP',25,0,0,0.05,0.2],
 'U.S. Virgin Is.':['VI',45,0,0,0.05,0.1],'Guam':['GU',40,0,0,0.05,0.1],'American Samoa':['AS',15,0,0,0.05,0.4],'Saint Helena':['SH',10,0,0,0.2,0.4],
@@ -55,13 +53,11 @@ const D26={
 'São Tomé and Principe':['ST',2.9,0.2,0,0.2,0.6],'San Marino':['SM',56,0,0,0,0.5],'St. Vin. and Gren.':['VC',10,0,0,0.1,0.5],'Saint Lucia':['LC',14,0,0,0.1,0.4],
 'St. Kitts and Nevis':['KN',22,0,0,0.1,0.3],
 };
-// Boğazlar ve kanallar: geçiş ücreti ağırlığı (sahibi her ay dünya ticaretinden pay alır)
 const STRAITS={'Egypt':[1,'🚢 Süveyş Kanalı','🚢 Suez Canal'],'Panama':[0.9,'🚢 Panama Kanalı','🚢 Panama Canal'],'Singapore':[0.7,'⚓ Malakka Boğazı','⚓ Strait of Malacca'],
  'Turkey':[0.6,'⚓ İstanbul ve Çanakkale Boğazları','⚓ Turkish Straits'],'Iran':[0.5,'⚓ Hürmüz Boğazı','⚓ Strait of Hormuz'],'Oman':[0.35,'⚓ Hürmüz Boğazı','⚓ Strait of Hormuz'],
  'Spain':[0.35,'⚓ Cebelitarık Boğazı','⚓ Strait of Gibraltar'],'Morocco':[0.25,'⚓ Cebelitarık Boğazı','⚓ Strait of Gibraltar'],'Malaysia':[0.35,'⚓ Malakka Boğazı','⚓ Strait of Malacca'],
  'Denmark':[0.3,'⚓ Danimarka Boğazları','⚓ Danish Straits'],'Djibouti':[0.3,'⚓ Babülmendep','⚓ Bab-el-Mandeb'],'Yemen':[0.25,'⚓ Babülmendep','⚓ Bab-el-Mandeb'],
  'Indonesia':[0.2,'⚓ Sunda ve Lombok Boğazları','⚓ Sunda & Lombok Straits']};
-// Gerçek dünyadan esinlenen başlangıç blokları (yalnızca Gerçekçi modda). t: def=savunma paktı, eco=ekonomik birlik, car=kaynak karteli
 const REAL_BLOCS=[
  {t:'def',tr:'Atlantik Savunma Paktı',en:'Atlantic Defense Pact',m:['United States of America','Canada','United Kingdom','France','Germany','Italy','Spain','Netherlands','Belgium','Poland','Norway','Denmark','Portugal','Turkey','Greece','Czechia','Hungary','Romania','Bulgaria','Croatia','Slovakia','Slovenia','Estonia','Latvia','Lithuania','Albania','Montenegro','Macedonia','Finland','Sweden','Iceland','Luxembourg']},
  {t:'def',tr:'Avrasya Güvenlik Örgütü',en:'Eurasian Security Organization',m:['Russia','Belarus','Kazakhstan','Kyrgyzstan','Tajikistan','Armenia']},

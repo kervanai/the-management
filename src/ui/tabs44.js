@@ -1,10 +1,6 @@
-// ===================== v4.4.1: sekme düzeni, gazete, ay sonu onayı =====================
-// Alt menü 5 sekme: Devlet (Yönetim | Halk), Bütçe, Finans (Hazine | Piyasa), Kalkınma, Ordu (Askeriye | Üsler | Sefer).
-// Eski sekme adları ('people', 'market') hâlâ çalışır: ilgili sekmenin ilgili bölümünü açar.
 let stateSeg='gov',finSeg='fin',paperSeg='nat';
 const segIco=k=>`<svg class="lic"><use href="#i-${k}"/></svg>`;
 function segBar(id,segs,cur){return `<div class="seg segTop" id="${id}">${segs.map(([k,ic,l])=>`<button data-s="${k}" class="${k===cur?'on':''}">${ic}<span>${plainLbl(l)}</span></button>`).join('')}</div>`;}
-// mevcut sekme çizicisinin ürettiği içeriğin başına bölüm seçiciyi ekler, başlığı sabitler
 function withSeg(title,pre,fn){const o=openSheet;openSheet=(tt,html)=>o(title,pre+html);try{fn();}finally{openSheet=o;}}
 function bindSeg(id,set,again){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{set(b.dataset.s);again();$('#sheetBody').scrollTop=0;});}
 function renderStateTab(){
@@ -17,7 +13,6 @@ function renderFinTab(){
   withSeg(t('tabFinance'),segBar('fnSeg',[['fin',segIco('money'),t('seg_fin')],['market',segIco('chart'),t('tabMarket')]],finSeg),finSeg==='market'?renderMarket:renderFinance);
   bindSeg('fnSeg',v=>finSeg=v,renderFinTab);
 }
-// ---------- Gazete: oyuncunun ülkesinin gazetesi ve Dünya Gazetesi ----------
 function logMine(l){if(l.cat==='me')return true;const p=l.p||{};return p.n===S.player||p.n2===S.player;}
 function renderPaper(){
   const mine=paperSeg!=='world',cname=natName(S.player);
@@ -31,7 +26,6 @@ function renderPaper(){
     <div class="pline"><span>${t('issue',{x:String(S.month+1)})}</span><span>${dateStr(S.month)}</span></div></div>${body}</div>`);
   bindSeg('ppSeg',v=>paperSeg=v,renderPaper);
 }
-// ---------- sekme yönlendirme ----------
 const NAV_OF={people:'state',market:'finance'};
 renderTab=function(){
   if(tab==='region'&&selected!==null)return renderRegion(selected);
@@ -40,7 +34,6 @@ renderTab=function(){
   const f={state:renderStateTab,budget:renderBudget,finance:renderFinTab,dev:renderDev,army:renderArmy,log:renderPaper}[tab];if(f)f();
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===(NAV_OF[tab]||tab)));
 };
-// ---------- Ayı bitir: önce onay ----------
 {const go=$('#endBtn').onclick;
   $('#endBtn').onclick=()=>{
     if(busy||S.over)return;

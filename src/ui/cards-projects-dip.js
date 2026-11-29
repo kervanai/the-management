@@ -1,4 +1,3 @@
-// ===================== ARAYÜZ v4 EKLERİ =====================
 const fmtT=v=>fmt(v)+' t';
 function rBadge(n){const r=rating(n);const i=RATINGS.findIndex(x=>x[1]===r);const c=r==='D'||i>=7?'var(--red)':i>=4?'var(--warn)':'var(--green)';return `<span class="rbadge" style="color:${c};border-color:${c}">${r}</span>`;}
 function prog(v,col){return `<div class="bar" style="height:7px;margin-top:4px"><i style="width:${clamp(v,0,1)*100}%;background:${col||'var(--blue)'}"></i></div>`;}
@@ -13,7 +12,6 @@ function pjAsk(i,k){const P=P_(),e=econ(P),c=projCost(P,i,k,e),g=projGain(P,i,k,
   const lines=[[t('pjC1',{m:c}),false],[t('pjC2',{x:pp.m,y:pp.ramp}),null],[projEffText(k),true],[t('pjC3',{m:c*pp.up}),false]];
   if(g>0)lines.push([t('pjC4',{m:g}),true]);
   act(t('pjAsk',{i:pp.i,v:t('pj_'+k),r:i}),lines,()=>{buildProj(P,i,k,e);toast(t('pjStarted',{i:pp.i,v:t('pj_'+k)}),'good');refresh();});}
-// ---- bölge yatırım kartı ----
 let pjCat='inf';
 function pjCard(i){
   const P=P_(),e=econ(P),s=S.reg[i],r=REG[i];
@@ -31,7 +29,6 @@ function pjCard(i){
 }
 function bindPj(rerender){document.querySelectorAll('#pjT button').forEach(b=>b.onclick=()=>{pjCat=b.dataset.c;rerender();});
   document.querySelectorAll('[data-pjb]').forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.pjb.split(':');pjAsk(+i,k);});}
-// ---- işgal / statü kartı ----
 function occCard(i){
   const s=S.reg[i],P=P_();if(s.home===S.player)return '';
   const st=s.occ===2?'occ2':s.occ===1?'occ1':'occ0';const hv=harvest(s,S.player);
@@ -50,7 +47,6 @@ function bindOcc(i){const s=S.reg[i],P=P_();
   if($('#oSat'))$('#oSat').onclick=()=>{const H=s.home,n=owned(S.player).filter(j=>S.reg[j].home===H).length;
     act(t('satTitle',{n:H}),[[t('satC1',{x:n,n:H}),null],[t('satC2'),true],[t('satC3'),true],[t('satC4'),false]],()=>{if(makeSatellite(S.player,H))addLog('L_satNew',{n:H},'good','dip');closeSheet();refresh();});};
 }
-// ---- diplomasi ekleri (bölge kartı) ----
 function dipExtras(id){
   const P=P_(),A=nat(id);let h='';
   const war=atWar(id,S.player),tr=truce(id,S.player),off=(S.peace||[]).find(o=>o.a===id);

@@ -1,4 +1,3 @@
-// ---------- İttifaklar ----------
 function dirKey(c){const y=c[1]<330?'N':c[1]>520?'S':'';const x=c[0]<520?'W':c[0]>1050?'E':'';return y+x||'C';}
 function blocName(id){const b=S.blocs[id];if(!b)return '?';if(b.nm)return b.nm[LANG]||(STR[LANG]&&STR[LANG]['bn:'+b.nm.en])||b.nm.en||b.nm.tr;if(b.co)return t('coalName',{n:b.tgt});return t('bt'+b.tpl).replace('{L}',natName(b.L)).replace('{D}',t('dir'+b.D));}
 function blocMax(id){const b=S.blocs[id];return (b&&b.max)||BLOC_MAX;}
@@ -11,8 +10,6 @@ function newBloc(a,b){
   nat(a).bloc=id;nat(b).bloc=id;return id;
 }
 function leaveBloc(id){const n=nat(id),b=n.bloc;if(b<0)return;n.bloc=-1;if(blocMembers(b).length<2){for(const m of blocMembers(b))nat(m).bloc=-1;S.blocs[b].alive=false;return 'end';}return 'left';}
-// v4.4: oyuncu dış ilişkilere sıfırdan başlar: ittifak, savaş, ambargo, ticaret anlaşması yok; bütün ülkelerin görüşü nötr.
-// Dünyadaki diğer ittifaklar olduğu gibi kalır.
 function freshStart(pid){
   const P=nat(pid);if(!P)return;
   if(P.bloc>=0){const b=P.bloc;const r=leaveBloc(pid);if(r==='left'&&S.blocs[b].L===pid)S.blocs[b].L=blocMembers(b)[0];}
@@ -72,7 +69,6 @@ function allianceChance(id){
   if(nbNations(id).some(m=>m!==S.player&&!sameBloc(m,id)&&attackPower(nat(m),nat(m).army)>tp*1.5))p+=0.15;
   p+=clamp((attackPower(P,P.army)/Math.max(1,tp)-1)*0.08,-0.1,0.2);
   if(atWar(id,S.player))p-=0.4;
-  // v4: gıda/enerji ihracatçısı olmak yumuşak güçtür; kişilik izolasyoncuysa ittifak zor
   if((S.allyCold||-1)>S.month)p-=0.2;if(S.coldBy&&(S.coldBy[id]||-1)>S.month)p-=0.5;p-=0.07*colPenalty();
   {const eP=econ(P),eT=econ(T);if(eP.inc.food>0&&eT.costs.food>0)p+=0.08;if(eP.inc.energy>0&&eT.costs.energy>0)p+=0.05;p*=T.pers==='iso'?0.5:T.pers==='dove'?1.1:1;if(S.emb&&(S.emb[S.player+'>'+id]||S.emb[id+'>'+S.player]))p-=0.3;}
   return clamp(p,0,0.92);
@@ -99,11 +95,7 @@ function sendAid(id,type){
   S.op[id]=Math.min(100,(S.op[id]||0)+12);for(const m of blocMembers(T.bloc))if(m!==id&&m!==S.player)S.op[m]=Math.min(100,(S.op[m]||0)+4);
   S.aidCd[id]=S.month+2;addLog('L_youAid',{n:id},'good','dip');
 }
-// ---- Müttefikten yardım talebi ----
-// Kapasite: müttefikin rahatça verebileceği üst sınır. Şans, istenen miktarın kapasiteye oranına göre düşer:
-// kapasitenin %20'si kadar ~%90, yarısı ~%68, tamamı ~%11. İlişki, tehdit altında olmak ve son 12 aydaki talepler şansı etkiler.
 const AID_TYPES=['money','troops','gold','silver','diamond','copper'];
-// v4.1: kapasite hem müttefikin hem senin büyüklüğünle sınırlı; her müttefikten yılda bir talep; sık talep ittifakı yıpratır
 function aidCapacity(id,type){
   const A=nat(id),e=econ(A),eP=econ(nat(S.player));
   if(type==='money')return Math.max(0,Math.min(A.treasury-e.revenue*4,e.revenue*1.5,eP.revenue*1.5));
@@ -114,13 +106,12 @@ function recentRequests(id){return (S.reqLog||[]).filter(r=>r.a===id&&r.m>S.mont
 function aidChance(id,type,amt){
   const cap=aidCapacity(id,type);if(cap<=0||amt<=0)return 0;
   const r=Math.min(1,amt/cap);
-  let p=0.72-0.75*Math.pow(r,1.3);   // kapasitenin %20'si ~%60, yarısı ~%41, tamamı yok denecek kadar az
+  let p=0.72-0.75*Math.pow(r,1.3);
   p+=(S.op[id]||0)/300;
   if(type==='troops'&&S.plans.length)p+=0.08;
   p-=0.2*recentRequests(id)+0.3*aidStrain(id)+((S.allyCold||-1)>S.month?0.1:0);
   return clamp(p,0.02,0.85);
 }
-// v4.2: talep hemen sonuçlanmaz; müttefik ay sonunda cevap verir (bildirim + ay raporu)
 function requestAid(id,type,amt){
   const p=aidChance(id,type,amt);
   const cap0=Math.max(1,aidCapacity(id,type));
@@ -136,7 +127,6 @@ function resolveAidRequests(rep){
   for(const q of Q){
     const id=q.a,A=nat(id);if(!A.alive||!sameBloc(id,S.player)){addLog('L_reqVoid',{n:id},'bad','me');continue;}
     const t0=P.treasury;
-    // istenen miktar o arada müttefikin kapasitesini aşarsa kapasiteyle sınırlanır
     const amt=Math.min(q.amt,Math.max(0,aidCapacity(id,q.ty)*1.0001));
     const dump=()=>{if(aidStrain(id)>1&&RND()<(aidStrain(id)-0.9)*0.8)allyDump(id);};
     let ok=amt>0&&RND()<q.p;
@@ -158,7 +148,6 @@ function normalizeState(){
   S.opt.mode=S.opt.mode||'bal';FORT_RATIO=S.opt.mode==='real'?2.6:1.6;
   for(const n of S.nat){n.inv=n.inv||{agri:0,tour:0,exp:0};}
   S.reqLog=S.reqLog||[];S.netHist=S.netHist||[];
-  // v3 > v4 göçü: yeni alanlar varsayılanlarla doldurulur
   if((S.v||3)<4){
     S.px.food=S.px.food||1;S.px.oil=S.px.oil||1;S.pxHist.food=S.pxHist.food||[1];S.pxHist.oil=S.pxHist.oil||[1];
     S.wrate=S.wrate||0.035;S.truce=S.truce||{};S.ta=S.ta||{};S.emb=S.emb||{};S.peace=S.peace||[];S.dir=S.dir||{coal:-99,aid:{}};S.glob=S.glob||{rec:-1};S.blk=S.blk||{};S.trib=S.trib||{};
@@ -182,7 +171,6 @@ function grudge(did){
   for(const m of nbNations(did))if(m!==S.player&&!sameBloc(m,did))S.op[m]=Math.max(-100,(S.op[m]||0)-5);
 }
 function aiDiplomacy(rep){
-  // ittifak kurma / katılma
   for(const n of S.nat){
     if(!n.alive||n.id===S.player)continue;
     if(n.bloc>=0){if(n.sat>=0||S.blocs[n.bloc].nm)continue;if(RND()<0.0015){const b=n.bloc;const r=leaveBloc(n.id);addLog(r==='end'?'L_blocEnd':'L_blocLeave',{n:n.id,b},'','dip');}continue;}
@@ -195,11 +183,10 @@ function aiDiplomacy(rep){
     if(M.bloc>=0){if(blocMembers(M.bloc).length<blocMax(M.bloc)&&RND()<0.6){n.bloc=M.bloc;addLog('L_blocJoin',{n:n.id,b:M.bloc},'','dip');}}
     else if(RND()<0.5){const b=newBloc(m,n.id);addLog('L_blocNew',{n:m,n2:n.id,b},'','dip');}
   }
-  // yardımlar
   for(const b of S.blocs){
     if(!b.alive)continue;const ms=blocMembers(b.id);if(ms.length<2){b.alive=false;for(const m of ms)nat(m).bloc=-1;continue;}
     for(const rid of ms){
-      if(rid===S.player)continue;            // oyuncu yardımı kendisi talep eder (requestAid)
+      if(rid===S.player)continue;
       const R=nat(rid);if((S.aidCd[rid]||0)>S.month)continue;
       const threatened=S.plans.some(p=>S.reg[p.reg].o===rid)||(S.hit[rid]||-9)>=S.month-1;
       const broke=R.treasury<0;
@@ -221,6 +208,5 @@ function aiDiplomacy(rep){
       S.aidCd[rid]=S.month+2;
     }
   }
-  // kin zamanla söner
   for(const id in S.op){const v=S.op[id];if(v<0)S.op[id]=Math.min(0,v+1);else if(v>0&&!sameBloc(+id,S.player))S.op[id]=Math.max(0,v-0.3);}
 }

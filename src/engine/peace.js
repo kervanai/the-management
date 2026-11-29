@@ -1,4 +1,3 @@
-// ---------- Barış ve ateşkes ----------
 function truce(a,b){return ((S.truce||{})[warKey(a,b)]||0)>S.month;}
 function powerRatio(a,b){const A=nat(a),B=nat(b);return attackPower(A,A.army)/Math.max(1,attackPower(B,B.army));}
 function peaceChance(id,type){
@@ -28,7 +27,6 @@ function personality(n,rr){const r=REG[n.cap];if(r.traits.includes('Finans Merke
 const PERS={eco:{war:0.7,inv:2,arm:0.8,ally:1,emb:0.8},hawk:{war:1.5,inv:0.7,arm:1.6,ally:0.9,emb:1.2},dove:{war:0.45,inv:1.3,arm:0.7,ally:1.4,emb:0.6},
  opp:{war:1.15,inv:1,arm:1,ally:1,emb:1},iso:{war:0.7,inv:1.1,arm:1.2,ally:0.3,emb:0.5}};
 function pers(n){return PERS[n.pers]||PERS.opp;}
-// ---------- Ticaret anlaşması ve ambargo ----------
 function hasTA(a,b){return !!(S.ta&&S.ta[warKey(a,b)]);}
 function taChance(id){if(atWar(id,S.player))return 0;const op=S.op[id]||0;let p=0.3+op/120+(sameBloc(id,S.player)?0.25:0)-0.05*colPenalty();if(S.emb&&(S.emb[S.player+'>'+id]||S.emb[id+'>'+S.player]))p=0;return clamp(p,0,0.92);}
 function proposeTA(id){const p=taChance(id);S.dipCd['t'+id]=S.month+6;if(RND()<p){(S.ta=S.ta||{})[warKey(id,S.player)]=S.month;S.op[id]=(S.op[id]||0)+5;addLog('L_taOk',{n:id},'good','dip');return true;}addLog('L_taNo',{n:id},'bad','dip');return false;}

@@ -1,5 +1,5 @@
 {
- "not": "Kullanıcının istediği hedef aralıklar (2026-11-28). surv: [1. yıl, 2–3. yıl, 4. yıl, 6. yıl, 8. yıl] ayakta kalma yüzdesi; cls: Gerçekçi modda ülke sınıfına göre 8 yılı tamamlama yüzdesi ve ortalama ay.",
+ "not": "Kullanıcının istediği hedef aralıklar (2026-11-28). surv: [1. yıl, 2-3. yıl, 4. yıl, 6. yıl, 8. yıl] ayakta kalma yüzdesi; cls: Gerçekçi modda ülke sınıfına göre 8 yılı tamamlama yüzdesi ve ortalama ay.",
  "surv": {
   "s/real/0": [
    [

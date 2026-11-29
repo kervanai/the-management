@@ -1,5 +1,3 @@
-// ===================== ARAYÜZ v4.1 EKLERİ =====================
-// ---- açılış ekranı ----
 function showSplash(){
   const el=$('#splash');if(!el)return;
   const paths=REG.filter(r=>r.a>=1.2).map(r=>`<path d="${r.d}"/>`).join('');
@@ -15,8 +13,7 @@ function showSplash(){
   $('#spGear').onclick=openSettings;
 }
 function splashOpen(){const el=$('#splash');return el&&!el.classList.contains('hidden');}
-function applyModeUI(){const b=document.querySelector('nav button[data-t="dev"]');if(b)b.style.display='';}   // v4.2: Basit modda da Lojistik var
-// ---- politika faizi kartı ----
+function applyModeUI(){const b=document.querySelector('nav button[data-t="dev"]');if(b)b.style.display='';}
 function cbrCard(){const P=P_();if(!cbrOn(P))return '';const [lo,hi]=cbrRange(P),v=cbr(P);
   return `<div class="card"><h3>${t('cbrTitle')}</h3>
    <div class="rwrap"><output class="rbub" id="cbrV">${pct(v,2)}</output><input type="range" id="cbr" min="${lo}" max="${hi}" step="0.0025" value="${v}"></div>
@@ -33,6 +30,5 @@ function bindCbr(){const P=P_(),sl=$('#cbr');if(!sl)return;
   sl.oninput=upd;upd();
   sl.onchange=()=>{const old=cbr(P),v=+sl.value;if(Math.abs(old-v)<1e-6)return;const x=cbrTexts(P,v);
     act(t('cbrTitleC',{a:pct(old,2),b:pct(v,2)}),[[t('cbrInf')+': '+x.inf,v>old],[t('cbrGrow')+': '+x.g,v<old],[t('cbrDebt')+': '+x.d,v<old],[t('cbrApL')+': '+x.a,null]],()=>{P.cbr=v;refresh();},()=>{});};}
-// kaydırıcının üstünde, başparmakla birlikte hareket eden değer balonu
 function rangeBubble(sl,bub,text){if(!sl||!bub)return;const mn=+sl.min,mx=+sl.max,v=+sl.value,f=mx>mn?(v-mn)/(mx-mn):0.5;
   bub.textContent=text;bub.style.left=`calc(${f*100}% + ${(0.5-f)*28}px)`;}

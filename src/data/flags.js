@@ -1,9 +1,3 @@
-// ============================================================================
-//  BAYRAKLAR (v4.4): her cihazda aynı görünen, dosyaya gömülü vektör bayraklar.
-//  Emoji bayraklar bazı cihazlarda (Windows, bazı Safari sürümleri) görünmüyordu.
-//  Çizim dili 30×20 tuvalde katmanlardır (h/v şeritler, r dikdörtgen, c daire, s yıldız, m hilal, p çokgen, j Union Jack …).
-//  Kaynak: The Management 2.0 bayrak seti (aynı geliştirici).
-// ============================================================================
 const FLAGS={
  AE:'h #00732f #fff #000;r #ff0000 0 0 7.5 20',
  AF:'r #fff 0 0 30 20;r #000 7 7.2 16 1.2;r #000 8.5 9.6 13 1.2;r #000 10 12 10 1',
@@ -190,12 +184,10 @@ const FLAGS={
  ZW:'h #006400 #ffd200 #d40000 #000 #d40000 #ffd200 #006400;p #000 0,0 11.6,10 0,20;p #fff 0,.8 10.6,10 0,19.2;s #d40000 3.8 10 2.3',
  EU:'r #003399 0 0 30 20;a #ffcc00 15 10 6 12 0 360 .75',
 };
-// bayrağı olmayan bağımlı bölgeler egemen ülkenin bayrağıyla gösterilir
 const FLAG_ALIAS={AI:'GB',BM:'GB',FK:'GB',GG:'GB',IM:'GB',JE:'GB',KY:'GB',MS:'GB',SH:'GB',TC:'GB',VG:'GB',AS:'US',GU:'US',MP:'US',PR:'US',VI:'US',FO:'DK',GL:'DK',NC:'FR'};
 const FLAG_BG={NP:'#dc143c'};
 function starPts(cx,cy,R,rot){const r=R*0.382,o=[];for(let i=0;i<10;i++){const a=(rot||0)*Math.PI/180-Math.PI/2+i*Math.PI/5,q=i%2?r:R;o.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2));}return o.join(' ');}
-// Hilal: dış daireden kaydırılmış iç dairenin çıkarılmasıyla oluşan bölge (çokgenle örneklenir)
-function crescentPts(cx,cy,R,ox,oy,r){const d=Math.hypot(ox,oy)||1e-6;const phi=Math.atan2(-oy,-ox);   // iç merkezden dış merkeze yön
+function crescentPts(cx,cy,R,ox,oy,r){const d=Math.hypot(ox,oy)||1e-6;const phi=Math.atan2(-oy,-ox);
   const a=(R*R-r*r+d*d)/(2*d),h1=Math.acos(Math.max(-1,Math.min(1,a/R)));const h2=Math.acos(Math.max(-1,Math.min(1,(a-d)/r)));
   const H1=Math.PI-h1,H2=Math.PI-h2;const pts=[],n=28;
   for(let i=0;i<=n;i++){const t=phi-H1+2*H1*i/n;pts.push([cx+R*Math.cos(t),cy+R*Math.sin(t)]);}
@@ -229,19 +221,15 @@ function flagBody(spec){let o='';
   }
   return o;}
 const flagKey=iso=>FLAGS[iso]?iso:FLAG_ALIAS[iso]&&FLAGS[FLAG_ALIAS[iso]]?FLAG_ALIAS[iso]:null;
-// Bayraklar sayfaya bir kez "symbol" olarak eklenir; her kullanım yalnızca bir başvurudur
 const FLAG_DONE=new Set();
 function flagSprite(){let s=document.getElementById('flagSprite');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='flagSprite';s.setAttribute('style','position:absolute;width:0;height:0;overflow:hidden');s.setAttribute('aria-hidden','true');document.body.prepend(s);}return s;}
 function flagSym(iso){const k=flagKey(iso);if(!k)return null;if(!FLAG_DONE.has(k)&&typeof document!=='undefined'&&document.getElementById){FLAG_DONE.add(k);const s=flagSprite();
   s.insertAdjacentHTML('beforeend',`<symbol id="fl-${k}" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice">${FLAG_BG[k]?`<rect width="30" height="20" fill="${FLAG_BG[k]}"/>`:''}${flagBody(FLAGS[k])}</symbol><symbol id="flu-${k}" viewBox="0 0 30 20">${flagBody(FLAGS[k])}</symbol>`);}
   return k;}
-// Arayüz bayrağı: yükseklik sz*0.72 piksel, 3:2 oran, ince çerçeve
 function flagSVG(iso,sz){const k=flagSym(iso);const h=Math.round((sz||18)*0.72),w=Math.round(h*1.5);
   if(!k)return `<span class="cflag" style="font-size:${Math.max(8,(sz||18)*0.42)}px">${iso}</span>`;
   return `<svg class="flg" width="${w}" height="${h}" viewBox="0 0 30 20" aria-label="${iso}"><use href="#flu-${k}"/></svg>`;}
 
-
-// Bölgenin en büyük kara parçasının sınırları (haritada oyuncu bayrağı bu kutuya oturtulur)
 const TBOX=[];
 function terrBox(t){if(TBOX[t.id])return TBOX[t.id];let best=null,ba=-1;
   if(t.a<1.2||!t.d){const r=t.a<0.2?2.6:3.6;return TBOX[t.id]={x:t.c[0]-r,y:t.c[1]-r,w:2*r,h:2*r};}
@@ -250,9 +238,8 @@ function terrBox(t){if(TBOX[t.id])return TBOX[t.id];let best=null,ba=-1;
       const j=(i+2)%nums.length;ar+=x*nums[j+1]-nums[j]*y;}
     ar=Math.abs(ar);if(ar>ba){ba=ar;best={x:x0,y:y0,w:x1-x0,h:y1-y0};}}
   if(!best)best={x:t.c[0]-2,y:t.c[1]-2,w:4,h:4};
-  // bayrağın 3:2 oranını koruyarak kutuyu kaplayacak şekilde büyüt
   let {x,y,w,h}=best;w=Math.max(w,1.5);h=Math.max(h,1);const r=w/h;
-  if(r>3.4){w=h*1.5;}            // çok geniş ülke (Rusya, Şili gibi): bayrak yan yana tekrarlanır
-  else if(r<0.6){h=w/1.5;}       // çok uzun ülke: alt alta tekrarlanır
+  if(r>3.4){w=h*1.5;}
+  else if(r<0.6){h=w/1.5;}
   else if(r>1.5){const nh=w/1.5;y-=(nh-h)/2;h=nh;}else{const nw=h*1.5;x-=(nw-w)/2;w=nw;}
   return TBOX[t.id]={x,y,w,h};}

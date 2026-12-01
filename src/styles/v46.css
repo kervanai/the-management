@@ -26,3 +26,7 @@ nav{padding-top:2px}
 .fbox textarea{resize:vertical;min-height:120px;line-height:1.4}
 .fbox .seg{margin-top:10px}
 .fbox .chk{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.cxseg{align-items:stretch}
+.cxseg button{padding:8px 4px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cxseg button.soon{opacity:.55;cursor:not-allowed}
+.cxseg button.soon small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold,#b8860b);margin-top:2px}

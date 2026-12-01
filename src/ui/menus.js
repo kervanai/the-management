@@ -77,7 +77,7 @@ function slotOptions(s){
 }
 function screenSetup(){
   $('#start').innerHTML=`${topBar('menu',t('setupTitle'))}
-   <div class="opt"><b>${t('cxLbl')}</b><div class="seg" id="oCx">${['s','c'].map(m=>`<button data-v="${m}" class="${OPT.cx===m?'on':''}">${t('cx_'+m)}</button>`).join('')}</div><p>${t('cx_'+OPT.cx+'_d')}</p></div>
+   <div class="opt"><b>${t('cxLbl')}</b><div class="seg cxseg" id="oCx">${['s','c'].map(m=>`<button data-v="${m}" class="${OPT.cx===m?'on':''}">${t('cx_'+m)}</button>`).join('')}<button class="soon" disabled aria-disabled="true">${t('cx_x')}<small>${t('cxSoon')}</small></button></div><p>${t('cx_'+OPT.cx+'_d')}</p></div>
    <div class="opt"><b>${t('modeLbl')}</b><div class="seg" id="oMode">${['bal','real'].map(m=>`<button data-v="${m}" class="${OPT.mode===m?'on':''}">${t('mode_'+m)}</button>`).join('')}</div><p>${t('mode_'+OPT.mode+'_d')}</p></div>
    <div class="opt"><b>${t('optSize')}</b><div class="seg" id="oSize">${[50,100,200].map(n=>`<button data-v="${n}" class="${OPT.size===n?'on':''}">${t('nCountries',{x:n})}</button>`).join('')}</div><p>${t('size'+OPT.size)}</p></div>
    <div class="opt"><b>${t('optDiff')}</b><div class="seg" id="oDiff">${[0,1,2].map(i=>`<button data-v="${i}" class="${OPT.diff===i?'on':''}">${t('d'+i)}</button>`).join('')}</div><p>${t('d'+OPT.diff+'d')}</p></div>
@@ -85,7 +85,7 @@ function screenSetup(){
   bindTop('menu');
   const seg=(id,key)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{OPT[key]=+b.dataset.v;renderScreen();});
   document.querySelectorAll('#oMode button').forEach(b=>b.onclick=()=>{OPT.mode=b.dataset.v;renderScreen();});
-  document.querySelectorAll('#oCx button').forEach(b=>b.onclick=()=>{OPT.cx=b.dataset.v;renderScreen();});
+  document.querySelectorAll('#oCx button[data-v]').forEach(b=>b.onclick=()=>{OPT.cx=b.dataset.v;renderScreen();});
   seg('oSize','size');seg('oDiff','diff');
   $('#sNext').onclick=()=>{pickSel=null;pickQ='';screen='pick';renderScreen();};
 }

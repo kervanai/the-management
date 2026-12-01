@@ -16,6 +16,7 @@ Mağaza sürümü için hazırlık.
 - Yönetim paneli: `public/admin.html` (ülke ve zorluğa göre oyuncu, seçilen ülkeler, oyun sonları, geri bildirim listesi).
 - Alt menü küçüldü; menü sayfaları tutamaktan yukarı çekilip tam ekran açılabiliyor, yazılar biraz küçüldü.
 - Haritada dar ülkelerde (Filistin gibi) bayrak artık tekrar etmiyor, tek parça görünüyor.
+- Oyun tarzı: "Yüzeysel" artık "Fetih" (oyun kuralları aynı), açıklamalar yenilendi. "Ekstra Detaylı" seçeneği "Yakında" etiketiyle eklendi, henüz seçilemiyor.
 
 ## v4.5.0
 

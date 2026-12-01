@@ -13,15 +13,24 @@ function meFlagDefs(){const svg=$('#map');if(!svg)return;let d=svg.querySelector
 function paintMap(){
   meFlagDefs();
   const tgs=new Set(),ord=new Set(S.orders.map(o=>o.reg)),thr=new Set(knownPlans().map(p=>p.reg));
-  if(tab==='army')for(const i of owned(S.player))for(const j of REG[i].nb)if(S.reg[j].o!==S.player&&!sameBloc(S.reg[j].o,S.player))tgs.add(j);
+  if(tab==='army')for(const i of owned(S.player))for(const j of REG[i].lnb)if(S.reg[j].o!==S.player&&!sameBloc(S.reg[j].o,S.player))tgs.add(j);
   REG.forEach((r,i)=>{const o=S.reg[i].o,el=pathEls[i],c=color(o);el.setAttribute('fill',c);if(r._shape)r._shape.setAttribute('fill',c);
     el.classList.toggle('mine',o===S.player&&!thr.has(i));el.classList.toggle('sel',i===selected);el.classList.toggle('tgt',tgs.has(i)&&!ord.has(i));
     el.classList.toggle('ord',ord.has(i));el.classList.toggle('thr',thr.has(i));});
   const top=[...ord,...thr];if(selected!==null)top.push(selected);
   for(const i of top)pathEls[i].parentNode.appendChild(pathEls[i]);
+  armyLabels();
 }
+// fetih modunda ulkelerin asker sayisi haritada silik ve kucuk yazilir
+function armyLabels(){const g=$('#gArmy');if(!g)return;if(!S||S.opt.cx==='c'){if(g.childNodes.length)g.innerHTML='';return;}
+  const r=$('#map').getBoundingClientRect(),ppu=Math.min(r.width/vb.w,r.height/vb.h)||0.25,fs=8.5/ppu,P=S.player;
+  const rows=[];S.reg.forEach((s,i)=>{const n=nat(s.o);if(!n.alive)return;let v=0;
+    if(i===n.cap)v=n.id===P?Math.max(0,n.army-depSum(P)):n.army;else if(n.id===P)v=s.dep||0;if(v<500)return;
+    const a=REG[i].a,sz=Math.sqrt(Math.max(a,1))*ppu;if(n.id!==P&&sz<(i===n.cap?10:16))return;rows.push([i,v]);});
+  g.innerHTML=rows.map(([i,v])=>`<text x="${REG[i].c[0]}" y="${REG[i].c[1]+fs*0.35}" font-size="${fs.toFixed(2)}">${fmt(v)}</text>`).join('');}
+
 const VB0={x:0,y:0,w:1600,h:820};let vb={...VB0};
-function applyVB(){$('#map').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);}
+function applyVB(){$('#map').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);if(typeof S!=='undefined'&&S&&S.reg)armyLabels();}
 function svgPt(cx,cy){const r=$('#map').getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);
   const ox=(r.width*s-vb.w)/2,oy=(r.height*s-vb.h)/2;return {x:vb.x-ox+(cx-r.left)*s,y:vb.y-oy+(cy-r.top)*s,s};}
 function zoomAt(cx,cy,f){const p=svgPt(cx,cy);const nw=clamp(vb.w*f,40,1800),k=nw/vb.w;vb.x=p.x-(p.x-vb.x)*k;vb.y=p.y-(p.y-vb.y)*k;vb.w=nw;vb.h=vb.h*k;applyVB();}

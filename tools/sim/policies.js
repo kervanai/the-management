@@ -18,7 +18,7 @@ globalThis.POLICIES = {
     if (knownPlans().length) { const mr = maxRecruit(P); const want = Math.min(mr, Math.floor(P.treasury / Math.max(1, recruitCost(P, 1)) * 0.3)); if (want > 0) recruit(P, want); for (const pl of knownPlans()) if (!(S.reg[pl.reg].mob > S.month) && P.treasury > mobilizeCost(P)) mobilize(pl.reg); }
     if (P.treasury > R * 10) { let best = null; for (const k in EQ) { if (P.eq[k] >= EQ_MAX || eqLock(P, k)) continue; const c = eqCost(P, k); if (!best || c < best.c) best = { k, c }; } if (best) buyEq(P, best.k); }
     if (S.month % 10 === 5 && S.month > 6 && !S.orders.length) { const av = availableTroops(); let best = null;
-      for (const i of owned(S.player)) for (const j of REG[i].nb) { if (S.reg[j].o === S.player || sameBloc(S.reg[j].o, S.player) || truce(S.player, S.reg[j].o)) continue; const p = orderEstimate(j, av * 0.7, false); if (p > 0.75 && (!best || p > best.p)) best = { j, p }; }
+      for (const i of owned(S.player)) for (const j of REG[i].lnb) { if (S.reg[j].o === S.player || sameBloc(S.reg[j].o, S.player) || truce(S.player, S.reg[j].o)) continue; const p = orderEstimate(j, av * 0.7, false); if (p > 0.75 && (!best || p > best.p)) best = { j, p }; }
       if (best) addOrder(best.j, av * 0.7, true); }
     for (const i of owned(S.player)) { const s = S.reg[i]; if (s.home === S.player || !CX()) continue; if (!s.pj || !s.pj.garr) { if (!projCanBuild(P, i, 'garr') && P.treasury > projCost(P, i, 'garr', e)) buildProj(P, i, 'garr', e); } else if (s.occ === 1 && !(s.integ > 0) && s.ctrl > 0.5) startInteg(i); }
     for (const id of warsOf(S.player)) { if ((P.ww || 0) > 15 && (S.dipCd['p' + id] || 0) <= S.month && !truce(S.player, id)) makePeace(id, 'white'); }

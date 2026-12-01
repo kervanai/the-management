@@ -25,7 +25,7 @@ function depWeight(n,regId,pop){const s=S.reg[regId];const ps=s.pop/Math.max(1,p
   if(regId===n.cap)return 1;if(s.home===n.id)return Math.min(0.6,Math.max(0.08,ps*1.6));return Math.min(0.3,Math.max(0.04,ps*0.8));}
 function setDep(i,v){const P=nat(S.player),s=S.reg[i];const cur=s.dep||0;const max=Math.max(cur,Math.min(depCap(i),cur+availableTroops()));v=Math.round(clamp(v,0,max));
   const add=Math.max(0,v-cur);if(add>0)P.treasury-=add*soldierUnitCost(P)*0.03;s.dep=v;return v;}
-function depThreat(i){let thr=0,who=null;for(const j of REG[i].nb){const m=nat(S.reg[j].o);if(m.id===S.player||sameBloc(m.id,S.player))continue;const p=winProb(attackPower(m,aiCommit(m))*DIFFS[S.opt.diff].edge,localDefense(i).def);if(p>thr){thr=p;who=m.id;}}return {p:thr,who};}
+function depThreat(i){let thr=0,who=null;for(const j of REG[i].nb){const m=nat(S.reg[j].o);if(m.id===S.player||sameBloc(m.id,S.player))continue;const p=winProb(attackPower(m,aiCommit(m))*DIFFS[S.opt.diff].edge,localDefense(i).def)*crossMul(m.id,i);if(p>thr){thr=p;who=m.id;}}return {p:thr,who};}
 function depNormalize(n){const t=depSum(n.id);if(t>n.army&&t>0){const k=n.army/t;for(const i of owned(n.id))if(S.reg[i].dep)S.reg[i].dep=Math.floor(S.reg[i].dep*k);}}
 const COL_SH=0.22;
 function canColonize(id){const D=nat(id);return D.alive&&id!==S.player&&D.colony!==S.player&&D.sat!==S.player&&!sameBloc(id,S.player)&&powerRatio(S.player,id)>=1.8;}

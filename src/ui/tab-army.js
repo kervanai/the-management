@@ -5,7 +5,7 @@ let armySeg='ordu';
 function renderArmy(){
   const P=P_(),e=econ(P),av=availableTroops(),mr=maxRecruit(P),dr=disbandRoom(P),mm=modernizable(P);
   const ef=eliteFrac(P);
-  const tgl=[...new Set(owned(S.player).flatMap(i=>REG[i].nb))].filter(j=>S.reg[j].o!==S.player&&!sameBloc(S.reg[j].o,S.player)&&!S.orders.some(o=>o.reg===j))
+  const tgl=[...new Set(owned(S.player).flatMap(i=>REG[i].lnb))].filter(j=>S.reg[j].o!==S.player&&!sameBloc(S.reg[j].o,S.player)&&!S.orders.some(o=>o.reg===j))
     .map(j=>{const la=landAvail(j).total;return {j,p:la>0?orderEstimate(j,la*0.75,'land'):0};}).sort((a,b)=>b.p-a.p).slice(0,10);
   const sv=crewOf(P,'war'),seaT=navBases(S.player).length?REG.filter(r=>r.coast&&S.reg[r.id].o!==S.player&&!sameBloc(S.reg[r.id].o,S.player)&&!isLandAdj(r.id)&&!S.orders.some(o=>o.reg===r.id)&&canReachBySea(S.player,r.id))
     .map(r=>({j:r.id,d:seaDistance(S.player,r.id),p:sv>0?orderEstimate(r.id,sv*0.9,'sea'):0})).sort((a,b)=>b.p-a.p).slice(0,8):[];

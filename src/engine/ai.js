@@ -27,9 +27,9 @@ function aiWars(rep){
     const reach=pl.naval?canReachBySea(A.id,pl.reg):owned(A.id).some(k=>REG[k].nb.includes(pl.reg));
     if(!A.alive||s.o!==S.player||sameBloc(A.id,S.player)||!reach||truce(A.id,S.player)){if(!pl.hid)addLog('L_cancel1',{n:pl.a,r:pl.reg},'good','me');continue;}
     const commit=aiCommit(A),help=warHelpers(A.id,pl.reg);
-    const p=winProb((attackPower(A,commit)+helpPower(help))*D.edge,localDefense(pl.reg).def)*(pl.naval?navalMult(A.id,pl.reg):1);
+    const p=winProb((attackPower(A,commit)+helpPower(help))*D.edge,localDefense(pl.reg).def)*(pl.naval?navalMult(A.id,pl.reg):crossMul(A.id,pl.reg));
     if(p<D.exThr){if(!pl.hid)addLog('L_cancel2',{n:pl.a,r:pl.reg},'good','me');continue;}
-    const res=attack(A.id,pl.reg,commit,pl.naval,false,{helpers:help});
+    const res=attack(A.id,pl.reg,commit,pl.naval,false,{helpers:help,cross:!pl.naval&&crossMul(A.id,pl.reg)<1});
     if(help.length)addLog('L_jointAtk',{n:A.id,x:help.length},'bad','me');
     {const P=nat(S.player);if(P.bloc>=0&&blocType(P.bloc)==='def')for(const m of blocMembers(P.bloc))if(m!==S.player)setWar(A.id,m,12);}
     rep&&rep.defenses.push({reg:pl.reg,enemy:A.id,surprise:!!pl.hid,...res});
@@ -46,9 +46,9 @@ function aiWars(rep){
         if(RND()>Math.min(0.5,(aw-0.5)*1.6)*(0.5+A.aggr)*(1+g/30)*(1-fr/150)*pers(A).war)continue;
         let best=null;
         for(const k of owned(A.id))for(const tt of REG[k].nb){if(S.reg[tt].o!==S.player)continue;
-          const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def);if(p>=Math.max(0.45,D.exThr)&&(!best||p>best.p))best={tt,p};}
+          const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def)*crossMul(A.id,tt);if(p>=Math.max(0.45,D.exThr)&&(!best||p>best.p))best={tt,p};}
         if(!best)continue;n++;
-        const res=attack(A.id,best.tt,aiCommit(A));
+        const res=attack(A.id,best.tt,aiCommit(A),false,false,{cross:crossMul(A.id,best.tt)<1});
         {if(P.bloc>=0&&blocType(P.bloc)==='def')for(const m of blocMembers(P.bloc))if(m!==S.player)setWar(A.id,m,12);}
         rep&&rep.defenses.push({reg:best.tt,enemy:A.id,surprise:true,opp:true,...res});
         addLog('L_oppStrike',{n:A.id,r:best.tt},'bad','me');
@@ -64,7 +64,7 @@ function aiWars(rep){
       const thr=D.pThr-g/500;
       let best=null;
       for(const k of owned(A.id))for(const tt of REG[k].nb){if(S.reg[tt].o!==S.player)continue;
-        const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def);if(p>=thr&&(!best||p>best.p))best={tt,p};}
+        const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def)*crossMul(A.id,tt);if(p>=thr&&(!best||p>best.p))best={tt,p};}
       if(best){const hid=RND()>D.spy;S.plans.push({a:A.id,reg:best.tt,hid});warPrep(A);if(!hid){addLog('L_intel',{n:A.id,r:best.tt},'bad','me');rep&&rep.intel.push({a:A.id,reg:best.tt});}}
     }
     const coastP=owned(S.player).filter(i=>REG[i].coast);

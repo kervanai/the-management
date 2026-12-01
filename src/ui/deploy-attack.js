@@ -32,7 +32,7 @@ function goalWhy(i,g){const s=S.reg[i];if(g==='col')return canColonize(s.o)?null
 function routeInfo(i,m){const s=S.reg[i],o=nat(s.o),P=P_();
   if(m==='land'){const la=landAvail(i),tb=tankMul(P,'att');
     return `<div class="kv"><span>${t('srcLbl')}</span><b>${[la.res>0||bordersHome(i)?`🏠 ${fmtN(la.res)}`:'',...la.regs.map(k=>`🏳️ ${regName(k)} ${fmtN(la.by[k])}`)].filter(Boolean).join(' · ')}</b></div>
-     ${!bordersHome(i)?`<div class="note" style="margin:0 0 4px">${t('stageNote')}</div>`:''}
+     ${!bordersHome(i)?`<div class="note" style="margin:0 0 4px">${t('stageNote')}</div>`:!owned(S.player).some(k=>isCore(k)&&REG[k].lnb.includes(i))?`<div class="note" style="margin:0 0 4px">🤝 ${t('viaAlly',{n:S.reg[transitVia(i)].o})}</div>`:''}
      <div class="kv"><span>🛡️ ${t('tankLbl',{x:''+vehCount(S.player,'tank')})}</span><b class="${tb>0?'pos':''}">×${fmtDec(1+tb,2)}</b></div>`;}
   if(m==='sea'){const dd=seaDistance(S.player,i);
     return `<div class="kv"><span>${t('seaDist')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})} / ${t('kmFmt',{x:seaMaxKm(S.player,i)})}</b></div><div class="kv"><span>${t('seaPen')}</span><b class="neg">×${fmtDec(SEA_PEN,2)}</b></div><div class="kv"><span>${t('distMul')}</span><b class="${distFactor(dd)<1?'neg':''}">×${fmtDec(distFactor(dd),2)}</b></div>
@@ -68,6 +68,7 @@ function orderCardHTML(i){
    <div class="sl"><div class="top"><b>${t('sendTroops')} · ${routeName(atkMode)}</b><span id="aCnt"></span></div><input type="range" id="aSl" min="0.01" max="1" step="0.01" value="${v0}"><div class="sub">${t(atkMode==='land'?'ready':'readyPool_'+atkMode)}: ${fmtN(cap)}</div></div>
    <div class="homebox" id="aHome"></div>
    <div class="kv"><span>${t('routeWin',{v:routeName(atkMode)})}</span><b id="aP"></b></div>
+   <div class="whybox" id="aWhy"></div>
    <div class="combo" id="aCombo"></div>
    ${atkGoal==='col'?`<div class="kv"><span>${t('colInc')}</span><b class="pos">+${fmt(econ(o).base0*COL_SH)}${t('perMo')}</b></div>`:atkGoal==='sat'?`<div class="kv"><span>${t('satInc')}</span><b class="pos">${t('satIncV')}</b></div>`:`
    <div class="kv"><span>${t('ifWin')}</span><b class="pos">${lt>0&&lootOn?fmt(lt):lootOn?t('emptyTreasury'):'-'}</b></div>
@@ -91,6 +92,9 @@ function homeHTML(i,c){
    ${r1.who!==null?`<div class="kv"><span>⚠️ ${t('homeRisk',{n:r1.who})}</span><b><span class="${cls(r0.p)}">${pct(r0.p)}</span> → <span class="${cls(r1.p)}">${pct(r1.p)}</span></b></div>`:''}
    <div class="note ${sh>0.5?'warn':''}" style="margin:0 0 6px">${t(sh>0.5?'homeWarnHi':'homeWarnLo')}</div>`;
 }
+const WHY_IC={more:'🪖',army:'🪖',navy:'🚢',airf:'🛩️',dist:'📏',adist:'📏',nav:'⚓',air:'✈️',cg:'🚤',tank:'🛡️',tech:'🔬',mor:'😟',ammo:'💣',deq:'🧱',home:'🏠',cap:'🏛️',fort:'🏰',terr:'⛰️',base:'🏯',mob:'📣',ally:'🤝'};
+function whyHTML(i,m,c,p){if(p>=0.5||c<1)return '';const ws=oddsWhy(i,m,c);if(!ws.length)return '';
+  return `<div class="wyh">${t('whyLow')}</div>${ws.map(w=>`<div class="wy"><span>${WHY_IC[w.k]||'•'}</span><div>${t('wy_'+w.k,w.v)}</div></div>`).join('')}`;}
 function bindOrder(i){
   const s=S.reg[i],P=P_();
   document.querySelectorAll('#aMode button').forEach(b=>b.onclick=()=>{atkMode=b.dataset.m;renderRegion(i);});
@@ -102,7 +106,7 @@ function bindOrder(i){
   const cnt=()=>{const cur=regOrders(i).find(x=>ordMode(x)===atkMode),v=+sl.value;return cur&&!sl.dataset.moved?cur.troops:Math.floor(cap()*v);};
   const upd=()=>{const c=cnt();const p=orderEstimate(i,c,atkMode);$('#aCnt').textContent=fmtN(c);
     const ap=$('#aP');ap.textContent=pct(p);ap.className=p>0.7?'pos':p>0.4?'warn':'neg';
-    $('#aCombo').innerHTML=comboHTML(i,c);$('#aHome').innerHTML=homeHTML(i,c);};
+    $('#aCombo').innerHTML=comboHTML(i,c);$('#aHome').innerHTML=homeHTML(i,c);$('#aWhy').innerHTML=whyHTML(i,atkMode,c,p);};
   sl.oninput=()=>{sl.dataset.moved=1;upd();};upd();
   $('#aGo').onclick=()=>{const c=cnt();if(c<1)return;const p=orderEstimate(i,c,atkMode),cb=comboEstimate(i,atkMode,c),lt=lootEstimate(i),col=atkGoal==='col',sat=atkGoal==='sat';
     const sent=S.orders.filter(o=>!(o.reg===i&&ordMode(o)===atkMode)).reduce((a,o)=>a+o.troops,0)+c,sh=sent/Math.max(1,P.army);

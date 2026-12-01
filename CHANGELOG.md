@@ -18,6 +18,15 @@
 - Konuşlanma, garnizon ihtiyacı, işgal yönetimi (özerklik, entegrasyon, uydu yapma), fethedilen topraktan vergi oranı, mühimmat ve diplomasiden uydu yapma Fetih modunda da açık.
 - 200 oyunluk karşılaştırmada yapay zekânın oyuncuyu yok etme ve toprak alma oranları eski sürümle aynı kaldı.
 
+**Kara sınırı ve sefer analizi**
+- Kara yolu artık gerçek kara sınırına bakar (haritadaki ortak sınır çizgisinden hesaplanır). Adalara (Jersey, Kıbrıs, Japonya gibi) ve boğazın karşısına karadan saldırılamaz, sadece deniz ve hava yolu açılır.
+- Müttefik topraklarından geçiş: bir müttefikin hem sana hem hedefe kara sınırı varsa onun topraklarından geçerek karadan saldırabilirsin.
+- Yapay zekâ boğaz ve kısa deniz geçişlerinden saldırmaya devam eder ama şansı %10 düşer; raporda deniz saldırısı olarak görünür.
+- Emir kartında şans %50'nin altındaysa "Şansın neden düşük?" kutusu en etkili beş nedeni ve ne yapılacağını yazar: ordu, deniz ve hava kuvvetleri yetersizliği, mesafe, düşman donanması ve hava gücü, tank oranı, teknoloji, moral, mühimmat, savunma donanımı, tek toprak savunması, başkent, tahkimat, arazi, kara üssü, seferberlik, ittifak desteği.
+
+**Harita**
+- Fetih modunda ülkelerin asker sayısı haritada küçük ve silik yazılır (yakınlaştırdıkça daha küçük ülkeler de görünür). Oyuncunun fethettiği bölgelerde oradaki konuşlu asker yazar. Detaylı modda gösterilmez.
+
 **Diğer**
 - Faroe Adaları ve Grönland bayrakları düzeltildi (önceden Danimarka bayrağı görünüyordu).
 

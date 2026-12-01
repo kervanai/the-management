@@ -43,5 +43,17 @@ function buildStatic(MAP){
     if(x.traits.includes('Turizm Cenneti')) x.flat+=x.pop0*500*x.dev;
     delete x.r; return x;
   });
+  landNb();
   logiStatic();
+}
+// gercek kara siniri: haritada ortak sinir noktasi olan komsular. adalar ve bogazlar deniz komsusu sayilir
+const LAND_PLUS=[['Somalia','Djibouti'],['Malaysia','Singapore'],['Mauritania','Morocco']];
+function landNb(){
+  const key=(x,y)=>Math.round(x*10)+','+Math.round(y*10);
+  const pts=REG.map(r=>{const a=[],re=/(-?\d+\.?\d*),(-?\d+\.?\d*)/g;let m;while((m=re.exec(r.d)))a.push(key(+m[1],+m[2]));return a;});
+  const sets=pts.map(a=>new Set(a));
+  const touch=(a,b)=>{let c=0;for(const k of pts[a])if(sets[b].has(k)&&++c>=2)return true;return false;};
+  const by={};REG.forEach(r=>by[r.en]=r.id);
+  for(const r of REG)r.lnb=r.nb.filter(j=>touch(r.id,j));
+  for(const [a,b] of LAND_PLUS){const x=by[a],y=by[b];if(x===undefined||y===undefined)continue;if(!REG[x].lnb.includes(y))REG[x].lnb.push(y);if(!REG[y].lnb.includes(x))REG[y].lnb.push(x);}
 }

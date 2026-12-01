@@ -4,7 +4,7 @@ function relLabel(v){const L=t('relLbl');return L[v<-50?0:v<-20?1:v<-5?2:v<10?3:
 function renderRegion(i){
   const r=REG[i],s=S.reg[i],o=nat(s.o),mine=s.o===S.player,P=P_();
   const ally=!mine&&sameBloc(s.o,S.player);
-  const adj=!mine&&owned(S.player).some(k=>REG[k].nb.includes(i));
+  const adj=!mine&&isLandAdj(i);
   const sea=!mine&&!adj&&!ally&&canReachBySea(S.player,i);
   const plan=knownPlans().find(p=>p.reg===i),order=S.orders.find(x=>x.reg===i);
   let html=`<div class="card"><h3>${mine?t('yourLand'):natName(s.o)}${s.home!==s.o?' · '+t('conquered'):''}</h3>

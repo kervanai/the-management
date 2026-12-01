@@ -30,8 +30,7 @@ nav{padding-top:2px}
 .cxseg button{padding:8px 4px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cxseg button.soon{opacity:.55;cursor:not-allowed}
 .cxseg button.soon small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold,#b8860b);margin-top:2px}
-.rcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 12px;text-align:center}
-.rcard .stars{color:var(--gold,#b8860b);font-size:22px;letter-spacing:4px;margin-bottom:4px}
-.rcard b{display:block;font-size:16px}
-.rcard p{margin:6px 0 10px;font-size:13.5px;color:var(--mute)}
-.rcard .btn{width:100%}
+.eadbtn{width:100%;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.eadbtn small{font-size:12px;font-weight:600;opacity:.8}
+.eadmax{margin-top:10px;text-align:center}
+.elink{display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:6px}

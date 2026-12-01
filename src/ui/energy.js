@@ -1,28 +1,37 @@
-// enerji: 60 ile baslar, her ay 10 gider, saatte 10 dolar (6 saatte tam). premiumda sinirsiz.
-const ENERGY={max:60,cost:10,regen:10,every:3600e3,reward:30,web:true};
+// enerji: her ay 10 gider. normal: en fazla 60, saatte +10, reklam +20.
+// premium: en fazla 150, yarim saatte +10, reklam +30. reklam ikisinde de gunde en fazla 3.
+const ENERGY={cost:10,web:true,adsPerDay:3,
+  free:{max:60,regen:10,every:3600e3,ad:20},
+  prem:{max:150,regen:10,every:1800e3,ad:30}};
 // yayindan sonra magaza sayfalari
 const STORE_URL={ios:'',android:''};
 const EN_KEY='tm-energy';
 
+const enCfg=()=>Money.adFree?ENERGY.prem:ENERGY.free;
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+
 const Energy={
-  on(){return (CAP||ENERGY.web)&&!Money.adFree;},
+  on(){return !!(CAP||ENERGY.web);},
   load(){let s=null;try{s=JSON.parse(localStorage.getItem(EN_KEY));}catch(e){}
-    if(!s||typeof s.e!=='number')s={e:ENERGY.max,ts:Date.now(),asked:0};return s;},
+    if(!s||typeof s.e!=='number')s={e:ENERGY.free.max,ts:Date.now(),asked:0};return s;},
   save(s){try{localStorage.setItem(EN_KEY,JSON.stringify(s));}catch(e){}
     if(Store.fs)Store.fs.write('energy.json',JSON.stringify(s)).catch(()=>{});},
-  tick(){const s=this.load(),now=Date.now();
+  tick(){const s=this.load(),c=enCfg(),now=Date.now();
     if(now<s.ts)s.ts=now;
-    if(s.e>=ENERGY.max){s.e=ENERGY.max;s.ts=now;}
-    else{const n=Math.floor((now-s.ts)/ENERGY.every);if(n>0){s.e=Math.min(ENERGY.max,s.e+n*ENERGY.regen);s.ts=s.e>=ENERGY.max?now:s.ts+n*ENERGY.every;}}
+    if(s.e>=c.max){s.e=Math.min(s.e,c.max);s.ts=now;}
+    else{const n=Math.floor((now-s.ts)/c.every);if(n>0){s.e=Math.min(c.max,s.e+n*c.regen);s.ts=s.e>=c.max?now:s.ts+n*c.every;}}
     this.save(s);return s;},
   get(){return this.tick().e;},
+  max(){return enCfg().max;},
   has(){return !this.on()||this.get()>=ENERGY.cost;},
   spend(){if(!this.on())return true;const s=this.tick();if(s.e<ENERGY.cost)return false;
-    if(s.e>=ENERGY.max)s.ts=Date.now();s.e-=ENERGY.cost;this.save(s);energyChip();
-    if(s.e<ENERGY.cost)Money.prepareReward();return true;},
-  add(n){const s=this.tick();s.e=Math.min(ENERGY.max,s.e+n);if(s.e>=ENERGY.max)s.ts=Date.now();this.save(s);energyChip();},
-  nextIn(){const s=this.tick();return s.e>=ENERGY.max?0:Math.max(0,s.ts+ENERGY.every-Date.now());},
-  fullIn(){const s=this.tick();if(s.e>=ENERGY.max)return 0;const steps=Math.ceil((ENERGY.max-s.e)/ENERGY.regen);return this.nextIn()+(steps-1)*ENERGY.every;},
+    if(s.e>=enCfg().max)s.ts=Date.now();s.e-=ENERGY.cost;this.save(s);energyChip();
+    if(s.e<ENERGY.cost*2)Money.prepareReward();return true;},
+  add(n){const s=this.tick(),c=enCfg();s.e=Math.min(c.max,s.e+n);if(s.e>=c.max)s.ts=Date.now();this.save(s);energyChip();},
+  adsLeft(){const s=this.load();return s.ad&&s.ad.d===dayKey()?Math.max(0,ENERGY.adsPerDay-s.ad.n):ENERGY.adsPerDay;},
+  useAd(){const s=this.load(),d=dayKey();if(!s.ad||s.ad.d!==d)s.ad={d,n:0};s.ad.n++;this.save(s);},
+  nextIn(){const s=this.tick(),c=enCfg();return s.e>=c.max?0:Math.max(0,s.ts+c.every-Date.now());},
+  fullIn(){const s=this.tick(),c=enCfg();if(s.e>=c.max)return 0;const steps=Math.ceil((c.max-s.e)/c.regen);return this.nextIn()+(steps-1)*c.every;},
   // eski kayit dosyasindan geri al (localStorage silinmisse)
   async restore(){try{if(localStorage.getItem(EN_KEY))return;const t=await Store.fs.read('energy.json');if(t)localStorage.setItem(EN_KEY,t);}catch(e){}},
 };
@@ -38,32 +47,49 @@ function energyChip(){
   el.classList.toggle('low',e<ENERGY.cost);
 }
 
-function energyInfo(out){
-  const native=!!CAP,canAd=native&&Money.adOk;
-  const body=()=>{const e=Energy.get();return `<p>${t('energyD',{c:''+ENERGY.cost,r:''+ENERGY.regen,m:''+ENERGY.max})}</p>
-    <div class="ebar"><i style="width:${e/ENERGY.max*100}%"></i><span>${e} / ${ENERGY.max}</span></div>
-    ${e<ENERGY.max?`<p class="note" id="enT">${t('energyNext',{v:hms(Energy.nextIn())})} · ${t('energyFull',{v:hms(Energy.fullIn())})}</p>`:''}`;};
-  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${out?t('energyOutT'):t('energyT')}</h2>${out?`<div class="rcard"><div class="stars">★★★★★</div><b>${t('rateT')}</b><p>${t('rateD')}</p><button class="btn gold" id="enRate">★ ${t('rateGo')}</button></div>`:''}<div id="enBody">${body()}</div>
-    <div class="clist" style="margin:12px 0">
-     ${canAd?`<button class="btn gold" id="enAd">${t('energyAd',{n:''+ENERGY.reward})}</button>`:''}
-     ${native?`<button class="btn" id="enPrem">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>`:''}
-</div>
-    <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div></div></div>`;
-  const tm=setInterval(()=>{const el=$('#enBody');if(!el){clearInterval(tm);return;}el.innerHTML=body();energyChip();},1000);
-  $('#enNo').onclick=()=>{clearInterval(tm);$('#modalRoot').innerHTML='';};
-  if($('#enAd'))$('#enAd').onclick=async()=>{const ok=await Money.reward();if(ok){Energy.add(ENERGY.reward);Track.ev('ad_reward',{});toast('⚡ '+t('energyAdOk',{n:''+ENERGY.reward}),'good');$('#enBody').innerHTML=body();}else toast(t('energyAdFail'),'warn');};
-  if($('#enPrem'))$('#enPrem').onclick=async()=>{const ok=await Money.buy();clearInterval(tm);$('#modalRoot').innerHTML='';toast(ok?'✓ '+t('noAdsThanks'):'⚠️ '+t('purchFail'),ok?'good':'bad');energyChip();};
-  if($('#enRate'))$('#enRate').onclick=()=>askReview(true);
-  if(!out){const r=document.createElement('button');r.className='btn';r.id='enRate2';r.textContent=t('rateBtn');$('#modalRoot .clist').appendChild(r);r.onclick=()=>askReview(true);}
+function energyText(){
+  const c=enCfg(),hrs=c.max/c.regen*c.every/3600e3;
+  return t(c.every===3600e3?'energyDh':'energyD',{c:''+ENERGY.cost,r:''+c.regen,k:''+c.every/60e3,m:''+c.max,h:Number.isInteger(hrs)?''+hrs:fmtDec(hrs,1)});
 }
 
-// puan istegi: enerji ilk bittiginde ve en fazla 60 gunde bir. odul verilmez (Apple 5.6.1 / Google Play kurallari)
-function askReview(force){
-  const s=Energy.load(),now=Date.now();
-  if(!force&&now-(s.asked||0)<60*864e5)return;
-  s.asked=now;Energy.save(s);
+function energyInfo(out){
+  const native=!!CAP;
+  if(native)Money.prepareReward();
+  energyChip();
+  const timer=()=>`${t('energyNext',{v:hms(Energy.nextIn())})} · ${t('energyFull',{v:hms(Energy.fullIn())})}`;
+  let last='';
+  const body=()=>{const e=Energy.get(),mx=Energy.max(),left=Energy.adsLeft(),c=enCfg();
+    return `<p>${energyText()}</p>
+    <div class="ebar"><i style="width:${e/mx*100}%"></i><span>${e} / ${mx}</span></div>
+    ${e<mx?`<p class="note" id="enT">${timer()}</p>`:''}
+    ${e<mx?(left>0?`<button class="btn gold eadbtn" id="enAd"><span>▶ ${t('energyAd',{n:''+c.ad})}</span><small>${t('energyAdLeft',{v:''+left,x:''+ENERGY.adsPerDay})}</small></button>`
+      :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`):''}`;};
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
+    <div class="clist" style="margin:12px 0">
+     ${native&&!Money.adFree?`<button class="btn" id="enPrem">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>`:''}</div>
+    <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>
+    <button class="elink" id="enRate">${t('rateBtn')}</button></div></div>`;
+  let busyAd=false;
+  const bind=()=>{if($('#enAd'))$('#enAd').onclick=async()=>{
+    if(busyAd)return;
+    if(!native){toast(t('energyAdWeb'),'warn');return;}
+    if(Energy.adsLeft()<=0)return;
+    busyAd=true;const ok=await Money.reward();busyAd=false;
+    if(ok){const n=enCfg().ad;Energy.useAd();Energy.add(n);Track.ev('ad_reward',{});toast('⚡ '+t('energyAdOk',{n:''+n}),'good');}
+    else toast(t('energyAdFail'),'warn');
+    if($('#enBody')){last='';$('#enBody').innerHTML=body();bind();}};};
+  bind();
+  const sig=()=>Energy.get()+'/'+Energy.max()+'/'+Energy.adsLeft();last=sig();
+  const tm=setInterval(()=>{const el=$('#enBody');if(!el){clearInterval(tm);return;}if(busyAd)return;
+    const k=sig();if(k!==last){last=k;el.innerHTML=body();bind();energyChip();}else if($('#enT'))$('#enT').textContent=timer();},1000);
+  $('#enNo').onclick=()=>{clearInterval(tm);$('#modalRoot').innerHTML='';};
+  if($('#enPrem'))$('#enPrem').onclick=async()=>{const ok=await Money.buy();clearInterval(tm);$('#modalRoot').innerHTML='';toast(ok?'✓ '+t('noAdsThanks'):'⚠️ '+t('purchFail'),ok?'good':'bad');energyChip();};
+  $('#enRate').onclick=()=>askReview();
+}
+
+// puan istegi yalnizca oyuncu isteyince; odul verilmez (Apple ve Google kurallari)
+function askReview(){
   const R=capPlugin('InAppReview');if(R){R.requestReview().catch(()=>{});return;}
-  if(!force)return;
   const plat=/iPhone|iPad|Mac/.test(navigator.userAgent)?'ios':'android',u=STORE_URL[plat]||STORE_URL.ios||STORE_URL.android;
   if(u)window.open(u,'_blank','noopener');else toast(t('rateWeb'),'warn');
 }
@@ -71,7 +97,7 @@ function askReview(force){
 {const prev=$('#endBtn').onclick;
   $('#endBtn').onclick=()=>{
     if(busy||S.over)return;
-    if(!Energy.has()){energyInfo(true);askReview(false);Track.ev('energy_out',{month:S.month});return;}
+    if(!Energy.has()){energyInfo(true);Track.ev('energy_out',{month:S.month});return;}
     prev();
   };}
 setInterval(()=>{if(inGame)energyChip();},30e3);

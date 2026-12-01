@@ -8,7 +8,7 @@ const ADS={
   minGap:240,     // iki reklam arasi en az saniye
   grace:300,      // uygulama acildiktan sonra ilk reklama kadar saniye
 };
-// premium (omur boyu): reklam yok + sinirsiz enerji
+// premium (omur boyu): gecis reklami yok, 150 enerji, yarim saatte +10, odullu reklam +30
 const NOADS={id:'premium_lifetime',type:'inapp'};
 const PRIVACY_URL='https://melihdurmazoglu.github.io/the-management/public/privacy.html';
 
@@ -19,7 +19,7 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
     this.AdMob=capPlugin('AdMob');this.IAP=capPlugin('NativePurchases');
     await this.refresh();
     this.loadPrice();
-    if(!this.adFree){await this.startAds();if(Energy.get()<=20)this.prepareReward();}
+    await this.startAds();if(Energy.get()<ENERGY.cost*2)this.prepareReward();
     this.ready=true;if(inGame)energyChip();
   },
   async refresh(){
@@ -57,7 +57,7 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
     this.prepare();
   },
   async prepareReward(){
-    if(!this.adOk||this.adFree||this.rwLoaded)return;
+    if(!this.adOk||this.rwLoaded)return;
     try{await this.AdMob.prepareRewardVideoAd({adId:ADS[CAP.getPlatform()].reward,isTesting:ADS.test});this.rwLoaded=true;}catch(e){this.rwLoaded=false;}
   },
   async reward(){
@@ -72,13 +72,13 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
   },
   async buy(){
     if(!CAP)return false;
-    try{await this.IAP.purchaseProduct({productIdentifier:NOADS.id,productType:NOADS.type,quantity:1});SET.adFree=true;saveSet();this.adOk=false;energyChip();Track.ev('purchase',{p:this.price||''});return true;}
+    try{await this.IAP.purchaseProduct({productIdentifier:NOADS.id,productType:NOADS.type,quantity:1});SET.adFree=true;saveSet();energyChip();Track.ev('purchase',{p:this.price||''});return true;}
     catch(e){return false;}
   },
   async restore(){
     if(!CAP)return false;
     try{await this.IAP.restorePurchases();}catch(e){}
-    await this.refresh();if(this.adFree)this.adOk=false;return this.adFree;
+    await this.refresh();energyChip();return this.adFree;
   },
 };
 

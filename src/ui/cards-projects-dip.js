@@ -54,7 +54,7 @@ function dipExtras(id){
     <div class="btns"><button class="btn gold" data-pacc="${id}">${t('peaceAccept')}</button><button class="btn" data-pref="${id}">${t('peaceRefuse')}</button></div></div>`;
   const taOn=hasTA(id,S.player),emb=S.emb&&S.emb[S.player+'>'+id],embT=S.emb&&S.emb[id+'>'+S.player];
   const tcd=(S.dipCd['t'+id]||0)-S.month,pcd=(S.dipCd['p'+id]||0)-S.month;
-  const cx=CX(),pr=powerRatio(S.player,id),vas=cx&&!sameBloc(id,S.player)&&A.bloc<0&&pr>4&&!war&&nbNations(S.player).includes(id);
+  const cx=CX(),pr=powerRatio(S.player,id),vas=!sameBloc(id,S.player)&&A.bloc<0&&pr>4&&!war&&nbNations(S.player).includes(id);
   if(A.colony===S.player)h+=`<div class="note warn">${t('colOfYou',{s:pct(Math.min(1,(A.colRes||0)/100))})}</div>`;
   h+=`<div class="btns">
     ${war&&!tr?`<button class="btn gold" id="dPeace" ${pcd>0?'disabled':''} style="flex-basis:100%">${t('peaceBtn')}${pcd>0?`<br><small>${t('dipCd',{x:pcd})}</small>`:''}</button>`:''}

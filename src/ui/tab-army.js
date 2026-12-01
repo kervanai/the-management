@@ -6,9 +6,9 @@ function renderArmy(){
   const P=P_(),e=econ(P),av=availableTroops(),mr=maxRecruit(P),dr=disbandRoom(P),mm=modernizable(P);
   const ef=eliteFrac(P);
   const tgl=[...new Set(owned(S.player).flatMap(i=>REG[i].nb))].filter(j=>S.reg[j].o!==S.player&&!sameBloc(S.reg[j].o,S.player)&&!S.orders.some(o=>o.reg===j))
-    .map(j=>({j,p:av>0?winProb(attackPower(P,av*0.75),localDefense(j).def):0})).sort((a,b)=>b.p-a.p).slice(0,10);
-  const seaT=navBases(S.player).length?REG.filter(r=>r.coast&&S.reg[r.id].o!==S.player&&!sameBloc(S.reg[r.id].o,S.player)&&!isLandAdj(r.id)&&!S.orders.some(o=>o.reg===r.id))
-    .map(r=>({j:r.id,d:seaDistance(S.player,r.id),p:av>0?orderEstimate(r.id,av*0.75,true):0})).sort((a,b)=>b.p-a.p).slice(0,8):[];
+    .map(j=>{const la=landAvail(j).total;return {j,p:la>0?orderEstimate(j,la*0.75,'land'):0};}).sort((a,b)=>b.p-a.p).slice(0,10);
+  const sv=crewOf(P,'war'),seaT=navBases(S.player).length?REG.filter(r=>r.coast&&S.reg[r.id].o!==S.player&&!sameBloc(S.reg[r.id].o,S.player)&&!isLandAdj(r.id)&&!S.orders.some(o=>o.reg===r.id)&&canReachBySea(S.player,r.id))
+    .map(r=>({j:r.id,d:seaDistance(S.player,r.id),p:sv>0?orderEstimate(r.id,sv*0.9,'sea'):0})).sort((a,b)=>b.p-a.p).slice(0,8):[];
   const nbN=nbNations(S.player).filter(id=>!sameBloc(id,S.player));
   const threats=nbN.map(id=>{const A=nat(id);let worst=0;for(const i of owned(S.player))if(REG[i].nb.some(j=>S.reg[j].o===id)){const p=winProb(attackPower(A,aiCommit(A))*DIFFS[S.opt.diff].edge,localDefense(i).def);if(p>worst)worst=p;}return {id,p:worst,plan:knownPlans().find(x=>x.a===id)};}).concat(knownPlans().filter(pl=>!nbN.includes(pl.a)).map(pl=>({id:pl.a,p:1,plan:pl}))).sort((a,b)=>(b.plan?2:0)+b.p-(a.plan?2:0)-a.p).slice(0,6);
   const parts={ordu:`
@@ -21,7 +21,9 @@ function renderArmy(){
    <div class="capline"><span>➖ ${t('disCapL',{x:dr})}</span><span>➕ ${t('recCapL',{x:mr})}</span></div>
    ${numInput('aNum',Math.max(mr,dr),Math.min(Math.max(mr,dr),Math.max(100,Math.round(e.pop*0.001))))}
    <div class="note">${t('recCapNote')}${CX()&&trainCount(P)>0?' · '+t('trainN',{x:trainCount(P)}):''}</div>
-   <div class="kv" style="margin-top:8px"><span>${t('ready')}</span><b>${fmtN(av)}</b></div>
+   <div class="kv" style="margin-top:8px"><span>${t('forceSplit')}</span><b>🪖 ${fmtN(landTroops(P))} · ⚓ ${fmtN(crewOf(P,'war'))} · ✈️ ${fmtN(crewOf(P,'jet'))}</b></div>
+   <div class="kv"><span>${t('ready')}</span><b>${fmtN(av)}</b></div>
+   ${depSum(S.player)>0?`<div class="kv"><span>🏳️ ${t('depTotal')}</span><b>${fmtN(depSum(S.player))}</b></div>`:''}
    <div class="kv"><span>${t('monthlyCost')}</span><b class="neg">${fmt(e.costs.army)} · ${t('ofRev',{s:pct(e.costs.army/Math.max(1,e.revenue))})}</b></div>
    <div class="kv"><span>${t('attackPower')}</span><b>${fmt(attackPower(P,P.army))}</b></div>
    ${garrisonNeed(S.player)>0?`<div class="kv"><span>🏰 ${t('garrLine')}</span><b class="warn">${fmtN(garrisonNeed(S.player))}</b></div>`:''}
@@ -38,7 +40,7 @@ function renderArmy(){
      <div class="pips">${Array.from({length:EQ_MAX},(_,i)=>`<i class="${i<P.eq[k]?'on':''}"></i>`).join('')}</div></div>
      <button class="btn small" data-eq="${k}" ${P.eq[k]>=EQ_MAX||eqLock(P,k)?'disabled':''}>${P.eq[k]>=EQ_MAX?t('max'):eqLock(P,k)?t('eqOnce'):fmt(eqCost(P,k))}</button></div>`).join('')}
   </div>
-  ${CX()?ammoCard():''}`,
+  ${ammoCard()}`,
   us:`${basesCards()}${depListCard()}`,
   sefer:`
   <div class="card"><h3>${t('threats')}</h3>
@@ -47,7 +49,7 @@ function renderArmy(){
   </div>
   <div class="card"><h3>${t('orders')} <span>${t('tgtCount',{x:''+orderRegs().length})}</span></h3>
    ${orderRegs().map(r=>{const os=regOrders(r),cb=comboEstimate(r);
-     return `<div class="row"><div class="tx"><b>${regName(r)}${os[0].col?' · '+t('colTag'):''}</b><small>${os.map(o=>`${ROUTE_IC[ordMode(o)]} ${fmtN(o.troops)}`).join(' + ')} · ${pct(cb.p)}</small></div><button class="btn small" data-go="${r}">${t('select')}</button><button class="btn small" data-cancel="${r}">${t('cancelOrder')}</button></div>`;}).join('')||`<div class="note">${t('noOrders')}</div>`}
+     return `<div class="row"><div class="tx"><b>${regName(r)}${os[0].col?' · '+t('colTag'):os[0].sat?' · '+t('satTag'):''}</b><small>${os.map(o=>`${ROUTE_IC[ordMode(o)]} ${fmtN(o.troops)}`).join(' + ')} · ${pct(cb.p)}</small></div><button class="btn small" data-go="${r}">${t('select')}</button><button class="btn small" data-cancel="${r}">${t('cancelOrder')}</button></div>`;}).join('')||`<div class="note">${t('noOrders')}</div>`}
   </div>
   <div class="card"><h3>${t('targets')} <span>${t('targetsNote')}</span></h3>
    ${tgl.map(x=>{const s=S.reg[x.j],o=nat(s.o),ld=localDefense(x.j),lt=lootEstimate(x.j);
@@ -56,7 +58,7 @@ function renderArmy(){
       <span class="odds ${x.p>0.7?'pos':x.p>0.4?'warn':'neg'}">${pct(x.p)}</span><button class="btn small" data-go="${x.j}">${t('select')}</button></div>`}).join('')||`<div class="note">${t('noTargets')}</div>`}
   </div>
   <div class="card"><h3>${t('seaTargets')} <span>${t('seaNote')}</span></h3>
-   ${!navBases(S.player).length?`<div class="note">${t('noSeaTargets')}</div>`:seaT.map(x=>{const s=S.reg[x.j],o=nat(s.o);
+   ${!navBases(S.player).length||sv<1?`<div class="note">${t(navBases(S.player).length?'co_crew_sea':'noSeaTargets')}</div>`:seaT.map(x=>{const s=S.reg[x.j],o=nat(s.o);
      return `<div class="row"><div class="tx"><b>${regName(x.j)}</b><small>${natName(s.o)!==regName(x.j)?natName(s.o)+' · ':''}${t('kmFmt',{x:x.d*KM_PER_UNIT})}${o.cg?' · 🚤':''}</small>
       <small>${t('tgPop',{x:s.pop})} · ${t('tgArmy',{x:localDefense(x.j).local,y:o.army})}</small></div>
       <span class="odds ${x.p>0.6?'pos':x.p>0.3?'warn':'neg'}">${pct(x.p)}</span><button class="btn small" data-go="${x.j}">${t('select')}</button></div>`}).join('')||`<div class="note">${t('noTargets')}</div>`}

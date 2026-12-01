@@ -9,8 +9,8 @@ globalThis.POLICIES = {
       if (wbOk(P) && P.edu >= 1 && P.wel >= 0.9) takeWB(P);
       if (P.treasury < 0) { const lim = bondLimit(P, e); if (lim > 0) issueBonds(P, Math.min(lim, -P.treasury + R * 2)); }
       if (P.debt > 0 && P.treasury > R * 10) repayBonds(P, P.debt);
-      if ((P.ammo || 0) < 2 && P.treasury > R * 2) buyAmmo(P);
-    }
+      }
+    if ((P.ammo || 0) < 2 && P.treasury > R * 2) buyAmmo(P);
     if (P.treasury > R * 8) { for (const k of ['agri', 'tour', 'exp']) if (P.inv[k] < INV_MAX && invCost(P, k) < P.treasury * 0.3) { invest(P, k); break; } }
     if (typeof simLogistics === 'function') simLogistics(P, e);
     if (typeof simBases === 'function') simBases(P, e);
@@ -41,7 +41,7 @@ globalThis.simLogistics = function (P, e) {
 };
 globalThis.simBases = function (P, e) {
   const R = e.revenue; if (P.treasury < R * 5) return; const regs = owned(S.player);
-  for (const k of ['afb', 'nav']) for (const { i, f } of readyFacs(S.player, k, regs)) { if (unitWhy(P, f)) continue; if (f.u.length < facSlots(f)) buyUnit(P, i, f); else { const j = f.u.findIndex(u => u.lv < 4); if (j >= 0 && P.treasury > R * 8) upUnit(P, i, f, j); } }
+  for (const k of ['afb', 'nav', 'lnd']) for (const { i, f } of readyFacs(S.player, k, regs)) { const vk = FAC_VEH[k]; const c = Math.min(vehRoom(f), Math.floor(P.treasury * 0.15 / Math.max(1, vehCost(P, vk, 1)))); if (c > 0) buyVeh(P, i, f, c); }
   if (!natFacs(S.player, 'afb', regs).length && !facWhy(P, P.cap, 'afb')) buildFac(P, P.cap, 'afb');
 };
 
@@ -127,10 +127,10 @@ globalThis.POLICIES.expert = function () {
   for (const id of warsOf(S.player)) if ((P.ww || 0) > 8 && (S.dipCd['p' + id] || 0) <= S.month && !truce(S.player, id)) { makePeace(id, 'white'); st.peace++; }
 
   e = econ(P);
+  if ((P.ammo || 0) < 2 && P.treasury > R * 2) buyAmmo(P);
   if (cx) {
     if (wbOk(P) && P.edu >= 1 && P.wel >= 0.9 && e.net > 0) takeWB(P);
     if (P.debt > 0 && P.treasury > R * 10) repayBonds(P, Math.min(P.debt, P.treasury - R * 8));
-    if ((P.ammo || 0) < 2 && P.treasury > R * 2) buyAmmo(P);
     if (P.treasury > R * 5 && e.net > 0) { let best = null;
       for (const i of regs.slice(0, 25)) for (const k in PROJ) { if (projCanBuild(P, i, k)) continue; const pb = pjPayback(P, i, k, e); if (pb > 0 && pb < 60 && (!best || pb < best.pb)) best = { i, k, pb }; }
       if (best && projCost(P, best.i, best.k, e) < P.treasury * 0.4) { buildProj(P, best.i, best.k, e); st.proj++; } }

@@ -1,8 +1,8 @@
 function tech(n){return 0.5+S.reg[n.cap].dev*(REG[n.cap].warrior?1.15:1)+techBonus(n);}
 function morale(n){return 0.5+n.ap.a/200+(REG[n.cap].warrior?0.15:0);}
-function eqMul(n,kind){let m=1;for(const k in n.eq)if(EQ[k])m+=n.eq[k]*EQ[k][kind];return m+(S&&S.reg?airMul(n,kind):0);}
+function eqMul(n,kind,mode){let m=1;for(const k in n.eq)if(EQ[k])m+=n.eq[k]*EQ[k][kind];if(!S||!S.reg)return m;return m+airMul(n,kind)+(mode==='sea'||mode==='air'?0:tankMul(n,kind));}
 function eliteFrac(n){return n.army>0?Math.min(1,(n.elite||0)/n.army):0;}
-function attackPower(n,troops){return troops*(1+0.5*eliteFrac(n))*tech(n)*morale(n)*eqMul(n,'att')*ammoMul(n);}
+function attackPower(n,troops,mode){return troops*(1+0.5*eliteFrac(n))*tech(n)*morale(n)*eqMul(n,'att',mode)*ammoMul(n);}
 function natCover(n,kind){let v=0;for(const i of owned(n.id)){const s=S.reg[i];if(!s.pj)continue;for(const k in s.pj){const ef=PROJ[k].e[kind];if(ef)v+=ef*projRamp(s,k)*(PROJ[k].nat?1:popShare(n,i));}}return v;}
 function aiCommit(A){return Math.max(0,A.army-garrisonNeed(A.id))*(S&&S.opt?DIFFS[S.opt.diff].cm:0.6);}
 function homeArmy(n){return Math.max(0,n.army-(n.id===S.player?S.away:0));}
@@ -43,19 +43,21 @@ function attack(aid,regId,committed,naval,noLoot,opt){
   A.treasury-=campaign;
   let aLoss=0,dLoss,loot=0;const lootR=zeroRes();
   routes.forEach((r,k)=>{const qq=evs[k].q;
-    aLoss+=r.troops*(win?Math.min(0.6,0.03+0.12/qq):Math.min(0.75,0.22+0.15/qq))*(r.mode==='sea'?1.15:r.mode==='both'?1.06:r.mode==='air'?1.2:1);});
+    r.loss=Math.round(r.troops*(win?Math.min(0.6,0.03+0.12/qq):Math.min(0.75,0.22+0.15/qq))*(r.mode==='sea'?1.15:r.mode==='both'?1.06:r.mode==='air'?1.2:1));aLoss+=r.loss;});
   dLoss=win?local*0.65:local*0.25*Math.min(1,q);
   if(cgOn)dLoss*=routes.every(r=>r.mode==='sea')?0.5:0.75;
   const eA=eliteFrac(A),eD=eliteFrac(D);
-  if(CX()){A.ammo=Math.max(0,(A.ammo===undefined?4:A.ammo)-(0.35+0.9*committed/Math.max(1,A.army)));
-  D.ammo=Math.max(0,(D.ammo===undefined?4:D.ammo)-(0.25+0.5*local/Math.max(1,D.army)));}
+  A.ammo=Math.max(0,(A.ammo===undefined?4:A.ammo)-(0.35+0.9*committed/Math.max(1,A.army)));
+  D.ammo=Math.max(0,(D.ammo===undefined?4:D.ammo)-(0.25+0.5*local/Math.max(1,D.army)));
   if(sea){if(!win&&RND()<0.4)sinkShip(aid);if(win&&RND()<0.3)sinkShip(did);}
   for(const h of helpers){const H=nat(h.id);const hl=h.tr*(win?Math.min(0.6,0.03+0.12/q):Math.min(0.75,0.22+0.15/q));H.army=Math.max(0,Math.round(H.army-hl));H.elite=Math.min(H.elite||0,H.army);setWar(h.id,did,12);}
-  A.army=Math.max(0,Math.round(A.army-aLoss));A.elite=Math.min(A.army,Math.max(0,Math.round((A.elite||0)-aLoss*eA*0.7)));
+  if(A.crew)for(const r of routes)if(r.mode==='air'&&r.troops>0){const pool=Math.max(1,crewOf(A,'jet'));loseVeh(aid,'jet',Math.round(vehOp(aid,'jet')*Math.min(1,r.troops/pool)*r.loss/r.troops*0.25));}
+  A.army=Math.max(0,Math.round(A.army-aLoss));if(A.crew){for(const r of routes){if(r.mode==='sea')A.crew.war=Math.max(0,(A.crew.war||0)-r.loss);if(r.mode==='air')A.crew.jet=Math.max(0,(A.crew.jet||0)-r.loss);}crewFix(A);}
+  A.elite=Math.min(A.army,Math.max(0,Math.round((A.elite||0)-aLoss*eA*0.7)));
   D.army=Math.max(0,Math.round(D.army-dLoss));D.elite=Math.min(D.army,Math.max(0,Math.round((D.elite||0)-dLoss*eD*0.7)));
   A.ww+=4;D.ww+=2;setWar(aid,did,12);S.hit[did]=S.month;S.battlesThisMonth++;
   if(s.dep)s.dep=Math.max(0,Math.round(s.dep-dLoss));
-  const info={routes:routes.map((r,k)=>({mode:r.mode,troops:r.troops,p:evs[k].p})),naval:sea,both:routes.length>1,cg:cgOn};
+  const info={routes:routes.map((r,k)=>({mode:r.mode,troops:r.troops,p:evs[k].p,loss:r.loss})),naval:sea,both:routes.length>1,cg:cgOn};
   if(win&&col){A.vict+=6;colonize(did);return {win,p,aLoss,dLoss,loot:0,lootR,campaign,elim:false,did,committed,survivors:committed-aLoss,...info,col:true};}
   if(win){
     let dpop=0;for(const i of owned(did))dpop+=S.reg[i].pop;
@@ -84,29 +86,61 @@ function cgCost(n){return Math.max(1,econ(n).revenue*1.5);}
 function buyCG(n){const c=cgCost(n);n.treasury-=c;n.cg=1;return c;}
 function landP(regId,troops){const P=nat(S.player);return winProb(attackPower(P,troops),localDefense(regId).def);}
 
-function availableTroops(exReg,exMode){const P=nat(S.player);let used=0;for(const o of S.orders)if(!(o.reg===exReg&&ordMode(o)===exMode))used+=o.troops;return Math.max(0,Math.floor(P.army-S.tired-used-garrisonNeed(S.player)-depSum(S.player)-trainCount(P)));}
+// kara yedegi: anayurtta bekleyen, hicbir yere atanmamis askerler
+function availableTroops(exReg,exMode){const P=nat(S.player);let used=0;for(const o of S.orders)if(ordMode(o)==='land'&&!(o.reg===exReg&&exMode==='land'))used+=o.troops;
+  return Math.max(0,Math.floor(P.army-S.tired-used-garrisonNeed(S.player)-depSum(S.player)-trainCount(P)-crewSum(P)));}
 function orderRegs(){return [...new Set(S.orders.map(o=>o.reg))];}
 function regOrders(regId){return S.orders.filter(o=>o.reg===regId);}
+// anayurt: asil topraklar ve entegre edilmis bolgeler. digerleri fethedilmis, oradan ancak oraya konan askerle saldirilir
+function isCore(i){const s=S.reg[i];return s.o===S.player&&(s.home===S.player||s.occ===2);}
+function bordersHome(regId){return owned(S.player).some(k=>isCore(k)&&REG[k].nb.includes(regId));}
+function stagingRegs(regId){return owned(S.player).filter(k=>!isCore(k)&&REG[k].nb.includes(regId)).sort((a,b)=>(S.reg[b].dep||0)-(S.reg[a].dep||0));}
+function landAvail(regId){const cur=S.orders.find(o=>o.reg===regId&&ordMode(o)==='land');const regs=stagingRegs(regId);
+  const res=bordersHome(regId)?availableTroops(regId,'land')-(cur&&cur.from?(cur.troops-(cur.from[-1]||0)):0):0;
+  let st=0;const by={};for(const k of regs){const v=(S.reg[k].dep||0)+(cur&&cur.from&&cur.from[k]||0);by[k]=v;st+=v;}
+  return {res:Math.max(0,res),stage:st,by,regs,total:Math.max(0,res)+st};}
+function poolAvail(regId,k){const P=nat(S.player),m=k==='war'?'sea':'air';let used=0;for(const o of S.orders)if(ordMode(o)===m&&o.reg!==regId)used+=o.troops;return Math.max(0,crewOf(P,k)-used);}
+function routeAvail(regId,mode){return mode==='land'?landAvail(regId).total:mode==='sea'?poolAvail(regId,'war'):mode==='air'?poolAvail(regId,'jet'):0;}
 function orderRoutes(regId){return [...(isLandAdj(regId)?['land']:[]),...(canReachBySea(S.player,regId)?['sea']:[]),...(canReachByAir(S.player,regId)?['air']:[])];}
+function routeIssues(regId){const o=[];if(!isLandAdj(regId))o.push({m:'land',w:'rw_land'});
+  const sw=seaWhy(S.player,regId);if(sw&&sw!=='sw_land')o.push({m:'sea',w:sw});const aw=airWhy(S.player,regId);if(aw)o.push({m:'air',w:aw});return o;}
 function canOrder(regId){
   if(S.reg[regId].o===S.player)return 'co_mine';
   if(sameBloc(S.reg[regId].o,S.player))return 'co_ally';
   const has=S.orders.some(o=>o.reg===regId);
   if(!has&&orderRegs().length>=3)return 'co_max3';
   if(nat(S.reg[regId].o).colony===S.player)return 'co_col';
-  if(!orderRoutes(regId).length)return REG[regId].coast?'co_sea':'co_nb';
-  if(!has&&availableTroops()<1)return 'co_none';
+  const rs=orderRoutes(regId);if(!rs.length)return REG[regId].coast?'co_sea':'co_nb';
+  if(!has&&!rs.some(m=>routeAvail(regId,m)>=1))return rs.length===1&&rs[0]==='land'&&!bordersHome(regId)?'co_stage':'co_none';
   return null;
 }
 function isLandAdj(regId){return owned(S.player).some(k=>REG[k].nb.includes(regId));}
-function addOrder(regId,troops,loot,mode,col){mode=mode||orderRoutes(regId)[0]||'land';
-  S.orders=S.orders.filter(o=>!(o.reg===regId&&ordMode(o)===mode));
-  let tr=Math.min(Math.floor(troops),availableTroops());if(mode==='air')tr=Math.min(tr,airLift(S.player));
-  if(tr<1)return;
-  const lt=loot!==false&&!col;
-  for(const o of S.orders)if(o.reg===regId){o.loot=lt;o.col=!!col;}
-  S.orders.push({reg:regId,troops:tr,m:mode,naval:mode==='sea'||mode==='both',both:mode==='both',loot:lt,col:!!col});}
-function cancelOrder(regId,mode){S.orders=S.orders.filter(o=>!(o.reg===regId&&(!mode||ordMode(o)===mode)));}
+function addOrder(regId,troops,loot,mode,goal){mode=mode||orderRoutes(regId)[0]||'land';if(goal===true)goal='col';goal=goal||'conq';
+  cancelOrder(regId,mode);
+  const tr=Math.min(Math.floor(troops),routeAvail(regId,mode));if(tr<1)return;
+  const lt=loot!==false&&goal==='conq';
+  for(const o of S.orders)if(o.reg===regId){o.loot=lt;o.col=goal==='col';o.sat=goal==='sat';}
+  const o={reg:regId,troops:tr,m:mode,naval:mode==='sea',both:false,loot:lt,col:goal==='col',sat:goal==='sat'};
+  if(mode==='land'){const la=landAvail(regId);let rest=tr;o.from={};
+    for(const k of la.regs){if(rest<1)break;const d=S.reg[k].dep||0,take=Math.min(rest,d);if(take>0){S.reg[k].dep=d-take;o.from[k]=take;rest-=take;}}
+    if(rest>0)o.from[-1]=rest;}
+  S.orders.push(o);}
+function orderBack(o){if(!o.from)return;for(const k in o.from){const i=+k;if(i>=0&&S.reg[i]&&S.reg[i].o===S.player)S.reg[i].dep=(S.reg[i].dep||0)+o.from[k];}}
+function cancelOrder(regId,mode){S.orders=S.orders.filter(o=>{const hit=o.reg===regId&&(!mode||ordMode(o)===mode);if(hit)orderBack(o);return !hit;});}
+function orderGoal(regId){const o=S.orders.find(x=>x.reg===regId);return !o?null:o.col?'col':o.sat?'sat':'conq';}
+function canSatGoal(regId){const s=S.reg[regId];return s.home===s.o&&s.home!==S.player&&nat(s.o).colony!==S.player;}
+// fetihten sonra bolgede kalacak asker: varsayilan, oyuncu rapordan sonra degistirebilir
+function garrDefault(reg,surv){return Math.max(0,Math.min(surv,depCap(reg),Math.max(Math.round(garrNeedReg(reg,S.player)*1.5),Math.round(surv*0.35))));}
+function garrAdjust(q,v){const s=S.reg[q.reg],P=nat(S.player);if(s.o!==S.player)return q.keep;
+  v=Math.round(clamp(v,0,Math.min(q.max,depCap(q.reg))));let d=v-q.keep;
+  if(d>0){
+    for(const k of Object.keys(q.back)){if(d<1)break;const i=+k;let tk=Math.min(d,q.back[k]);if(i>=0){const r=S.reg[i];if(r.o!==S.player)continue;tk=Math.min(tk,r.dep||0);r.dep=(r.dep||0)-tk;}q.back[k]-=tk;d-=tk;}
+    for(const m of ['war','jet']){if(d<1)break;const tk=Math.min(d,q[m]||0,crewOf(P,m));if(tk>0){P.crew[m]-=tk;q[m]-=tk;d-=tk;}}
+    v-=Math.max(0,d);
+  }else if(d<0){let r=-d;const ks=Object.keys(q.from);const tot=ks.reduce((a,k)=>a+q.from[k],0)||1;
+    ks.forEach((k,j)=>{const part=j===ks.length-1?r:Math.min(r,Math.round(-d*q.from[k]/tot));r-=part;q.back[k]=(q.back[k]||0)+part;
+      const i=+k;if(i>=0&&S.reg[i].o===S.player)S.reg[i].dep=(S.reg[i].dep||0)+part;});}
+  s.dep=Math.max(0,(s.dep||0)+(v-q.keep));q.keep=v;return v;}
 function orderEstimate(regId,troops,mode){if(mode===undefined)mode=isLandAdj(regId)?'land':'sea';else if(mode===true)mode='sea';else if(mode===false)mode='land';return attackEval(S.player,regId,troops,mode).p;}
 // bolgedeki butun yollar birlikte: 1 - (kaybetme ihtimallerinin carpimi)
 function comboEstimate(regId,mode,troops){

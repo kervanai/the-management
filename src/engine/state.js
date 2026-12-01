@@ -27,7 +27,7 @@ function newGame(playerId,opt){
   FORT_RATIO=opt.mode==='real'?2.6:1.6;
   RND=rng(opt.size*131+opt.diff*17+(opt.mode==='real'?911:5));
   const cores=pickCores(opt.size),own=assignOwners([...cores]);
-  S={v:4,fac42:true,pwr42:true,opt,month:0,player:playerId,px:{gold:1,silver:1,diamond:1,copper:1,food:1,oil:1},pxHist:{gold:[1],silver:[1],diamond:[1],copper:[1],food:[1],oil:[1]},
+  S={v:4,fac42:true,pwr42:true,veh47:true,opt,month:0,player:playerId,px:{gold:1,silver:1,diamond:1,copper:1,food:1,oil:1},pxHist:{gold:[1],silver:[1],diamond:[1],copper:[1],food:[1],oil:[1]},
      log:[],over:null,orders:[],tired:0,away:0,nextElection:48,nextConf:0,mods:[],cool:{},plans:[],tut:true,unread:0,
      blocs:[],op:{},war:{},dipCd:{},aidCd:{},hit:{},battlesThisMonth:0,
      wrate:0.035+DIFFS[opt.diff].wr,truce:{},ta:{},emb:{},peace:[],prom:null,dir:{coal:-99,aid:{}},glob:{rec:-1},blk:{},gt:0,trib:{},
@@ -49,6 +49,7 @@ function newGame(playerId,opt){
   seedFacilities();
   for(const n of S.nat)if(n.alive){const e=econ(n);n._rev=e.revenue;n._base=e.base;n._X=tradeBase(e.X,e.base);}
   calibrate();
+  seedTanks();
   seedBlocs();
   for(const n of S.nat){if(!n.alive)continue;if(!owned(n.id).some(i=>REG[i].coast))continue;const dev=S.reg[n.cap].dev;if(RND()<(dev>=0.8?0.5:0.2))n.cg=1;}
   for(const n of S.nat){if(!n.alive)continue;const e=econ(n);n.food=n.fres*e.food.cons;n._rev=e.revenue;n._base=e.base;n._X=tradeBase(e.X,e.base);n.rs=ratingScore(n,e);}
@@ -58,6 +59,7 @@ function newGame(playerId,opt){
   {const n=nat(playerId);if(n){const e=econ(n);n._rev=e.revenue;n._base=e.base;n._X=tradeBase(e.X,e.base);n.rs=ratingScore(n,e);}}
   seedPxHist();
   const P=nat(playerId);P.treasury*=DIFFS[opt.diff].cash;
+  crewInit(P);
   addLog('L_start',{n:playerId,d:S.nextElection},'good','me');
   ledOpen();
   S.unread=0;RND=Math.random;

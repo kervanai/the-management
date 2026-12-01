@@ -2,19 +2,21 @@ function endMonth(){
   if(S.over)return null;
   const P=nat(S.player);
   const rep={month:S.month,battles:[],defenses:[],intel:[],aid:[],start:{treasury:P.treasury,ap:{...P.ap},regs:owned(S.player).length,army:P.army},log0:S.log.length?S.log[0]:null};
-  S.battlesThisMonth=0;
+  S.battlesThisMonth=0;S.garrQ=[];
   let away=0;
   const byReg=new Map();for(const o of S.orders){if(!byReg.has(o.reg))byReg.set(o.reg,[]);byReg.get(o.reg).push(o);}
-  const routeOK=(md,reg)=>md==='land'?isLandAdj(reg):md==='sea'?canReachBySea(S.player,reg):md==='air'?canReachByAir(S.player,reg):isLandAdj(reg)&&canReachBySea(S.player,reg);
+  const routeOK=(md,reg)=>md==='land'?isLandAdj(reg):md==='sea'?canReachBySea(S.player,reg):md==='air'?canReachByAir(S.player,reg):false;
   for(const [reg,os] of byReg){
     const s=S.reg[reg];
     if(s.o===S.player||sameBloc(s.o,S.player))continue;
-    const valid=os.filter(o=>routeOK(ordMode(o),reg));if(!valid.length)continue;
+    const valid=os.filter(o=>routeOK(ordMode(o),reg));for(const x of os)if(!valid.includes(x))orderBack(x);if(!valid.length)continue;
     const o=valid[0];
-    if(o.col&&!canColonize(s.o))continue;
+    if(o.col&&!canColonize(s.o)){valid.forEach(orderBack);continue;}
+    const sat=!!o.sat&&canSatGoal(reg),home=s.home;
     let left=P.army;
-    const routes=valid.map(x=>{const tr=Math.min(x.troops,left,x.m==='air'?airLift(S.player):Infinity);left-=tr;return {mode:ordMode(x),troops:tr};}).filter(r=>r.troops>=1);
-    const troops=routes.reduce((a,r)=>a+r.troops,0);if(troops<1)continue;
+    const ord=['land','sea','air'];valid.sort((a,b)=>ord.indexOf(ordMode(a))-ord.indexOf(ordMode(b)));
+    const routes=valid.map(x=>{const tr=Math.min(x.troops,left);left-=tr;return {mode:ordMode(x),troops:tr};}).filter(r=>r.troops>=1);
+    const troops=routes.reduce((a,r)=>a+r.troops,0);if(troops<1){valid.forEach(orderBack);continue;}
     const frac=troops/Math.max(1,P.army);
     const did=s.o,D=nat(did);
     if(truce(S.player,did)){delete S.truce[warKey(S.player,did)];P.truceBrk=S.month;for(const m of S.nat)if(m.alive&&m.id!==S.player)S.op[m.id]=(S.op[m.id]||0)-10;
@@ -22,11 +24,13 @@ function endMonth(){
     if(D.bloc>=0&&blocType(D.bloc)==='def'){for(const m of blocMembers(D.bloc))if(m!==did&&m!==S.player){setWar(S.player,m,12);}if(!rep.pact)rep.pact=[];if(!rep.pact.includes(D.bloc)){rep.pact.push(D.bloc);addLog('L_defPact',{b:D.bloc},'bad','dip');}}
     grudge(did);
     if(o.loot===false)S.op[did]=(S.op[did]||0)+20;
-    const res=attack(S.player,reg,troops,false,o.loot===false||o.col,{routes,col:o.col});
+    const res=attack(S.player,reg,troops,false,o.loot===false||o.col||sat,{routes,col:o.col});
     P.ap.a=Math.max(0,P.ap.a-frac*5);
     away+=Math.max(0,res.survivors);
+    afterBattle(reg,valid,res,sat,home);
     rep.battles.push({reg,enemy:did,...res});
     if(res.win&&res.col)addLog('L_colony',{n:did},'warn','me');
+    else if(res.win&&res.sat)addLog('L_satNew',{n:home},'good','dip');
     else if(res.win){addLog('L_conquer',{r:reg,n:did,m:res.loot},'good','me');if(res.elim)addLog('L_elim',{n:did},'good','me');}
     else addLog('L_defeat',{r:reg,x:res.aLoss},'bad','me');
   }
@@ -35,7 +39,7 @@ function endMonth(){
   S.orders=[];S.away=away;
   S.month++;
   nextMonthCore(rep);
-  S.tired=Math.round(away*0.5);S.away=0;
+  S.tired=Math.round(away*0.5);S.away=0;crewFix(P);
   rep.end={treasury:P.treasury,ap:{...P.ap},regs:owned(S.player).length,army:P.army};
   rep.news=[];for(const l of S.log){if(l===rep.log0)break;rep.news.push(l);}
   ledClose();ledOpen();P.cbr0=cbr(P);
@@ -121,4 +125,19 @@ function rebel(i){
   const O=nat(old);O.army=Math.round(O.army*(1-Math.min(0.3,s.pop/Math.max(1,econ(O).pop)*0.8)));O.elite=Math.min(O.elite||0,O.army);
   if(old===S.player)addLog('L_rebelMe',{r:i,n:N.id},'bad','me');
   else addLog('L_rebel',{r:i,n:old},'','war');
+}
+// sefer donusu: sag kalanlarin bir kismi fethedilen bolgede kalir, gerisi ciktiklari yere doner
+function afterBattle(reg,valid,res,sat,home){
+  const P=nat(S.player),rs=res.routes||[],sv=m=>{const r=rs.find(x=>x.mode===m);return r?Math.max(0,r.troops-(r.loss||0)):0;};
+  const lo=valid.find(x=>ordMode(x)==='land'),from=lo&&lo.from?lo.from:{'-1':sv('land')},land=sv('land'),sea=sv('sea'),air=sv('air');
+  let keep=0;
+  if(res.win&&sat){makeSatellite(S.player,home);res.sat=true;}
+  else if(res.win&&!res.col&&S.reg[reg].o===S.player)keep=garrDefault(reg,land+sea+air);
+  const k1=Math.min(keep,land),k2=Math.min(keep-k1,sea,crewOf(P,'war')),k3=Math.max(0,Math.min(keep-k1-k2,air,crewOf(P,'jet')));keep=k1+k2+k3;
+  if(P.crew){P.crew.war-=k2;P.crew.jet-=k3;}
+  const tot=Object.values(from).reduce((a,v)=>a+v,0)||1,back={};let left=land-k1;const ks=Object.keys(from);
+  ks.forEach((k,j)=>{const part=j===ks.length-1?left:Math.min(left,Math.round((land-k1)*from[k]/tot));left-=part;back[k]=part;
+    const i=+k;if(i>=0&&S.reg[i]&&S.reg[i].o===S.player)S.reg[i].dep=(S.reg[i].dep||0)+part;});
+  if(keep>0){S.reg[reg].dep=(S.reg[reg].dep||0)+keep;S.garrQ.push({reg,keep,max:land+sea+air,from:{...from},back,war:sea-k2,jet:air-k3});}
+  res.keep=keep;
 }

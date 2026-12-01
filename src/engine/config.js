@@ -15,7 +15,6 @@ const DIFFS=[
 ];
 const EQ={
  inf:{i:'🔫',att:.05,def:.05,mul:.5},
- tank:{i:'🛡️',att:.09,def:.04,mul:.9},
  ad:{i:'📡',att:0,def:.11,mul:.9},
  mis:{i:'🚀',att:.11,def:.03,mul:1.1},
 };

@@ -9,7 +9,7 @@ function aiEconomy(n,e){
     const fear=border&&!sameBloc(n.id,S.player)&&playerPower()>attackPower(n,n.army)?1.6:1;
     const tgt=(0.003+n.aggr*0.009)*fear;
     if(n.army<e.pop*tgt){const c=e.pop*0.0006*fear;n.treasury-=c*soldierUnitCost(n);n.army+=Math.round(c);}
-    if(RND()<D.eq*fear*pers(n).arm){const ks=Object.keys(EQ);const k=ks[Math.floor(RND()*ks.length)];if(n.eq[k]<EQ_MAX)buyEq(n,k);}
+    if(RND()<D.eq*fear*pers(n).arm){const ks=[...Object.keys(EQ),'tank'];const k=ks[Math.floor(RND()*ks.length)];if(k==='tank')aiTanks(n,0.09);else if(n.eq[k]<EQ_MAX)buyEq(n,k);}
     if(RND()<D.eq*0.5&&n.army>(n.elite||0)*1.5)modernize(n);
     if(RND()<0.12*pers(n).inv){const ks=['agri','tour','exp'];const k=ks[Math.floor(RND()*3)];if(n.inv[k]<INV_MAX)invest(n,k);}
     if(!n.cg&&RND()<D.eq*0.3&&owned(n.id).some(i=>REG[i].coast&&(REG[i].nb.some(j=>S.reg[j].o===S.player)||navBases(S.player).length>0)))buyCG(n);
@@ -73,7 +73,7 @@ function aiWars(rep){
       const g=Math.max(0,-(S.op[A.id]||0));
       if(RND()>D.pRate*0.25*(0.5+A.aggr)*(1+pShare*4)*(1+g/25)*pers(A).war*(1+0.25*colPenalty()))continue;
       let best=null;
-      for(const tt of coastP){const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def)*navalMult(A.id,tt);if(p>=D.pThr-g/500&&(!best||p>best.p))best={tt,p};}
+      for(const tt of coastP){if(!canReachBySea(A.id,tt))continue;const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def)*navalMult(A.id,tt);if(p>=D.pThr-g/500&&(!best||p>best.p))best={tt,p};}
       if(best){const hid=RND()>D.spy;S.plans.push({a:A.id,reg:best.tt,naval:true,hid});warPrep(A);if(!hid){addLog('L_intelSea',{n:A.id,r:best.tt},'bad','me');rep&&rep.intel.push({a:A.id,reg:best.tt,naval:true});}}
     }
   }
@@ -102,7 +102,7 @@ function warPrep(A){
   const D=DIFFS[S.opt.diff];if(!D.prep)return;const e=econ(A);
   const add=Math.round(Math.min(A.army*D.prep,Math.max(0,e.workAge*0.5-A.army)));
   if(add>0&&A.treasury>soldierUnitCost(A)*add){A.treasury-=soldierUnitCost(A)*add;A.army+=add;}
-  if(CX()&&(A.ammo||0)<3&&A.treasury>0)buyAmmo(A);
+  if((A.ammo||0)<3&&A.treasury>0)buyAmmo(A);
   aiBases(A,econ(A),true);
 }
 function warHelpers(aid,regId){

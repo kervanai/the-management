@@ -5,6 +5,7 @@ function whyTxt(w){return w?t(w):'';}
 function facRows(k){
   const P=P_(),list=natFacs(S.player,k),uk=FAC_UNIT[k],seen={};
   return list.map(({i,f})=>{const fidx=seen[i]=(seen[i]===undefined?0:seen[i]+1);
+    const vk=FAC_VEH[k];if(vk)return vehRowHTML(P,i,f,k,fidx);
     const upW=facUpWhy(P,f),unW=unitWhy(P,f),full=uk&&f.u.length>=facSlots(f);
     const units=uk&&uk!=='ship'?`<div class="uchips">${f.u.map((u,j)=>`<button class="uchip" data-uup="${i}:${k}:${fidx}:${j}" ${unW||u.lv>=UNIT_MAXLV?'disabled':''} aria-label="${t('u_'+uk)} ${u.lv}">${UNIT[uk].i}<b>${u.lv}</b></button>`).join('')}</div>`:'';
     const cap=PWR[k]?`⚡ +${pct(plantOut(i,f)||PWR[k].o*f.lv*PWR[k].mul(i))}`:k==='lnd'?`🪖 ${fmt(LND_CAP[f.lv]*lndBaseCap(P))}`:uk?`${UNIT[uk].i} ${f.u.length}/${facSlots(f)}`:'';
@@ -15,6 +16,15 @@ function facRows(k){
        ${uk?`<button class="btn small gold" data-ubuy="${i}:${fidx}:${k}" ${unW||full?'disabled':''}>+ ${UNIT[uk].i} ${t('u_'+uk)}<small>${full?t('fq_full'):unW?whyTxt(unW):fmt(unitCost(P,uk))}</small></button>`:''}
       </div></div>`;}).join('');
 }
+const VEH_Q={tank:[10,50],war:[1,5],jet:[5,20]};
+function vehRowHTML(P,i,f,k,fidx){const vk=FAC_VEH[k],V=VEH[vk],upW=facUpWhy(P,f),room=vehRoom(f),cap=vehCap(f);
+  const qs=[...VEH_Q[vk].filter(q=>q<room),room].filter((q,j,a)=>q>0&&a.indexOf(q)===j);
+  return `<div class="frm"><div class="tx"><b>${facName(i,f,fidx+1)}</b><small>${lvPips(f.lv)} ${V.i} ${fmtN(f.n||0)}/${fmtN(cap)}${k==='lnd'?` · 🪖 ${fmt(LND_CAP[f.lv]*lndBaseCap(P))}`:''} ${facState(f)}</small>
+    <small class="mute">${facReady(f)?t('vehMonth',{x:''+fmtN(Math.max(0,vehMonthCap(f)-vehBought(f)))}):''}${k==='nav'?' · '+t('rangeKm',{x:''+fmtN(SEA_KM[f.lv])}):k==='afb'?' · '+t('rangeKm',{x:''+fmtN(AIR_KM[f.lv])}):''}</small></div>
+    <div class="btns tight">
+     <button class="btn small" data-fup="${i}:${fidx}:${k}" ${upW?'disabled':''}>⬆ ${f.lv>=FAC_MAXLV?t('max'):t('lvTo',{x:f.lv+1})}<small>${upW?whyTxt(upW):fmt(facUpCost(P,f))}</small></button>
+     ${qs.length?qs.map(q=>`<button class="btn small gold" data-vbuy="${i}:${fidx}:${k}:${q}">+${fmtN(q)} ${V.i}<small>${fmt(vehCost(P,vk,q))}</small></button>`).join(''):`<button class="btn small" disabled>${V.i}<small>${(f.n||0)>=cap?t('fq_full'):!facReady(f)?t('fq_build'):t('vehMonthFull')}</small></button>`}
+    </div></div>`;}
 function newFacRow(k){
   const P=P_(),regs=owned(S.player).filter(i=>!facWhy(P,i,k)||facWhy(P,i,k)==='fq_month').filter(i=>(k!=='port'&&k!=='nav')||REG[i].coast).filter(i=>facCount(i,k)<facMax(i,k));
   const used=catUsed(P,k);
@@ -73,6 +83,9 @@ function bindFacButtons(){
     act(t('ubuyTitle',{v:t('u_'+uk)}),[[t('pjC1',{m:c}),false],[t('ubuyC_'+uk),true],[t('unitRule'),null]],()=>{buyUnit(P,+i,f);toast(t('ubuyDone',{v:t('u_'+uk)}),'good');refresh();});});
   document.querySelectorAll('[data-uup]').forEach(b=>b.onclick=()=>{const [i,k,idx,j]=b.dataset.uup.split(':');const f=facAt(+i,k,+idx);if(!f)return;const uk=FAC_UNIT[k],u=f.u[+j],c=unitUpCost(P,uk,u);
     act(t('uupTitle',{v:t('u_'+uk),x:u.lv+1}),[[t('pjC1',{m:c}),false],[t('uupC_'+uk),true],[t('unitRule'),null]],()=>{upUnit(P,+i,f,+j);toast(t('uupDone',{v:t('u_'+uk)}),'good');refresh();});});
+  document.querySelectorAll('[data-vbuy]').forEach(b=>b.onclick=()=>{const [i,idx,k,q]=b.dataset.vbuy.split(':');const f=facAt(+i,k,+idx);if(!f)return;const vk=FAC_VEH[k],c=+q,cost=vehCost(P,vk,c);
+    act(t('vbuyTitle',{x:''+fmtN(c),v:t('vehN_'+vk)}),[[t('pjC1',{m:cost}),false],[t('vbuyC_'+vk),true],...(VEH[vk].crew?[[t('vbuyCrew',{x:''+fmtN(c*VEH[vk].crew)}),null]]:[]),[t('vbuyUk',{m:revOf(P)*VEH[vk].uk*c}),false]],
+      ()=>{buyVeh(P,+i,f,c);toast(t('vbuyDone',{x:''+fmtN(c),v:t('vehN_'+vk)}),'good');refresh();});});
   document.querySelectorAll('[data-fnew]').forEach(b=>b.onclick=()=>{const k=b.dataset.fnew,sel=$('#nf_'+k);if(!sel)return;const i=+sel.value,c=facCost(P,k);
     act(t('fnewTitle',{v:t('fac_'+k),r:i}),[[t('pjC1',{m:c}),false],[t('pjMonths',{x:FAC[k].b}),null],[t('fnewC_'+k),true],[t('catRule'),null]],()=>{buildFac(P,i,k);toast(t('fnewDone',{v:t('fac_'+k),r:i}),'good');refresh();});});
 }

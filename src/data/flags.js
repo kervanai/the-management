@@ -41,6 +41,8 @@ const FLAGS={
  DE:'h #000 #dd0000 #ffce00',
  DJ:'h #6ab2e7 #12ad2b;t #fff 13;s #d7141a 4.6 10 1.9',
  DK:'r #c8102e 0 0 30 20;n #fff 11 2.6',
+ FO:'r #fff 0 0 30 20;n #0065bd 10.9 4.6;n #ef303e 10.9 2.3',
+ GL:'h #fff #c8102e;u #c8102e 11.7 10 6.7;d #fff 11.7 10 6.7',
  DO:'r #fff 0 0 30 20;r #002d62 0 0 13.4 8.4;r #ce1126 16.6 0 13.4 8.4;r #ce1126 0 11.6 13.4 8.4;r #002d62 16.6 11.6 13.4 8.4;c #1a7d3a 15 10 1',
  DZ:'v #006233 #fff;m #d21034 #fff 15.8 10 5 1.3 0 4.1;s #d21034 17.6 10 1.9 -90',
  EC:'h #ffdd00*2 #034ea2 #ed1c24;e #6c4a2a 15 9.6 1.9 2.4;c #ffdd00 15 8.6 .8',
@@ -184,7 +186,7 @@ const FLAGS={
  ZW:'h #006400 #ffd200 #d40000 #000 #d40000 #ffd200 #006400;p #000 0,0 11.6,10 0,20;p #fff 0,.8 10.6,10 0,19.2;s #d40000 3.8 10 2.3',
  EU:'r #003399 0 0 30 20;a #ffcc00 15 10 6 12 0 360 .75',
 };
-const FLAG_ALIAS={AI:'GB',BM:'GB',FK:'GB',GG:'GB',IM:'GB',JE:'GB',KY:'GB',MS:'GB',SH:'GB',TC:'GB',VG:'GB',AS:'US',GU:'US',MP:'US',PR:'US',VI:'US',FO:'DK',GL:'DK',NC:'FR'};
+const FLAG_ALIAS={AI:'GB',BM:'GB',FK:'GB',GG:'GB',IM:'GB',JE:'GB',KY:'GB',MS:'GB',SH:'GB',TC:'GB',VG:'GB',AS:'US',GU:'US',MP:'US',PR:'US',VI:'US',NC:'FR'};
 const FLAG_BG={NP:'#dc143c'};
 function starPts(cx,cy,R,rot){const r=R*0.382,o=[];for(let i=0;i<10;i++){const a=(rot||0)*Math.PI/180-Math.PI/2+i*Math.PI/5,q=i%2?r:R;o.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2));}return o.join(' ');}
 function crescentPts(cx,cy,R,ox,oy,r){const d=Math.hypot(ox,oy)||1e-6;const phi=Math.atan2(-oy,-ox);

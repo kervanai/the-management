@@ -17,7 +17,7 @@ function renderRegion(i){
    ${mine?`<div class="btns tight"><button class="btn small" id="rLogi">${t('goLogi')}</button><button class="btn small" id="rBases">${t('goBases')}</button></div>`:''}
    ${mine&&s.home!==s.o&&s.ctrl<0.45?`<div class="note neg">${t('rebelRisk')}</div>`:''}
    <div style="margin-top:6px">${traitChips(r)}</div></div>`;
-  if(mine&&CX()){html+=depCard(i)+occCard(i)+pjCard(i);}
+  if(mine){html+=depCard(i)+occCard(i)+(CX()?pjCard(i):'');}
   if(!mine){
     const op=Math.round(opinionOf(s.o)),wars=warsOf(s.o),ch=allianceChance(s.o),cd=(S.dipCd[s.o]||0)-S.month,gcd=(S.dipCd['g'+s.o]||0)-S.month,acd=(S.aidCd[s.o]||0)-S.month;
     html+=`<div class="card"><h3>🤝 ${t('diplo')} <span>${ally?t('allyAlready'):relLabel(op)}</span></h3>
@@ -36,9 +36,9 @@ function renderRegion(i){
      <button class="btn red" id="rMob" style="width:100%;margin-top:8px" ${s.mob>S.month?'disabled':''}>${s.mob>S.month?t('mobilized'):t('mobilize')+' · '+fmt(mobilizeCost(P))}</button>
      <div class="note">${t('threatTips')}</div></div>`;
   if(!mine&&!ally&&(orderRoutes(i).length||regOrders(i).length)){html+=orderCardHTML(i);
-  } else if(!mine&&!ally)html+=`<div class="note">${r.coast?t('co_sea'):t('notBorder')}</div>`;
+  } else if(!mine&&!ally)html+=`<div class="card"><h3>${t('orderCard')}</h3><div class="note" style="margin:0">${routeIssues(i).map(x=>ROUTE_IC[x.m]+' '+issueTxt(i,x)).join('<br>')}</div></div>`;
   openSheet(flagTxt(s.o)+regName(i),html);
-  if(mine){if(CX()){bindPj(()=>renderRegion(i));bindOcc(i);bindDep(i);}}else bindDip(s.o);
+  if(mine){if(CX())bindPj(()=>renderRegion(i));bindOcc(i);bindDep(i);}else bindDip(s.o);
   if($('#rMob'))$('#rMob').onclick=()=>mobilizeAsk(i);
   if($('#rLogi'))$('#rLogi').onclick=()=>{devSeg='logi';openTab('dev');};
   if($('#rBases'))$('#rBases').onclick=()=>{armySeg='us';openTab('army');};

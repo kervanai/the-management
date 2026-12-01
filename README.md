@@ -140,6 +140,6 @@ Ayarlar > Müzik açılınca sırayla, döngüde çalar. Tek dosyalık `The_Mana
 
 ## Sürüm
 
-v4.6.0. Değişiklikler: [CHANGELOG.md](CHANGELOG.md)
+v4.7.0. Değişiklikler: [CHANGELOG.md](CHANGELOG.md)
 
 Lisans henüz belirlenmedi.

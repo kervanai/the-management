@@ -1,5 +1,26 @@
 # Değişiklik günlüğü
 
+## v4.7.0
+
+**Savaş: kara, deniz ve hava kuvvetleri**
+- Tank, savaş gemisi ve savaş uçağı artık adetle tutuluyor. Tanklar kara üssünde, gemiler deniz üssünde, uçaklar hava üssünde durur; kapasiteyi üs seviyesi belirler (kara üssü 150 ile 1.300 tank, deniz üssü 30 ile 220 gemi, hava üssü 80 ile 480 uçak). Her üste ayda kapasitenin üçte biri kadar alım yapılabilir.
+- Tek bir aracın etkisi küçüldü, toplam etki hiçbir türde 2 katı geçmez. Tank: 200 askere 1 tank kara saldırısını 2 katına çıkarır (savunmaya +%40'a kadar), daha azı orantılı katkı verir. Eski "Tank filosu" donanımı kaldırıldı; eski kayıtlarda tank seviyesi kara üssündeki tanklara çevrilir.
+- Mürettebat: her gemiye 1.000, her uçağa 100 asker atanır (Ordu > Üsler). Bu askerler kara seferine katılmaz; deniz yolundan saldıranlar deniz kuvvetleri, hava yolundan saldıranlar hava kuvvetleridir. Mürettebatı eksik araç savaşa girmez. Her gemi deniz saldırısına 4.000, her uçak hava saldırısına 2.400 asker kadar ateş gücü katar.
+- Deniz yolu sadece aynı denizdeki kıyılara açılır (Hazar Denizi kapalı: Türkiye Azerbaycan'a denizden saldıramaz, deniz ticareti de yapamaz) ve deniz üssünün menzili 4.000 ile 8.000 km arası. Hava üssünün menzili 3.000 ile 5.500 km arası.
+- Emir kartı ulaşılamayan yolun sebebini yazar (üs yok, başka deniz, menzil dışı, mürettebat yok).
+
+**Garnizon ve aşamalı ilerleme**
+- Fethedilen bölgede kaç asker kalacağı ay raporundan sonra kaydırma çubuğuyla seçilir; kalanlar saldırının çıktığı yere döner. Pencere komşunun saldırı riskini canlı gösterir.
+- Sadece fethedilmiş topraklara komşu olan bir hedefe ancak o topraklarda konuşlu askerle kara yolundan saldırılır. Örnek: Gürcistan'a asker yığılır, Rusya'ya oradan saldırılır. Asker önce o bölgeden, gerekirse anayurt yedeğinden çıkar; emir iptal edilirse geri döner.
+- Sefer amacı: Fetih, Uydu (ülke kendi hükümetiyle kalır, haraç öder ve ittifakına girer) ve Sömürge. Şartı tutmayan seçenek gerekçesiyle kapalı görünür.
+
+**Fetih modunda savaş artık Detaylı moddaki gibi**
+- Konuşlanma, garnizon ihtiyacı, işgal yönetimi (özerklik, entegrasyon, uydu yapma), fethedilen topraktan vergi oranı, mühimmat ve diplomasiden uydu yapma Fetih modunda da açık.
+- 200 oyunluk karşılaştırmada yapay zekânın oyuncuyu yok etme ve toprak alma oranları eski sürümle aynı kaldı.
+
+**Diğer**
+- Faroe Adaları ve Grönland bayrakları düzeltildi (önceden Danimarka bayrağı görünüyordu).
+
 ## v4.6.0
 
 Mağaza sürümü için hazırlık.

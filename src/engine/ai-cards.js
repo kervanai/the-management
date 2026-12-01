@@ -1,9 +1,9 @@
 function aiCards(n,e){
-  if(!CX())return;
   const W=pers(n),R=e.revenue;
+  if((n.ammo||0)<2&&n.treasury>R*3&&RND()<0.5)buyAmmo(n);
+  if(!CX())return;
   if(n.treasury<0){const lim=bondLimit(n,e);if(lim>R)issueBonds(n,Math.min(lim*0.5,-n.treasury+R));else if(n.unpaid>=1&&imfOk(n))takeIMF(n);}
   else if(n.debt>0&&n.treasury>R*10)repayBonds(n,Math.min(n.debt,n.treasury-R*8));
-  if((n.ammo||0)<2&&n.treasury>R*3&&RND()<0.5)buyAmmo(n);
   if(n.treasury>R*(W.inv>1.5?8:12)&&RND()<0.07*W.inv){
     let best=null;const regs=owned(n.id);if(!regs.length)return;
     for(let tries=0;tries<6;tries++){const i=regs[Math.floor(RND()*regs.length)];const ks=Object.keys(PROJ);const k=ks[Math.floor(RND()*ks.length)];

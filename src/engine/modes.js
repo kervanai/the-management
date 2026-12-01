@@ -15,15 +15,15 @@ function cbrOn(n){return CX()&&n.id===S.player;}
 function cbrProd(n,v){if(!cbrOn(n))return 1;v=v===undefined?cbr(n):v;return clamp(1-(v-CBR_N)*0.8,0.88,1.03);}
 function cbrInfl(n,v){if(!cbrOn(n))return 0;v=v===undefined?cbr(n):v;return (CBR_N-v)*0.02;}
 function cbrAp(n,v){if(!cbrOn(n))return {w:0,s:0,r:0};v=v===undefined?cbr(n):v;const d=v-CBR_N;return {w:-d*70,s:-d*20,r:d*50};}
-function depOn(id){return CX()&&id===S.player;}
+function depOn(id){return !!S&&id===S.player;}
 function hasBase(i){return facLv(i,'lnd')>0;}
-function depCap(i){const s=S.reg[i];return Math.max(15000,Math.round(s.pop*0.003))+lndCapAt(i);}
+function depCap(i){const s=S.reg[i];return Math.max(40000,Math.round(s.pop*0.03))+lndCapAt(i);}
 function depSum(id){if(!depOn(id))return 0;let v=0;for(const i of owned(id))v+=S.reg[i].dep||0;return v;}
-function garrNeedReg(i,id){const s=S.reg[i];if(!CX()||s.home===id||s.occ===2)return 0;return s.pop*0.002*(s.occ===1?0.5:1);}
+function garrNeedReg(i,id){const s=S.reg[i];if(s.home===id||s.occ===2)return 0;return s.pop*0.002*(s.occ===1?0.5:1);}
 function depReserve(n){return Math.max(0,homeArmy(n)-depSum(n.id)-garrisonNeed(n.id)-trainCount(n)*0.5);}
 function depWeight(n,regId,pop){const s=S.reg[regId];const ps=s.pop/Math.max(1,pop);
   if(regId===n.cap)return 1;if(s.home===n.id)return Math.min(0.6,Math.max(0.08,ps*1.6));return Math.min(0.3,Math.max(0.04,ps*0.8));}
-function setDep(i,v){const P=nat(S.player),s=S.reg[i];const cur=s.dep||0;const max=Math.min(depCap(i),cur+availableTroops());v=Math.round(clamp(v,0,max));
+function setDep(i,v){const P=nat(S.player),s=S.reg[i];const cur=s.dep||0;const max=Math.max(cur,Math.min(depCap(i),cur+availableTroops()));v=Math.round(clamp(v,0,max));
   const add=Math.max(0,v-cur);if(add>0)P.treasury-=add*soldierUnitCost(P)*0.03;s.dep=v;return v;}
 function depThreat(i){let thr=0,who=null;for(const j of REG[i].nb){const m=nat(S.reg[j].o);if(m.id===S.player||sameBloc(m.id,S.player))continue;const p=winProb(attackPower(m,aiCommit(m))*DIFFS[S.opt.diff].edge,localDefense(i).def);if(p>thr){thr=p;who=m.id;}}return {p:thr,who};}
 function depNormalize(n){const t=depSum(n.id);if(t>n.army&&t>0){const k=n.army/t;for(const i of owned(n.id))if(S.reg[i].dep)S.reg[i].dep=Math.floor(S.reg[i].dep*k);}}
@@ -49,8 +49,8 @@ function ordMode(o){return o.m||(o.both?'both':o.naval?'sea':'land');}
 function attackEval(aid,regId,committed,mode,help){
   const A=nat(aid);const {local,def:def0}=localDefense(regId);help=help||0;
   const def=(aid!==S.player&&S.reg[regId].o===S.player&&S.opt)?def0/DIFFS[S.opt.diff].edge:def0;
-  if(mode==='both'){const nm=navalMult(aid,regId);const att=attackPower(A,committed*0.6)+attackPower(A,committed*0.4)*nm+help;return {att,def,local,nm,q:att/Math.max(1,def),p:Math.min(0.97,winProb(att*1.12,def))};}
-  const att=attackPower(A,committed)+help;const nm=mode==='sea'?navalMult(aid,regId):mode==='air'?airMult(aid,regId):1;
+  if(mode==='both'){const nm=navalMult(aid,regId);const att=attackPower(A,committed*0.6)+attackPower(A,committed*0.4,'sea')*nm+help;return {att,def,local,nm,q:att/Math.max(1,def),p:Math.min(0.97,winProb(att*1.12,def))};}
+  const att=attackPower(A,committed+vehFire(aid,mode,committed),mode)+help;const nm=mode==='sea'?navalMult(aid,regId):mode==='air'?airMult(aid,regId):1;
   return {att,def,local,nm,q:att/Math.max(1,def),p:Math.min(0.97,winProb(att,def)*nm)};
 }
 function book(k,v){if(!S||!S.ledCur)return;S.ledCur.one[k]=(S.ledCur.one[k]||0)+v;}

@@ -53,8 +53,7 @@ function migrateFac42(){
     if(!n.alive)continue;
     if(!natFacs(n.id,'lnd').length)facsOf(n.cap).push({k:'lnd',lv:1,b:-1,u:[],um:-1,iv:0});
     if(L>0){
-      const f={k:'afb',lv:clamp(Math.ceil(L/2),1,5),b:-1,u:[],um:-1,iv:0};const cnt=Math.min(facSlots(f),L*2),per=6.7*L/cnt,lv=clamp(Math.round(1+(per-1)*2),1,5);
-      for(let j=0;j<cnt;j++)f.u.push({lv});facsOf(n.cap).push(f);}
+      const f={k:'afb',lv:clamp(Math.ceil(L/2),1,5),b:-1,u:[],um:-1,iv:0,n:Math.round(6*L*VEH.jet.old)};fitLv(f);facsOf(n.cap).push(f);}
     if(n.alive&&n._X===undefined){const e=econ(n);n._X=tradeBase(e.X,e.base);}
   }
 }
@@ -62,4 +61,15 @@ function migratePwr42(){
   if(S.pwr42)return;S.pwr42=true;const map={solar:['sol',3],hydro:['hyd',2],nuke:['nuc',2]};
   for(let i=0;i<S.reg.length;i++){const s=S.reg[i];if(!s.pj)continue;
     for(const k in map)if(s.pj[k]){const [fk,lv]=map[k];facsOf(i).push({k:fk,lv,b:s.pj[k].m,u:[],um:-1,iv:s.pj[k].c||0});delete s.pj[k];}}
+}
+// 4.7: gemi, ucak ve tank artik adetle tutulur; eski tank donanimi kara ussundeki tanklara doner
+function migrateVeh47(){
+  if(S.veh47)return;S.veh47=true;
+  for(const s of S.reg)for(const f of (s.fac||[])){if(!FAC_VEH[f.k])continue;
+    if(f.n===undefined){let sc=0;for(const u of (f.u||[]))sc+=1+0.5*((u.lv||1)-1);f.n=Math.round(sc*VEH[FAC_VEH[f.k]].old);}
+    f.u=[];fitLv(f);}
+  for(const n of S.nat){if(!n.alive||!n.eq)continue;const L=n.eq.tank||0;n.eq.tank=0;if(L>0)placeTanks(n,Math.round(L*0.09/TANK_ATT*n.army/TANK_PER));}
+  const P=nat(S.player);if(P&&P.alive){P.crew={war:0,jet:0};
+    for(const k of ['war','jet'])P.crew[k]=Math.min(crewNeed(P,k),Math.floor(P.army*(k==='war'?0.2:0.1)));}
+  S.orders=(S.orders||[]).filter(o=>ordMode(o)==='land');
 }

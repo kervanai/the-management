@@ -27,36 +27,52 @@ function depListCard(){if(!depOn(S.player)||owned(S.player).length<2)return '';c
 let atkMode='land',atkGoal='conq';
 const ROUTE_IC={land:'🛡️',sea:'🌊',air:'✈️',both:'⚔️'};
 function routeName(m){return plainLbl(t('mode_'+m));}
+const GOALS=[['conq','goalConq'],['sat','goalSat'],['col','goalCol']];
+function goalWhy(i,g){const s=S.reg[i];if(g==='col')return canColonize(s.o)?null:t('goalColNo',{x:fmtDec(powerRatio(S.player,s.o),1)});if(g==='sat')return canSatGoal(i)?null:t('goalSatNo');return null;}
+function routeInfo(i,m){const s=S.reg[i],o=nat(s.o),P=P_();
+  if(m==='land'){const la=landAvail(i),tb=tankMul(P,'att');
+    return `<div class="kv"><span>${t('srcLbl')}</span><b>${[la.res>0||bordersHome(i)?`🏠 ${fmtN(la.res)}`:'',...la.regs.map(k=>`🏳️ ${regName(k)} ${fmtN(la.by[k])}`)].filter(Boolean).join(' · ')}</b></div>
+     ${!bordersHome(i)?`<div class="note" style="margin:0 0 4px">${t('stageNote')}</div>`:''}
+     <div class="kv"><span>🛡️ ${t('tankLbl',{x:''+vehCount(S.player,'tank')})}</span><b class="${tb>0?'pos':''}">×${fmtDec(1+tb,2)}</b></div>`;}
+  if(m==='sea'){const dd=seaDistance(S.player,i);
+    return `<div class="kv"><span>${t('seaDist')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})} / ${t('kmFmt',{x:seaMaxKm(S.player,i)})}</b></div><div class="kv"><span>${t('seaPen')}</span><b class="neg">×${fmtDec(SEA_PEN,2)}</b></div><div class="kv"><span>${t('distMul')}</span><b class="${distFactor(dd)<1?'neg':''}">×${fmtDec(distFactor(dd),2)}</b></div>
+     <div class="kv"><span>${t('navEdgeL')} (🚢 ${fmtN(vehOp(S.player,'war'))} / ${fmtN(vehOp(s.o,'war'))})</span><b class="${navEdge(S.player,s.o)>=1?'pos':'neg'}">×${fmtDec(navEdge(S.player,s.o),2)}</b></div>
+     ${o.cg?`<div class="kv"><span>${t('cgPen')}</span><b class="neg">×0,67</b></div>`:''}`;}
+  const dd=airDistance(S.player,i);
+  return `<div class="kv"><span>${t('airDistL')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})} / ${t('kmFmt',{x:airMaxKm(S.player)})}</b></div><div class="kv"><span>${t('airPenL')}</span><b class="neg">×${fmtDec(AIR_PEN*airRangeMul(dd),2)}</b></div>
+   <div class="kv"><span>${t('airEdgeL')} (🛩️ ${fmtN(vehOp(S.player,'jet'))} / ${fmtN(vehOp(s.o,'jet'))})</span><b class="${airEdge(S.player,s.o)>=1?'pos':'neg'}">×${fmtDec(airEdge(S.player,s.o),2)}</b></div>`;}
+function issueTxt(i,x){const P=P_();
+  if(x.w==='sw_range')return t('sw_range',{x:Math.round(seaDistance(S.player,i)*KM_PER_UNIT),y:seaMaxKm(S.player,i)});
+  if(x.w==='aw_range')return t('aw_range',{x:Math.round(airDistance(S.player,i)*KM_PER_UNIT),y:airMaxKm(S.player)});
+  return t(x.w);}
 function orderCardHTML(i){
   const s=S.reg[i],o=nat(s.o),P=P_();const routes=orderRoutes(i),mine=regOrders(i);
   if(!routes.includes(atkMode))atkMode=routes[0]||'land';
-  const colOK=canColonize(s.o);
-  if(mine.length)atkGoal=mine[0].col?'col':'conq';else if(!colOK)atkGoal='conq';
+  const g0=orderGoal(i);if(g0)atkGoal=g0;else if(goalWhy(i,atkGoal))atkGoal='conq';
   const why=canOrder(i),cur=mine.find(x=>ordMode(x)===atkMode);
-  const sea=atkMode==='sea',air=atkMode==='air',dd=sea?seaDistance(S.player,i):air?airDistance(S.player,i):0;
-  const av=availableTroops(i,atkMode),cap=air?Math.min(av,airLift(S.player)):av;
-  const lt=lootEstimate(i)*(sea&&o.cg?0.5:1);
+  const cap=routeAvail(i,atkMode);
+  const lt=lootEstimate(i)*(atkMode==='sea'&&o.cg?0.5:1);
   const v0=cur&&cap>0?Math.min(1,Math.max(0.01,cur.troops/cap)):0.75;
+  const iss=routeIssues(i).filter(x=>!routes.includes(x.m));
   return `<div class="card"><h3>${t('orderCard')} <span>${t('tgtCount',{x:''+orderRegs().length})}</span></h3>
-   <div class="note" style="margin:0">${t('atkModeLbl')}</div>
+   <div class="note" style="margin:0">${t('goalLbl')}</div>
+   <div class="seg gseg" id="aGoal" style="margin:4px 0 4px">${GOALS.map(([g,k])=>`<button data-g="${g}" class="${g===atkGoal?'on':''}" ${goalWhy(i,g)?'disabled':''}>${t(k)}</button>`).join('')}</div>
+   <div class="note" style="margin:0 0 8px">${t('goalD_'+atkGoal)}${GOALS.map(([g])=>goalWhy(i,g)).filter(Boolean).map(w=>'<br><span class="mute">'+w+'</span>').join('')}</div>
+   ${atkGoal==='col'?`<div class="note warn" style="margin:0 0 4px">${t('colNote')}</div>`:''}
+   ${routes.length?`<div class="note" style="margin:0">${t('atkModeLbl')}</div>
    <div class="seg rseg" id="aMode" style="margin:4px 0 8px">${routes.map(m=>{const ox=mine.find(x=>ordMode(x)===m);
-     return `<button data-m="${m}" class="${m===atkMode?'on':''}${ox?' has':''}">${t('mode_'+m)}${ox?`<small>✓ ${fmtN(ox.troops)}</small>`:''}</button>`;}).join('')}</div>
-   ${sea&&!why?`<div class="kv"><span>${t('seaDist')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})}</b></div><div class="kv"><span>${t('seaPen')}</span><b class="neg">×${fmtDec(SEA_PEN,2)}</b></div><div class="kv"><span>${t('distMul')}</span><b class="${distFactor(dd)<1?'neg':''}">×${fmtDec(distFactor(dd),2)}</b></div>
-     <div class="kv"><span>${t('navEdgeL')} (🛳️ ${fmtDec(navScore(S.player),0)} / ${fmtDec(navScore(s.o),0)})</span><b class="${navEdge(S.player,s.o)>=1?'pos':'neg'}">×${fmtDec(navEdge(S.player,s.o),2)}</b></div>
-     ${o.cg?`<div class="kv"><span>${t('cgPen')}</span><b class="neg">×0,67</b></div>`:''}`:''}
-   ${air&&!why?`<div class="kv"><span>${t('airDistL')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})}</b></div><div class="kv"><span>${t('airPenL')}</span><b class="neg">×${fmtDec(AIR_PEN*airRangeMul(dd),2)}</b></div>
-     <div class="kv"><span>${t('airEdgeL')} (🛩️ ${fmtDec(airScore(S.player),0)} / ${fmtDec(airScore(s.o),0)})</span><b class="${airEdge(S.player,s.o)>=1?'pos':'neg'}">×${fmtDec(airEdge(S.player,s.o),2)}</b></div>
-     <div class="kv"><span>${t('airLiftL')}</span><b>${fmtN(airLift(S.player))}</b></div>`:''}
-   ${colOK?`<div class="note" style="margin:6px 0 0">${t('goalLbl')}</div><div class="seg" id="aGoal" style="margin:4px 0 6px"><button data-g="conq" class="${atkGoal==='conq'?'on':''}">${t('goalConq')}</button><button data-g="col" class="${atkGoal==='col'?'on':''}">${t('goalCol')}</button></div>
-     ${atkGoal==='col'?`<div class="note warn" style="margin:0 0 4px">${t('colNote')}</div>`:''}`:''}
-   ${why?`<div class="note warn" style="margin:0">${t(why)}</div>`:cap<1&&!cur?`<div class="note warn" style="margin:0">${t('co_none')}</div>`:`
-   <div class="sl"><div class="top"><b>${t('sendTroops')} · ${routeName(atkMode)}</b><span id="aCnt"></span></div><input type="range" id="aSl" min="0.01" max="1" step="0.01" value="${v0}"><div class="sub">${t('ready')}: ${fmtN(cap)}</div></div>
+     return `<button data-m="${m}" class="${m===atkMode?'on':''}${ox?' has':''}">${t('mode_'+m)}${ox?`<small>✓ ${fmtN(ox.troops)}</small>`:''}</button>`;}).join('')}</div>`:''}
+   ${routes.length&&!why?routeInfo(i,atkMode):''}
+   ${iss.length?`<div class="note" style="margin:4px 0 6px">${iss.map(x=>`${ROUTE_IC[x.m]} ${issueTxt(i,x)}`).join('<br>')}</div>`:''}
+   ${why?`<div class="note warn" style="margin:0">${t(why)}</div>`:cap<1&&!cur?`<div class="note warn" style="margin:0">${t(atkMode==='land'&&!bordersHome(i)?'co_stage':atkMode==='land'?'co_none':'co_crew_'+atkMode)}</div>`:`
+   <div class="sl"><div class="top"><b>${t('sendTroops')} · ${routeName(atkMode)}</b><span id="aCnt"></span></div><input type="range" id="aSl" min="0.01" max="1" step="0.01" value="${v0}"><div class="sub">${t(atkMode==='land'?'ready':'readyPool_'+atkMode)}: ${fmtN(cap)}</div></div>
    <div class="homebox" id="aHome"></div>
    <div class="kv"><span>${t('routeWin',{v:routeName(atkMode)})}</span><b id="aP"></b></div>
    <div class="combo" id="aCombo"></div>
-   ${atkGoal==='col'?`<div class="kv"><span>${t('colInc')}</span><b class="pos">+${fmt(econ(o).base0*COL_SH)}${t('perMo')}</b></div>`:`
+   ${atkGoal==='col'?`<div class="kv"><span>${t('colInc')}</span><b class="pos">+${fmt(econ(o).base0*COL_SH)}${t('perMo')}</b></div>`:atkGoal==='sat'?`<div class="kv"><span>${t('satInc')}</span><b class="pos">${t('satIncV')}</b></div>`:`
    <div class="kv"><span>${t('ifWin')}</span><b class="pos">${lt>0&&lootOn?fmt(lt):lootOn?t('emptyTreasury'):'-'}</b></div>
    <div class="switch"><span>${t('lootLbl')}<br><small class="mute">${t(lootOn?'lootOn':'lootOff')}</small></span><button class="toggle ${lootOn?'on':''}" id="aLoot" aria-label="loot"></button></div>`}
+   ${atkGoal==='conq'?`<div class="note" style="margin:2px 0 4px">${t('garrHint')}</div>`:''}
    <button class="btn red" id="aGo" style="width:100%;margin-top:6px">${cur?t('updOrder'):t('giveOrder')}</button>
    ${cur?`<button class="btn" id="aCancel" style="width:100%;margin-top:6px">${t('cancelRoute',{v:routeName(atkMode)})}</button>`:''}`}
    ${mine.length?`<div class="note">${t('battleOnEnd')}</div>`:''}</div>`;
@@ -78,20 +94,20 @@ function homeHTML(i,c){
 function bindOrder(i){
   const s=S.reg[i],P=P_();
   document.querySelectorAll('#aMode button').forEach(b=>b.onclick=()=>{atkMode=b.dataset.m;renderRegion(i);});
-  document.querySelectorAll('#aGoal button').forEach(b=>b.onclick=()=>{atkGoal=b.dataset.g;for(const o of regOrders(i)){o.col=atkGoal==='col';o.loot=!o.col&&lootOn;}renderRegion(i);});
-  if($('#aLoot'))$('#aLoot').onclick=()=>{lootOn=!lootOn;for(const o of regOrders(i))if(!o.col)o.loot=lootOn;renderRegion(i);};
+  document.querySelectorAll('#aGoal button').forEach(b=>b.onclick=()=>{atkGoal=b.dataset.g;for(const o of regOrders(i)){o.col=atkGoal==='col';o.sat=atkGoal==='sat';o.loot=atkGoal==='conq'&&lootOn;}renderRegion(i);});
+  if($('#aLoot'))$('#aLoot').onclick=()=>{lootOn=!lootOn;for(const o of regOrders(i))if(!o.col&&!o.sat)o.loot=lootOn;renderRegion(i);};
   if($('#aCancel'))$('#aCancel').onclick=()=>{cancelOrder(i,atkMode);refresh();};
   if(!$('#aGo'))return;
-  const sl=$('#aSl'),cap=()=>{const av=availableTroops(i,atkMode);return atkMode==='air'?Math.min(av,airLift(S.player)):av;};
+  const sl=$('#aSl'),cap=()=>routeAvail(i,atkMode);
   const cnt=()=>{const cur=regOrders(i).find(x=>ordMode(x)===atkMode),v=+sl.value;return cur&&!sl.dataset.moved?cur.troops:Math.floor(cap()*v);};
   const upd=()=>{const c=cnt();const p=orderEstimate(i,c,atkMode);$('#aCnt').textContent=fmtN(c);
     const ap=$('#aP');ap.textContent=pct(p);ap.className=p>0.7?'pos':p>0.4?'warn':'neg';
     $('#aCombo').innerHTML=comboHTML(i,c);$('#aHome').innerHTML=homeHTML(i,c);};
   sl.oninput=()=>{sl.dataset.moved=1;upd();};upd();
-  $('#aGo').onclick=()=>{const c=cnt();if(c<1)return;const p=orderEstimate(i,c,atkMode),cb=comboEstimate(i,atkMode,c),lt=lootEstimate(i),col=atkGoal==='col';
+  $('#aGo').onclick=()=>{const c=cnt();if(c<1)return;const p=orderEstimate(i,c,atkMode),cb=comboEstimate(i,atkMode,c),lt=lootEstimate(i),col=atkGoal==='col',sat=atkGoal==='sat';
     const sent=S.orders.filter(o=>!(o.reg===i&&ordMode(o)===atkMode)).reduce((a,o)=>a+o.troops,0)+c,sh=sent/Math.max(1,P.army);
     act(t('ordTitle',{r:i}),[[t('ordC1',{x:c}),false],[t('ordRoute',{v:routeName(atkMode),s:pct(p)}),p>0.6],...(cb.ps.length>1?[[t('ordCombo',{s:pct(cb.p)}),cb.p>0.6]]:[]),[t('ordC3',{m:c*soldierUnitCost(P)*0.25}),false],
-      col?[t('ordCol'),null]:[lt>0&&lootOn?t('ordC4',{m:lt}):t('ordC4b'),true],...(col?[[t('colRepWarn'),false]]:[]),...(atkMode==='sea'?[[t('ordNaval'),false]]:atkMode==='air'?[[t('ordAir'),false]]:[]),
+      col?[t('ordCol'),null]:sat?[t('ordSat'),true]:[lt>0&&lootOn?t('ordC4',{m:lt}):t('ordC4b'),true],...(col?[[t('colRepWarn'),false]]:[]),...(atkMode==='sea'?[[t('ordNaval'),false]]:atkMode==='air'?[[t('ordAir'),false]]:[]),
       [t('ordC5'),false],[t('ordGrudge',{n:s.o}),false],[t('ordHome',{x:Math.max(0,P.army-sent)}),sh>0.5?false:null],[t('ordC7'),null]],
-      ()=>{addOrder(i,c,lootOn,atkMode,col);toast(t('ordDone',{r:i}));refresh();});};
+      ()=>{addOrder(i,c,lootOn,atkMode,atkGoal);toast(t('ordDone',{r:i}));refresh();});};
 }

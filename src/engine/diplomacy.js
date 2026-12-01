@@ -162,7 +162,7 @@ function normalizeState(){
   S.opt.cx=S.opt.cx||'c';setTempo();S.strain=S.strain||{};S.colT=S.colT||{};S.led=S.led||[];
   for(const n of S.nat){if(n.cbr===undefined){n.cbr=CBR_N;n.cbr0=CBR_N;}if(n.colony===undefined)n.colony=-1;}
   for(const n of S.nat)if(n.alive&&n._base===undefined){const e=econ(n);n._rev=e.revenue;n._base=e.base;}
-  migratePwr42();migrateFac42();
+  migratePwr42();migrateFac42();migrateVeh47();
   if(!S.ledCur)ledOpen();
 }
 function grudge(did){
@@ -200,7 +200,7 @@ function aiDiplomacy(rep){
       else{
         const roll=RND();
         if(roll<0.45&&D.army>R.army*0.05){amt=Math.round(D.army*0.04);D.army-=amt;D.elite=Math.min(D.elite,D.army);R.army+=amt;addLog('L_aidTroops',{n:D.id,n2:rid,x:amt},rid===S.player?'good':'','dip');}
-        else if(roll<0.8){const ks=['tank','ad','mis'].filter(q=>D.eq[q]>R.eq[q]&&R.eq[q]<EQ_MAX);if(ks.length){k=ks[Math.floor(RND()*ks.length)];D.treasury-=eqCost(R,k)*0.5;R.eq[k]++;addLog('L_aidEq',{n:D.id,n2:rid,e:k},rid===S.player?'good':'','dip');}
+        else if(roll<0.8){const ks=['inf','ad','mis'].filter(q=>D.eq[q]>R.eq[q]&&R.eq[q]<EQ_MAX);if(ks.length){k=ks[Math.floor(RND()*ks.length)];D.treasury-=eqCost(R,k)*0.5;R.eq[k]++;addLog('L_aidEq',{n:D.id,n2:rid,e:k},rid===S.player?'good':'','dip');}
           else{amt=eD.revenue*0.8;D.treasury-=amt;R.treasury+=amt;addLog('L_aidMoney',{n:D.id,n2:rid,m:amt},rid===S.player?'good':'','dip');}}
         else if(D.res.gold>1){amt=Math.round(D.res.gold*0.05*10)/10;D.res.gold-=amt;R.res.gold+=amt;addLog('L_aidGold',{n:D.id,n2:rid,x:amt},rid===S.player?'good':'','dip');}
       }

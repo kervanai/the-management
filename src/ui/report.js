@@ -9,7 +9,7 @@ $('#endBtn').onclick=()=>{
 function showReport(rep){
   const P=P_(),a=rep.start,b=rep.end||rep.start;
   const sec=(tt,arr)=>arr.length?`<div class="rsec"><h4>${tt}</h4>${arr.join('')}</div>`:'';
-  const bat=rep.battles.map(x=>`<div class="rline">${x.win?'✅':'❌'} ${(x.routes||[]).map(r=>ROUTE_IC[r.mode]).join('')} <b>${regName(x.reg)}</b>${natName(x.enemy)!==regName(x.reg)?' ('+natName(x.enemy)+')':''}: ${x.win?t('repWin',{m:x.loot}):t('repLoss')} · ${t('repCas',{x:x.aLoss})}</div>`);
+  const bat=rep.battles.map(x=>`<div class="rline">${x.win?'✅':'❌'} ${(x.routes||[]).map(r=>ROUTE_IC[r.mode]).join('')} <b>${regName(x.reg)}</b>${natName(x.enemy)!==regName(x.reg)?' ('+natName(x.enemy)+')':''}: ${x.win?(x.sat?t('repSat'):t('repWin',{m:x.loot})):t('repLoss')} · ${t('repCas',{x:x.aLoss})}${x.keep>0?' · 🏳️ '+t('repKeep',{x:''+fmtN(x.keep)}):''}</div>`);
   const def=rep.defenses.map(x=>`<div class="rline">${x.win?'🔥':'🛡️'}${x.naval?' 🌊':''} <b>${regName(x.reg)}</b> < ${natName(x.enemy)}${x.opp?' · '+t('oppTag'):''}: ${x.win?`<span class="neg">${t('repLost')}</span>`:`<span class="pos">${t('repHeld')}</span>`}</div>`);
   const intel=rep.intel.map(x=>`<div class="rline neg">🕵️ ${t('repPrep',{n:x.a,r:x.reg})}</div>`);
   const skip=/^(L_conquer|L_defeat|L_invaded|L_repelled|L_intel|L_elim)$/;
@@ -26,9 +26,28 @@ function showReport(rep){
    ${P.alive&&CX()?(()=>{const e=econ(P);return `<div class="rline mute">${t('repEco',{f:t('foodMonths',{v:fmtDec(e.food.stock/Math.max(1,e.food.cons),1)}),e:pct(Math.min(e.en.er,9)),r:rating(P)})}</div>`;})():''}
    ${sec(t('repNews'),news)}${quiet?`<div class="rline mute">${t('repQuiet')}</div>`:''}${sec(t('repWorld'),world)}
    <button class="btn gold" id="rOk" style="width:100%;margin-top:10px">${t('cont2')}</button></div></div>`;
-  $('#rOk').onclick=()=>{$('#modalRoot').innerHTML='';busy=false;$('#endBtn').disabled=false;if(S.over)showOver();
-    else if(S.month===5&&S.tut){S.tut=false;toast(t('tutEnd'));}
-    else Money.adBreak();};
+  $('#rOk').onclick=()=>{$('#modalRoot').innerHTML='';busy=false;$('#endBtn').disabled=false;if(S.over){showOver();return;}
+    garrModal(0,()=>{if(S.month===5&&S.tut){S.tut=false;toast(t('tutEnd'));}else Money.adBreak();});};
+}
+// fetihten sonra: bolgede kac asker kalsin, gerisi ciktigi yere doner
+function garrModal(k,done){
+  const q=(S.garrQ||[])[k];if(!q){done();return;}
+  if(S.reg[q.reg].o!==S.player){garrModal(k+1,done);return;}
+  const max=Math.min(q.max,depCap(q.reg)),src=Object.keys(q.from).map(x=>+x<0?'🏠 '+t('homeland'):'🏳️ '+regName(+x)).join(', ');
+  const risk=v=>{const s=S.reg[q.reg],d0=s.dep||0;s.dep=Math.max(0,d0-q.keep+v);try{return depThreat(q.reg);}finally{s.dep=d0;}};
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>🏳️ ${t('garrTitle',{r:q.reg})}</h2>
+   <div class="note" style="margin:0 0 8px">${t('garrQ')}</div>
+   <div class="sl"><div class="top"><b>${t('garrKeep')}</b><span id="gV"></span></div><input type="range" id="gS" min="0" max="${max}" step="1" value="${q.keep}"><div class="sub">${t('garrSurv',{x:''+fmtN(q.max)})}</div></div>
+   <div class="kv"><span>${t('garrBack')}</span><b id="gB"></b></div>
+   <div class="note" style="margin:0 0 6px">${t('garrBackTo',{v:src})}</div>
+   <div class="kv"><span id="gRl"></span><b id="gR"></b></div>
+   <div class="kv"><span>${t('occGarr')}</span><b>${fmtN(garrNeedReg(q.reg,S.player))}</b></div>
+   <div class="note">${t('garrNote')}</div>
+   <button class="btn gold" id="gOk" style="width:100%;margin-top:8px">${t('confirm')}</button></div></div>`;
+  const sl=$('#gS'),upd=()=>{const v=+sl.value,r=risk(v);$('#gV').textContent=fmtN(v);$('#gB').textContent=fmtN(q.max-v);
+    $('#gRl').textContent=r.who!==null?t('depRisk')+' ('+natName(r.who)+')':t('depRisk');const el=$('#gR');el.textContent=pct(r.p);el.className=r.p>0.6?'neg':r.p>0.35?'warn':'pos';};
+  sl.oninput=upd;upd();
+  $('#gOk').onclick=()=>{garrAdjust(q,+sl.value);$('#modalRoot').innerHTML='';save();refresh();garrModal(k+1,done);};
 }
 function showOver(){
   const o=S.over,P=P_();

@@ -21,7 +21,7 @@ function econ(n,over){
     const w=s.pop*(1-r.e-r.s)*(1-armyFrac);
     const W=P_BASE*s.dev*0.3;
     wk+=w;st+=s.pop*r.s;el+=s.pop*r.e;unc+=s.pop*(1-s.ctrl);ctrlSum+=s.ctrl*s.pop;
-    const hv=CX()?harvest(s,n.id):1,pm=1+projEff(i,'prod');if(dOn&&s.home!==n.id)depOver+=s.dep||0;
+    const hv=harvest(s,n.id),pm=1+projEff(i,'prod');if(dOn&&s.home!==n.id)depOver+=s.dep||0;
     const B=w*s.ctrl*(0.6+0.6*r.arable)*s.dev*r.prodMul*P_BASE*eff*prodEv*n.kRev*hv*pm;
     rev+=B*p.tax*taxPen;
     const S0=B*0.3*SECT;

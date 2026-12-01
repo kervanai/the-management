@@ -23,4 +23,4 @@ function colCardRows(){const cs=coloniesOf(S.player);if(!cs.length&&!(S.colRep>0
    ${cs.map(id=>{const n=nat(id);return `<div class="row"><div class="tx"><b>${flagHTML(id,14)} ${natName(id)}</b><small>+${fmt((S.colT||{})[id]||0)}${t('perMo')} · ${t('colRes',{s:pct(Math.min(1,(n.colRes||0)/100))})}</small></div><button class="btn small" data-colrel="${id}">${t('colRelease')}</button></div>`;}).join('')}`;}
 function bindCol(){document.querySelectorAll('[data-colrel]').forEach(b=>b.onclick=()=>{const id=+b.dataset.colrel;
   act(t('colRelT',{n:id}),[[t('colRelC1'),false],[t('colRelC2'),true]],()=>{releaseColony(id);addLog('L_colFree',{n:id},'good','dip');refresh();});});}
-function tutSkipStep(st){return !CX()&&((st.tab==='dev'&&st.seg!=='logi')||['fin_debt','a_ammo','s_dash','b_cbr','a_dep'].includes(st.k));}
+function tutSkipStep(st){return !CX()&&((st.tab==='dev'&&st.seg!=='logi')||['fin_debt','s_dash','b_cbr'].includes(st.k));}

@@ -2,17 +2,15 @@ const FAC={
  port:{i:'⚓',b:3,slots:[0,2,4,7,10,14],k:0.8,up:0.35,uk:0.002},
  apt: {i:'🛫',b:6,slots:[0,2,3,5,7,10],k:1.2,up:0.6,uk:0.003},
  lnd: {i:'🏯',b:3,k:0.6,up:0.35,uk:0.003},
- nav: {i:'🛳️',b:4,slots:[0,3,6,10,15,22],k:1.2,up:0.5,uk:0.004},
- afb: {i:'🛩️',b:4,slots:[0,4,8,12,18,24],k:1.0,up:0.45,uk:0.004},
+ nav: {i:'🛳️',b:4,k:1.2,up:0.5,uk:0.004},
+ afb: {i:'🛩️',b:4,k:1.0,up:0.45,uk:0.004},
 };
 const FAC_MAXLV=5,UNIT_MAXLV=5;
 const UNIT={
  ship: {fac:'port',i:'🚢',k:0.15,uk:0.0008},
  cargo:{fac:'apt', i:'✈️',k:0.2, up:0.06,uk:0.0004},
- war:  {fac:'nav', i:'🚢',k:0.5, up:0.25,uk:0.0025},
- jet:  {fac:'afb', i:'🛩️',k:0.25,up:0.15,uk:0.0012},
 };
-const FAC_UNIT={port:'ship',apt:'cargo',nav:'war',afb:'jet'};
+const FAC_UNIT={port:'ship',apt:'cargo'};
 const TRUCK_K=0.04,TRUCK_UK=0.00015,TRUCK_X=0.01;
 const SHIP_X=0.009,CARGO_X=0.06,FOREIGN_X=0.55;
 const LAND_CAP=0.9,AIR_CAP=1.2;
@@ -69,7 +67,6 @@ function unitUpCost(n,uk,u){return revOf(n)*UNIT[uk].up*u.lv;}
 function buyUnit(n,i,f){const uk=FAC_UNIT[f.k];if(!uk||unitWhy(n,f)||f.u.length>=facSlots(f))return 0;const c=unitCost(n,uk);n.treasury-=c;
   f.u.push(uk==='ship'?{v:null}:{lv:1});f.um=S.month;return c;}
 function upUnit(n,i,f,j){const uk=FAC_UNIT[f.k],u=f.u[j];if(!u||!UNIT[uk].up||unitWhy(n,f)||u.lv>=UNIT_MAXLV)return 0;const c=unitUpCost(n,uk,u);n.treasury-=c;u.lv++;f.um=S.month;return c;}
-function unitScore(id,k,regs){let v=0;for(const {f} of readyFacs(id,k,regs))for(const u of f.u)v+=1+0.5*((u.lv||1)-1);return v;}
 
 function landPartners(id){return nbNations(id).filter(m=>!atWar(m,id)&&!(S.emb&&(S.emb[m+'>'+id]||S.emb[id+'>'+m])));}
 function truckCap(n){let pj=0;for(const i of owned(n.id)){const s=S.reg[i];if(s.pj){if(s.pj.road)pj++;if(s.pj.rail)pj+=2;}}return landPartners(n.id).length?6+5*nbNations(n.id).length+3*pj:0;}
@@ -92,7 +89,7 @@ function shipDests(n,regs){
   for(const m of S.nat){
     if(!m.alive||m.id===n.id||atWar(m.id,n.id)||(S.emb&&(S.emb[m.id+'>'+n.id]||S.emb[n.id+'>'+m.id])))continue;
     const cr=coastRegsOf(m.id);if(!cr.length)continue;
-    let d=1e18;for(const a of ports){const ca=REG[a].c;for(const b of cr){const cb=REG[b].c,dx=ca[0]-cb[0],dy=ca[1]-cb[1],v=dx*dx+dy*dy;if(v<d)d=v;}}d=Math.sqrt(d);
+    let d=1e18;for(const a of ports){const ca=REG[a].c;for(const b of cr){if(!sameSea(a,b))continue;const cb=REG[b].c,dx=ca[0]-cb[0],dy=ca[1]-cb[1],v=dx*dx+dy*dy;if(v<d)d=v;}}if(d>=1e18)continue;d=Math.sqrt(d);
     const km=d*KM_PER_UNIT,mo=voyMonths(km),rel=relMul(n.id,m.id);
     const mkt=clamp(Math.pow((m._base||1)/Math.max(1,n._base||1),0.2),0.6,1.3);
     const cap=(sameBloc(n.id,m.id)?4:hasTA(n.id,m.id)?3:1)+((m._base||0)>(n._base||0)*1.5?1:0);
@@ -125,9 +122,7 @@ function logiEcon(n,regs,X,base){
       const rd=facReady(f),lvc=rd?f.lv:0;
       if(f.k==='port'){o.ukPort+=FAC.port.uk*Math.max(1,lvc);if(rd)ports.push({lv:f.lv,u:0.8+0.2*Math.min(1,f.u.length/Math.max(1,facSlots(f))),q:portQ(i)});o.ukFleet+=UNIT.ship.uk*f.u.length;}
       else if(f.k==='apt'){o.ukPort+=FAC.apt.uk*Math.max(1,lvc);if(rd){aptLv+=f.lv*airQ(i);aptSvc+=APT_SVC[f.lv]*airQ(i);for(const u of f.u){rawA+=CARGO_X*Xt*(1+0.35*(u.lv-1))*airQ(i);}}for(const u of f.u)o.ukFleet+=UNIT.cargo.uk*(1+0.3*(u.lv-1));}
-      else if(f.k==='nav'){o.ukBase+=FAC.nav.uk*Math.max(1,lvc);for(const u of f.u)o.ukBase+=UNIT.war.uk*(1+0.3*(u.lv-1));}
-      else if(f.k==='afb'){o.ukBase+=FAC.afb.uk*Math.max(1,lvc);for(const u of f.u)o.ukBase+=UNIT.jet.uk*(1+0.3*(u.lv-1));}
-      else if(f.k==='lnd'){o.ukBase+=FAC.lnd.uk*Math.max(1,lvc);}
+      else if(FAC_VEH[f.k]){o.ukBase+=FAC[f.k].uk*Math.max(1,lvc)+VEH[FAC_VEH[f.k]].uk*(f.n||0);}
     }}
   o.ukFleet+=TRUCK_UK*trk;
   if(rawA>0){const cap=AIR_CAP*Xt;o.xa=cap*(1-Math.exp(-rawA/Math.max(1,cap)));}
@@ -149,7 +144,8 @@ function logiStep(n,e){
   if(!isP||n.autoShip!==false)autoShips(n,regs);
 }
 function facConquered(i){const fs=S.reg[i].fac;if(!fs)return;
-  for(const f of fs){f.lv=Math.max(1,f.lv-1);f.up=undefined;f.u=f.u.filter(()=>RND()<0.5);for(const u of f.u){if(u.v)u.v=null;if(u.lv)u.lv=Math.max(1,u.lv-1);}}}
+  for(const f of fs){f.lv=Math.max(1,f.lv-1);f.up=undefined;f.u=f.u.filter(()=>RND()<0.5);for(const u of f.u){if(u.v)u.v=null;if(u.lv)u.lv=Math.max(1,u.lv-1);}
+    if(f.n){f.n=Math.min(vehCap(f),Math.round(f.n*(0.3+0.4*RND())));}}}
 
 function aiLogistics(n,e){
   const D=DIFFS[S.opt.diff],R=e.revenue,W=pers(n);if(n.treasury<R*3||e.net<R*0.03)return;
@@ -176,7 +172,7 @@ function seedFacilities(){
   const real=S.opt.mode==='real';
   for(const n of S.nat){if(!n.alive)continue;
     const regs=owned(n.id),cap=n.cap,dev=S.reg[cap].dev,coast=regs.filter(i=>REG[i].coast),pc=coast.includes(cap)?cap:coast[0];
-    const add=(i,k,lv,units)=>{const f={k,lv,b:-1,u:[],um:-1,iv:0};for(let j=0;j<Math.min(units||0,facSlots(f));j++)f.u.push(k==='port'?{v:null}:{lv:1});facsOf(i).push(f);return f;};
+    const add=(i,k,lv,units)=>{const f={k,lv,b:-1,u:[],um:-1,iv:0};if(FAC_VEH[k]){f.n=Math.round((units||0)*VEH[FAC_VEH[k]].old);fitLv(f);}else for(let j=0;j<Math.min(units||0,facSlots(f));j++)f.u.push(k==='port'?{v:null}:{lv:1});facsOf(i).push(f);return f;};
     const nbs=nbNations(n.id).length;
     add(cap,'lnd',1);
     if(!real){if(pc!==undefined)add(pc,'port',1,1);add(cap,'apt',1,0);n.trk=2*nbs;continue;}
@@ -185,7 +181,7 @@ function seedFacilities(){
     if(dev>=0.5||rr()<(dev>=0.2?0.5:0.15))add(cap,'apt',1,dev>=0.8?1:0);
     n.trk=Math.round(2*nbs*Math.min(1,dev+0.3));
     const L=clamp(Math.round(Math.log10(Math.max(REG[cap].def0,0.01))*1.8),0,5);
-    if(L>=2){const f=add(cap,'afb',L>=4?2:1,(L-1)*2);if(L>=4)f.u.forEach((u,j)=>{if(j%2===0)u.lv=2;});}
+    if(L>=2)add(cap,'afb',L>=4?2:1,(L-1)*2*(L>=4?1.25:1));
     if(L>=2&&pc!==undefined)add(pc,'nav',L>=4?2:1,L-1+(L>=4?1:0));
   }
 }

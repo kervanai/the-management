@@ -1,4 +1,4 @@
-const VERSION='4.6.0';
+const VERSION='4.7.0';
 const FOOD_PC=0.03;
 const FOOD_SH=0.09;
 const EN_SH=0.10;

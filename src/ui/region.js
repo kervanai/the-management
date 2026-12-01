@@ -35,8 +35,7 @@ function renderRegion(i){
   if(plan)html+=`<div class="card" style="border-color:#8a3c3c"><h3 class="neg">${t('threatCard')}</h3><div>${t('threatText',{n:plan.a})}</div>
      <button class="btn red" id="rMob" style="width:100%;margin-top:8px" ${s.mob>S.month?'disabled':''}>${s.mob>S.month?t('mobilized'):t('mobilize')+' · '+fmt(mobilizeCost(P))}</button>
      <div class="note">${t('threatTips')}</div></div>`;
-  if(order)html+=`<div class="card"><h3>${t('orderGiven')}${order.both?' · '+t('navalTagBoth'):order.naval?' · '+t('navalTag'):''}${order.col?' · '+t('colTag'):''}</h3><div class="kv"><span>${t('soldiers')}</span><b>${fmtN(order.troops)}</b></div><div class="kv"><span>${t('estWin')}</span><b>${pct(orderEstimate(i,order.troops,ordMode(order)))}</b></div><button class="btn" id="rCancel" style="width:100%;margin-top:6px">${t('cancelOrderBtn')}</button><div class="note">${t('battleOnEnd')}</div></div>`;
-  else if((adj||canReachBySea(S.player,i))&&!ally){html+=orderCardHTML(i);
+  if(!mine&&!ally&&(orderRoutes(i).length||regOrders(i).length)){html+=orderCardHTML(i);
   } else if(!mine&&!ally)html+=`<div class="note">${r.coast?t('co_sea'):t('notBorder')}</div>`;
   openSheet(flagTxt(s.o)+regName(i),html);
   if(mine){if(CX()){bindPj(()=>renderRegion(i));bindOcc(i);bindDep(i);}}else bindDip(s.o);

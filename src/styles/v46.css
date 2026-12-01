@@ -15,7 +15,7 @@ nav{padding-top:2px}
 
 .hdate{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .echip{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 7px 0 5px;margin-top:2px;line-height:18px;color:var(--gold,#b8860b);font-size:11.5px}
-.echip svg{width:11px;height:11px}
+.echip svg{width:15px;height:15px;flex:none}
 #nameBtn #hName{flex:0 1 auto;min-width:0}
 .echip b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:800}
 .echip.low{color:var(--red);border-color:var(--red)}
@@ -34,3 +34,7 @@ nav{padding-top:2px}
 .eadbtn small{font-size:12px;font-weight:600;opacity:.8}
 .eadmax{margin-top:10px;text-align:center}
 .elink{display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:6px}
+.rseg button{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:8px 2px}
+.rseg button small{font-size:11px;font-weight:700;color:var(--green,#2f6f5e);margin-top:2px}
+.homebox{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0 0;margin:6px 0}
+.combo:empty{display:none}

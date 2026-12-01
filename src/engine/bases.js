@@ -10,6 +10,15 @@ function portReady(i){return hasFac(i,'port');}
 function readyPorts(id){return owned(id).filter(i=>hasFac(i,'port'));}
 function seaDistance(id,regId){let d=1e9;for(const i of navBases(id))d=Math.min(d,Math.hypot(REG[i].c[0]-REG[regId].c[0],REG[i].c[1]-REG[regId].c[1]));return d;}
 function canReachBySea(id,regId){return REG[regId].coast&&S.reg[regId].o!==id&&navBases(id).length>0;}
+// hava yolu: savas ucagi olan bir hava ussunun menzilinde. tasinabilecek asker ucak sayisiyla sinirli
+const AIR_RANGE=220,AIR_PEN=0.5,AIR_LIFT=10000;
+function airBases(id){return readyFacs(id,'afb').map(x=>x.i);}
+function airDistance(id,regId){let d=1e9;for(const i of airBases(id))d=Math.min(d,Math.hypot(REG[i].c[0]-REG[regId].c[0],REG[i].c[1]-REG[regId].c[1]));return d;}
+function canReachByAir(id,regId){return S.reg[regId].o!==id&&airScore(id)>0&&airDistance(id,regId)<=AIR_RANGE;}
+function airEdge(aid,did){const a=airScore(aid)*tech(nat(aid)),d=airScore(did)*tech(nat(did));return clamp(Math.pow((a+2)/(d+2),0.4),0.5,1.8);}
+function airRangeMul(d){return clamp(1-Math.max(0,d-80)/300,0.4,1);}
+function airMult(aid,regId){return AIR_PEN*airRangeMul(airDistance(aid,regId))*airEdge(aid,S.reg[regId].o);}
+function airLift(id){return Math.round(AIR_LIFT*airScore(id));}
 function navEdge(aid,did){const a=navScore(aid)*tech(nat(aid)),d=navScore(did)*tech(nat(did))+(hasCG(did)?1:0);return clamp(Math.pow((a+2)/(d+2),0.35),0.55,1.8);}
 function navalMult(aid,regId){const d=seaDistance(aid,regId),o=S.reg[regId].o;return SEA_PEN*distFactor(d)*(hasCG(o)?CG_PEN:1)*navEdge(aid,o);}
 function portNavBonus(id){return 1;}

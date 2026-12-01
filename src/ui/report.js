@@ -9,8 +9,8 @@ $('#endBtn').onclick=()=>{
 function showReport(rep){
   const P=P_(),a=rep.start,b=rep.end||rep.start;
   const sec=(tt,arr)=>arr.length?`<div class="rsec"><h4>${tt}</h4>${arr.join('')}</div>`:'';
-  const bat=rep.battles.map(x=>`<div class="rline">${x.win?'✅':'❌'}${x.naval?' 🌊':''} <b>${regName(x.reg)}</b>${natName(x.enemy)!==regName(x.reg)?' ('+natName(x.enemy)+')':''}: ${x.win?t('repWin',{m:x.loot}):t('repLoss')} · ${t('repCas',{x:x.aLoss})}</div>`);
-  const def=rep.defenses.map(x=>`<div class="rline">${x.win?'🔥':'🛡️'}${x.naval?' 🌊':''} <b>${regName(x.reg)}</b> < ${natName(x.enemy)}: ${x.win?`<span class="neg">${t('repLost')}</span>`:`<span class="pos">${t('repHeld')}</span>`}</div>`);
+  const bat=rep.battles.map(x=>`<div class="rline">${x.win?'✅':'❌'} ${(x.routes||[]).map(r=>ROUTE_IC[r.mode]).join('')} <b>${regName(x.reg)}</b>${natName(x.enemy)!==regName(x.reg)?' ('+natName(x.enemy)+')':''}: ${x.win?t('repWin',{m:x.loot}):t('repLoss')} · ${t('repCas',{x:x.aLoss})}</div>`);
+  const def=rep.defenses.map(x=>`<div class="rline">${x.win?'🔥':'🛡️'}${x.naval?' 🌊':''} <b>${regName(x.reg)}</b> < ${natName(x.enemy)}${x.opp?' · '+t('oppTag'):''}: ${x.win?`<span class="neg">${t('repLost')}</span>`:`<span class="pos">${t('repHeld')}</span>`}</div>`);
   const intel=rep.intel.map(x=>`<div class="rline neg">🕵️ ${t('repPrep',{n:x.a,r:x.reg})}</div>`);
   const skip=/^(L_conquer|L_defeat|L_invaded|L_repelled|L_intel|L_elim)$/;
   const mine=rep.news.filter(l=>l.cat!=='war'&&l.type&&!skip.test(l.k)&&(l.cat==='me'||l.cat==='eco'||(l.cat==='dip'&&l.type)));

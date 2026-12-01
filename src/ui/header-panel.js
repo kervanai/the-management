@@ -12,7 +12,7 @@ function renderHeader(){
   $('#sPop').textContent=fmt(e.pop);$('#sTerr').textContent=t('regions',{x:e.R});
   const bn=$('#bellN');bn.textContent=S.unread>9?'9+':S.unread;bn.classList.toggle('hidden',!S.unread);
   const av=availableTroops();
-  $('#turnInfo').innerHTML=S.orders.length?`<b>${t('ordersInfo',{x:S.orders.length})}</b><br>${t('ready')}: ${fmtN(av)}`:
+  $('#turnInfo').innerHTML=S.orders.length?`<b>${t('ordersInfo',{x:orderRegs().length})}</b><br>${t('ready')}: ${fmtN(av)}`:
     knownPlans().length?`<b class="neg">${t('threatInfo',{x:knownPlans().length})}</b><br>${t('threatHint')}`:
     `${t('ready')}: <b>${fmtN(av)}</b>${S.tired?' · '+t('tired')+' '+fmt(S.tired):''}<br>${t('tapRegion')}`;
 }

@@ -45,12 +45,12 @@ function colStep(n,e){
     if(RND()<ch){n.colony=-1;delete S.colT[n.id];setWar(n.id,O.id,12);if(O.id===S.player){S.op[n.id]=-60;addLog('L_colRevolt',{n:n.id},'bad','me');}}
   } else if(S.colT&&S.colT[n.id]!==undefined)delete S.colT[n.id];
 }
-function ordMode(o){return o.both?'both':o.naval?'sea':'land';}
+function ordMode(o){return o.m||(o.both?'both':o.naval?'sea':'land');}
 function attackEval(aid,regId,committed,mode,help){
   const A=nat(aid);const {local,def:def0}=localDefense(regId);help=help||0;
   const def=(aid!==S.player&&S.reg[regId].o===S.player&&S.opt)?def0/DIFFS[S.opt.diff].edge:def0;
   if(mode==='both'){const nm=navalMult(aid,regId);const att=attackPower(A,committed*0.6)+attackPower(A,committed*0.4)*nm+help;return {att,def,local,nm,q:att/Math.max(1,def),p:Math.min(0.97,winProb(att*1.12,def))};}
-  const att=attackPower(A,committed)+help;const nm=mode==='sea'?navalMult(aid,regId):1;
+  const att=attackPower(A,committed)+help;const nm=mode==='sea'?navalMult(aid,regId):mode==='air'?airMult(aid,regId):1;
   return {att,def,local,nm,q:att/Math.max(1,def),p:Math.min(0.97,winProb(att,def)*nm)};
 }
 function book(k,v){if(!S||!S.ledCur)return;S.ledCur.one[k]=(S.ledCur.one[k]||0)+v;}

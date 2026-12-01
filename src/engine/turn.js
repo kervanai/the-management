@@ -4,12 +4,17 @@ function endMonth(){
   const rep={month:S.month,battles:[],defenses:[],intel:[],aid:[],start:{treasury:P.treasury,ap:{...P.ap},regs:owned(S.player).length,army:P.army},log0:S.log.length?S.log[0]:null};
   S.battlesThisMonth=0;
   let away=0;
-  for(const o of S.orders){
-    const s=S.reg[o.reg];
+  const byReg=new Map();for(const o of S.orders){if(!byReg.has(o.reg))byReg.set(o.reg,[]);byReg.get(o.reg).push(o);}
+  const routeOK=(md,reg)=>md==='land'?isLandAdj(reg):md==='sea'?canReachBySea(S.player,reg):md==='air'?canReachByAir(S.player,reg):isLandAdj(reg)&&canReachBySea(S.player,reg);
+  for(const [reg,os] of byReg){
+    const s=S.reg[reg];
     if(s.o===S.player||sameBloc(s.o,S.player))continue;
-    {const md=ordMode(o);if((md!=='land'&&!canReachBySea(S.player,o.reg))||(md!=='sea'&&!isLandAdj(o.reg)))continue;}
+    const valid=os.filter(o=>routeOK(ordMode(o),reg));if(!valid.length)continue;
+    const o=valid[0];
     if(o.col&&!canColonize(s.o))continue;
-    const troops=Math.min(o.troops,P.army);if(troops<1)continue;
+    let left=P.army;
+    const routes=valid.map(x=>{const tr=Math.min(x.troops,left,x.m==='air'?airLift(S.player):Infinity);left-=tr;return {mode:ordMode(x),troops:tr};}).filter(r=>r.troops>=1);
+    const troops=routes.reduce((a,r)=>a+r.troops,0);if(troops<1)continue;
     const frac=troops/Math.max(1,P.army);
     const did=s.o,D=nat(did);
     if(truce(S.player,did)){delete S.truce[warKey(S.player,did)];P.truceBrk=S.month;for(const m of S.nat)if(m.alive&&m.id!==S.player)S.op[m.id]=(S.op[m.id]||0)-10;
@@ -17,13 +22,13 @@ function endMonth(){
     if(D.bloc>=0&&blocType(D.bloc)==='def'){for(const m of blocMembers(D.bloc))if(m!==did&&m!==S.player){setWar(S.player,m,12);}if(!rep.pact)rep.pact=[];if(!rep.pact.includes(D.bloc)){rep.pact.push(D.bloc);addLog('L_defPact',{b:D.bloc},'bad','dip');}}
     grudge(did);
     if(o.loot===false)S.op[did]=(S.op[did]||0)+20;
-    const res=attack(S.player,o.reg,troops,o.naval,o.loot===false||o.col,{both:o.both,col:o.col});
+    const res=attack(S.player,reg,troops,false,o.loot===false||o.col,{routes,col:o.col});
     P.ap.a=Math.max(0,P.ap.a-frac*5);
     away+=Math.max(0,res.survivors);
-    rep.battles.push({reg:o.reg,enemy:did,...res});
+    rep.battles.push({reg,enemy:did,...res});
     if(res.win&&res.col)addLog('L_colony',{n:did},'warn','me');
-    else if(res.win){addLog('L_conquer',{r:o.reg,n:did,m:res.loot},'good','me');if(res.elim)addLog('L_elim',{n:did},'good','me');}
-    else addLog('L_defeat',{r:o.reg,x:res.aLoss},'bad','me');
+    else if(res.win){addLog('L_conquer',{r:reg,n:did,m:res.loot},'good','me');if(res.elim)addLog('L_elim',{n:did},'good','me');}
+    else addLog('L_defeat',{r:reg,x:res.aLoss},'bad','me');
   }
   if(rep.battles.length)addLog('L_grudge',{n:rep.battles[0].enemy},'bad','me');
   resolveAidRequests(rep);

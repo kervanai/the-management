@@ -43,7 +43,7 @@ function energyChip(){
   let el=$('#hEnergy');
   if(!Energy.on()){if(el)el.remove();return;}
   if(!el){const d=$('.hdate');if(!d)return;el=document.createElement('button');el.id='hEnergy';el.className='echip noico';d.insertBefore(el,$('#hDate').nextSibling);el.onclick=()=>energyInfo(false);}
-  const e=Energy.get();el.innerHTML=`<svg viewBox="0 0 24 24" width="14" height="14"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><b>${e}</b>`;
+  const e=Energy.get();el.innerHTML=`<svg class="ebolt" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13.5 1.5 3.5 14h7.2l-1.7 8.5L20.5 9.5h-7.3z" fill="#f5b70a" stroke="#9a6b00" stroke-width="1.2" stroke-linejoin="round"/></svg><b>${e}</b>`;el.title=t('energyT');el.setAttribute('aria-label',t('energyT')+' '+e);
   el.classList.toggle('low',e<ENERGY.cost);
 }
 
@@ -64,7 +64,7 @@ function energyInfo(out){
     ${e<mx?`<p class="note" id="enT">${timer()}</p>`:''}
     ${e<mx?(left>0?`<button class="btn gold eadbtn" id="enAd"><span>▶ ${t('energyAd',{n:''+c.ad})}</span><small>${t('energyAdLeft',{v:''+left,x:''+ENERGY.adsPerDay})}</small></button>`
       :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`):''}`;};
-  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>⚡ ${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
     <div class="clist" style="margin:12px 0">
      ${native&&!Money.adFree?`<button class="btn" id="enPrem">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>`:''}</div>
     <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>

@@ -16,6 +16,10 @@ Mağaza sürümü için hazırlık.
 - Yönetim paneli: `public/admin.html` (ülke ve zorluğa göre oyuncu, seçilen ülkeler, oyun sonları, geri bildirim listesi).
 - Alt menü küçüldü; menü sayfaları tutamaktan yukarı çekilip tam ekran açılabiliyor, yazılar biraz küçüldü.
 - Haritada dar ülkelerde (Filistin gibi) bayrak artık tekrar etmiyor, tek parça görünüyor.
+- Çok yönlü sefer: aynı bölgeye kara, deniz ve hava yolundan ayrı ayrı emir verilebilir. Her yol ayrı bir şans sayılır; birlikte başarı ihtimali 1 − (her yolun başarısız olma ihtimallerinin çarpımı). Örnek: %50 ve %50 → %75. Emir kartı her yolun ve birlikte ihtimalin dökümünü gösterir. Sınır artık ayda 3 hedef.
+- Hava yolu: savaş uçağı olan bir hava üssünün menzilindeki (yaklaşık 5.500 km) bölgelere hava indirmesi. Taşınabilecek asker uçak sayısıyla sınırlı, kayıplar daha yüksek.
+- Sefere giden askerler o ay ülkeyi savunmaz. Emir kartında ülkede kalacak asker ve en tehlikeli komşunun saldırı ihtimali (şimdi → sefer ayında) gösterilir. Ordunun yarısından fazlası seferdeyken düşman komşular fırsat saldırısı yapabilir.
+- Fetih simgesi yay ve ok, enerji çipinde sarı şimşek.
 - Oyun tarzı: "Yüzeysel" artık "Fetih" (oyun kuralları aynı), açıklamalar yenilendi. "Ekstra Detaylı" seçeneği "Yakında" etiketiyle eklendi, henüz seçilemiyor.
 
 ## v4.5.0

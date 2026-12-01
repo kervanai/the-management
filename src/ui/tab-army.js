@@ -45,8 +45,9 @@ function renderArmy(){
    ${threats.length?threats.map(x=>`<div class="row"><div class="tx"><b>${natName(x.id)}</b><small>${x.plan?`<span class="badge">${x.plan.naval?'🌊 ':''}${t('preparing',{r:x.plan.reg})}</span>`:t('threatLine',{m:nat(x.id).army,s:pct(x.p)})}</small></div>
      ${x.plan?`<button class="btn small red" data-mob="${x.plan.reg}" ${S.reg[x.plan.reg].mob>S.month?'disabled':''}>${S.reg[x.plan.reg].mob>S.month?t('mobilized'):t('mobilize')}</button>`:`<span class="odds ${x.p>0.6?'neg':x.p>0.4?'warn':'pos'}">${t(x.p>0.6?'high':x.p>0.4?'mid':'low')}</span>`}</div>`).join(''):`<div class="note">${t('noNb')}</div>`}
   </div>
-  <div class="card"><h3>${t('orders')} <span>${S.orders.length}/3</span></h3>
-   ${S.orders.map(o=>`<div class="row"><div class="tx"><b>${regName(o.reg)}${o.both?' · '+t('navalTagBoth'):o.naval?' · '+t('navalTag'):''}</b><small>${t('orderLine',{x:o.troops,s:pct(orderEstimate(o.reg,o.troops,ordMode(o)))})}${o.col?' · '+t('colTag'):''}</small></div><button class="btn small" data-cancel="${o.reg}">${t('cancelOrder')}</button></div>`).join('')||`<div class="note">${t('noOrders')}</div>`}
+  <div class="card"><h3>${t('orders')} <span>${t('tgtCount',{x:''+orderRegs().length})}</span></h3>
+   ${orderRegs().map(r=>{const os=regOrders(r),cb=comboEstimate(r);
+     return `<div class="row"><div class="tx"><b>${regName(r)}${os[0].col?' · '+t('colTag'):''}</b><small>${os.map(o=>`${ROUTE_IC[ordMode(o)]} ${fmtN(o.troops)}`).join(' + ')} · ${pct(cb.p)}</small></div><button class="btn small" data-go="${r}">${t('select')}</button><button class="btn small" data-cancel="${r}">${t('cancelOrder')}</button></div>`;}).join('')||`<div class="note">${t('noOrders')}</div>`}
   </div>
   <div class="card"><h3>${t('targets')} <span>${t('targetsNote')}</span></h3>
    ${tgl.map(x=>{const s=S.reg[x.j],o=nat(s.o),ld=localDefense(x.j),lt=lootEstimate(x.j);

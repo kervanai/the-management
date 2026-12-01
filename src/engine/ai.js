@@ -37,6 +37,23 @@ function aiWars(rep){
     addLog(res.win?'L_invaded':'L_repelled',{n:A.id,r:pl.reg},res.win?'bad':'good','me');
     if(owned(S.player).length===0)return;
   }
+  // ordunun cogu seferdeyse dusman komsular firsat saldirisi yapabilir
+  {const P=nat(S.player),aw=P.army>0?S.away/P.army:0;let n=0;
+    if(aw>0.5&&S.month>D.start){const seen=new Set();
+      for(const i of owned(S.player))for(const j of REG[i].nb){const A=nat(S.reg[j].o);if(A.id===S.player||seen.has(A.id)||n>=2)continue;seen.add(A.id);
+        if(!A.alive||sameBloc(A.id,S.player)||A.treasury<0||truce(A.id,S.player)||S.month-A.conq<3)continue;
+        const g=Math.max(0,-(S.op[A.id]||0)),fr=Math.max(0,S.op[A.id]||0);
+        if(RND()>Math.min(0.5,(aw-0.5)*1.6)*(0.5+A.aggr)*(1+g/30)*(1-fr/150)*pers(A).war)continue;
+        let best=null;
+        for(const k of owned(A.id))for(const tt of REG[k].nb){if(S.reg[tt].o!==S.player)continue;
+          const p=winProb(attackPower(A,aiCommit(A))*D.edge,localDefense(tt).def);if(p>=Math.max(0.45,D.exThr)&&(!best||p>best.p))best={tt,p};}
+        if(!best)continue;n++;
+        const res=attack(A.id,best.tt,aiCommit(A));
+        {if(P.bloc>=0&&blocType(P.bloc)==='def')for(const m of blocMembers(P.bloc))if(m!==S.player)setWar(A.id,m,12);}
+        rep&&rep.defenses.push({reg:best.tt,enemy:A.id,surprise:true,opp:true,...res});
+        addLog('L_oppStrike',{n:A.id,r:best.tt},'bad','me');
+        addLog(res.win?'L_invaded':'L_repelled',{n:A.id,r:best.tt},res.win?'bad':'good','me');
+        if(owned(S.player).length===0)return;}}}
   if(S.month>D.start){
     const seen=new Set();
     for(const i of owned(S.player))for(const j of REG[i].nb){

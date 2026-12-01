@@ -4,6 +4,7 @@ const ICO={
  magnet:'<path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0V4zM5 8h4M15 8h4"/>',
  gov:'<path d="M3 21h18M4 18h16M5 18V10M9.5 18V10M14.5 18V10M19 18V10M3 10h18L12 4 3 10z"/>',
  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+ bow:'<g transform="rotate(135 12 12)"><path d="M10.5 3Q2.5 12 10.5 21"/><path d="M10.5 3 16 12 10.5 21" stroke-width="1.1"/><path d="M18.5 12H1.5M1.5 12l3.2-2.8M1.5 12l3.2 2.8M18.5 12l2-2.2M18.5 12l2 2.2"/></g>',
  ballot:'<path d="M4 13h16v8H4zM8 13V4h8v9M10 7h4M10 10h4"/>',
  bank:'<path d="M3 21h18M5 21V11M19 21V11M3 11l9-6 9 6M9 21v-6M15 21v-6"/><circle cx="12" cy="13.5" r="1.6"/>',
  deal:'<path d="M3 12l4-4 4 2 3-2 7 5M7 8l-4 5 5 5 2-1M14 10l-3 3a1.5 1.5 0 0 0 2 2l3-2 2 2"/>',
@@ -176,7 +177,7 @@ Object.assign(ICO,{
  tank:'<path d="M3 15h18v3H3zM5 15l1.5-4h9l1.5 4M12 11V9h8"/>',
  fortress:'<path d="M3 21V9l3-2 3 2v-4l3-2 3 2v4l3-2 3 2v12zM10 21v-4h4v4"/>',
 });
-const E2I={'🔋':'battery','💎':'gem','🧲':'magnet','🏛':'gov','⚡':'bolt','🗳':'ballot','🏦':'bank','🤝':'deal','🛡':'shield','🕊':'peace','🛢':'barrel','⚖':'scales','⚔':'swords','☢':'nuke','⚠':'warn',
+const E2I={'🔋':'battery','💎':'gem','🧲':'magnet','🏛':'gov','⚡':'bolt','🗳':'ballot','🏦':'bank','🤝':'deal','🛡':'shield','🕊':'peace','🛢':'barrel','⚖':'scales','⚔':'swords','🏹':'bow','☢':'nuke','⚠':'warn',
  '🌍':'globe','🌐':'globe','🌏':'globe','🌎':'globe','🏭':'factory','✅':'check','✓':'tick','📉':'down','📈':'up','💹':'up','📊':'bars','🚫':'ban','📜':'scroll','👥':'users',
  '🧾':'receipt','✊':'mega','📣':'mega','📯':'mega','🚧':'barrier','📱':'phone','✈':'plane','🌾':'wheat','💰':'coins','💬':'chat','🧑':'user','💸':'cash','💵':'cash',
  '🪖':'helmet','🚨':'siren','🚓':'siren','📰':'news','🏳':'flag','🏴':'flag','🏁':'flag','✋':'hand','📶':'wifi','🔎':'search','🎓':'grad','🛣':'road','🏥':'hosp',

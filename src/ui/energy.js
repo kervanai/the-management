@@ -1,5 +1,7 @@
 // enerji: 60 ile baslar, her ay 10 gider, saatte 10 dolar (6 saatte tam). premiumda sinirsiz.
-const ENERGY={max:60,cost:10,regen:10,every:3600e3,reward:30,web:false};
+const ENERGY={max:60,cost:10,regen:10,every:3600e3,reward:30,web:true};
+// yayindan sonra magaza sayfalari
+const STORE_URL={ios:'',android:''};
 const EN_KEY='tm-energy';
 
 const Energy={
@@ -41,17 +43,18 @@ function energyInfo(out){
   const body=()=>{const e=Energy.get();return `<p>${t('energyD',{c:''+ENERGY.cost,r:''+ENERGY.regen,m:''+ENERGY.max})}</p>
     <div class="ebar"><i style="width:${e/ENERGY.max*100}%"></i><span>${e} / ${ENERGY.max}</span></div>
     ${e<ENERGY.max?`<p class="note" id="enT">${t('energyNext',{v:hms(Energy.nextIn())})} · ${t('energyFull',{v:hms(Energy.fullIn())})}</p>`:''}`;};
-  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${out?t('energyOutT'):t('energyT')}</h2>${out?`<div class="rcard"><div class="stars">★★★★★</div><b>${t('rateT')}</b><p>${t('rateD')}</p><button class="btn gold" id="enRate">★ ${t('rateGo')}</button></div>`:''}<div id="enBody">${body()}</div>
     <div class="clist" style="margin:12px 0">
      ${canAd?`<button class="btn gold" id="enAd">${t('energyAd',{n:''+ENERGY.reward})}</button>`:''}
      ${native?`<button class="btn" id="enPrem">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>`:''}
-     ${native?`<button class="btn" id="enRate">${t('rateBtn')}</button>`:''}</div>
+</div>
     <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div></div></div>`;
   const tm=setInterval(()=>{const el=$('#enBody');if(!el){clearInterval(tm);return;}el.innerHTML=body();energyChip();},1000);
   $('#enNo').onclick=()=>{clearInterval(tm);$('#modalRoot').innerHTML='';};
   if($('#enAd'))$('#enAd').onclick=async()=>{const ok=await Money.reward();if(ok){Energy.add(ENERGY.reward);Track.ev('ad_reward',{});toast('⚡ '+t('energyAdOk',{n:''+ENERGY.reward}),'good');$('#enBody').innerHTML=body();}else toast(t('energyAdFail'),'warn');};
   if($('#enPrem'))$('#enPrem').onclick=async()=>{const ok=await Money.buy();clearInterval(tm);$('#modalRoot').innerHTML='';toast(ok?'✓ '+t('noAdsThanks'):'⚠️ '+t('purchFail'),ok?'good':'bad');energyChip();};
   if($('#enRate'))$('#enRate').onclick=()=>askReview(true);
+  if(!out){const r=document.createElement('button');r.className='btn';r.id='enRate2';r.textContent=t('rateBtn');$('#modalRoot .clist').appendChild(r);r.onclick=()=>askReview(true);}
 }
 
 // puan istegi: enerji ilk bittiginde ve en fazla 60 gunde bir. odul verilmez (Apple 5.6.1 / Google Play kurallari)
@@ -59,7 +62,10 @@ function askReview(force){
   const s=Energy.load(),now=Date.now();
   if(!force&&now-(s.asked||0)<60*864e5)return;
   s.asked=now;Energy.save(s);
-  const R=capPlugin('InAppReview');if(R)R.requestReview().catch(()=>{});
+  const R=capPlugin('InAppReview');if(R){R.requestReview().catch(()=>{});return;}
+  if(!force)return;
+  const plat=/iPhone|iPad|Mac/.test(navigator.userAgent)?'ios':'android',u=STORE_URL[plat]||STORE_URL.ios||STORE_URL.android;
+  if(u)window.open(u,'_blank','noopener');else toast(t('rateWeb'),'warn');
 }
 
 {const prev=$('#endBtn').onclick;

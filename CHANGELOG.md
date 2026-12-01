@@ -11,7 +11,7 @@ Mağaza sürümü için hazırlık.
 - AdMob geçiş reklamı (ay raporundan sonra, en fazla 6 oyun ayında bir) ve tek seferlik "Reklamları kaldır" satın alımı, geri yükleme düğmesi. Şimdilik test kimlikleri.
 - Gizlilik politikası sayfası (`public/privacy.html`), Ayarlar'da bağlantısı.
 - Eski sürüm kayıtları ilk açılışta yeni sisteme taşınır.
-- Enerji (yalnızca uygulamada): 60 ile başlar, her ay 10 harcar, saatte 10 dolar. Bitince ödüllü reklamla +30 alınabilir, puanlama isteği gösterilir. Premium (ömür boyu) reklamları kaldırır ve enerjiyi sınırsız yapar; ürün kimliği `premium_lifetime`.
+- Enerji (uygulamada ve web sürümünde): 60 ile başlar, her ay 10 harcar, saatte 10 dolar. Bitince "Bizi puanla" kartı çıkar; uygulamada ödüllü reklamla +30 alınabilir. Premium (ömür boyu) reklamları kaldırır ve enerjiyi sınırsız yapar; ürün kimliği `premium_lifetime`.
 - Ana menüde "Hata bildir / öneri" formu. Mesajlar ve anonim oyun istatistikleri Supabase'e gider (`supabase/schema.sql`), çevrimdışıyken kuyrukta bekler. Ayarlar'dan istatistik kapatılabilir.
 - Yönetim paneli: `public/admin.html` (ülke ve zorluğa göre oyuncu, seçilen ülkeler, oyun sonları, geri bildirim listesi).
 - Alt menü küçüldü; menü sayfaları tutamaktan yukarı çekilip tam ekran açılabiliyor, yazılar biraz küçüldü.

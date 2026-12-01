@@ -1,0 +1,28 @@
+nav button{font-size:9.5px;padding:5px 0 3px;gap:1px}
+nav button span{height:21px}
+nav button svg.lic{width:20px;height:20px}
+nav button.on:before{top:-3px}
+
+#sheet{height:var(--sheetH,58%);max-height:calc(100% - 6px);transition:transform .22s ease,height .2s ease}
+#sheet.full{--sheetH:calc(100% - 6px)}
+#sheet.drag{transition:none}
+#sheet:before{width:44px;height:5px;margin:7px auto 0;cursor:grab}
+#sheetHead{padding:6px 16px 6px;touch-action:none;cursor:grab}
+#sheetHead h2{font-size:18px}
+#sheetBody{flex:1;min-height:0;zoom:.92}
+@media(min-width:700px){#sheet{--sheetH:64%}}
+nav{padding-top:2px}
+
+.hdate{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.echip{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 7px 0 5px;margin-top:2px;line-height:18px;color:var(--gold,#b8860b);font-size:11.5px}
+.echip svg{width:11px;height:11px}
+#nameBtn #hName{flex:0 1 auto;min-width:0}
+.echip b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:800}
+.echip.low{color:var(--red);border-color:var(--red)}
+.ebar{position:relative;height:22px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.ebar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#e0b13a,#f2cf6b)}
+.ebar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:20px;color:var(--text)}
+.fbox textarea,.fbox input[type=email]{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--inputBg,var(--panel2));color:var(--text);font:inherit;font-size:15px;padding:10px 12px;margin-top:10px}
+.fbox textarea{resize:vertical;min-height:120px;line-height:1.4}
+.fbox .seg{margin-top:10px}
+.fbox .chk{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--mute)}

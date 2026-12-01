@@ -25,6 +25,7 @@ function openSettings(){
     <div class="switch"><span class="mute">${musicAvailable()?t('musicOn'):t('musicNone')}</span><button class="toggle ${SET.music&&musicAvailable()?'on':''}" id="musT" ${musicAvailable()?'':'disabled'} aria-label="music"></button></div>
     <div class="sl"><div class="top"><b>🔊 ${t('volume')}</b><span id="volV">${Math.round(SET.vol*100)}</span></div><input type="range" id="vol" min="0" max="1" step="0.05" value="${SET.vol}"></div>
    </div>
+   ${statsRow()}
    ${noAdsCard()}
    ${inGame?`<button class="btn" id="setTut" style="width:100%;margin-bottom:8px">${t('tutStart')}</button>`:''}
    <button class="btn gold" id="setOk" style="width:100%">${t('close')}</button><div class="note" style="text-align:center">The Management · ${t('verLbl',{v:VERSION})} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy')}</a></div></div></div>`;
@@ -35,7 +36,7 @@ function openSettings(){
   if($('#musT'))$('#musT').onclick=()=>{SET.music=!SET.music;saveSet();$('#musT').classList.toggle('on',SET.music);if(SET.music)musicPlay();else musicStop();};
   $('#setOk').onclick=()=>$('#modalRoot').innerHTML='';
   if($('#setTut'))$('#setTut').onclick=()=>{$('#modalRoot').innerHTML='';startTutorial();};
-  bindNoAds();
+  bindNoAds();bindStats();
 }
 function relabel(){
   document.querySelectorAll('nav button').forEach(b=>b.querySelector('em').textContent=t({state:'tabState',budget:'tabBudget',finance:'tabFinance',dev:'tabDev',people:'tabPeople',army:'tabArmy',market:'tabMarket'}[b.dataset.t]));

@@ -1,25 +1,26 @@
-// reklamlar (AdMob) ve reklamsiz surum satin alimi. tarayicida hicbiri calismaz.
+// reklamlar (AdMob) ve premium satin alimi. tarayicida hicbiri calismaz.
 // yayindan once: test:false yap, gercek reklam birimi kimliklerini yaz (docs/YAYIN.md)
 const ADS={
   test:true,
-  ios:{inter:'ca-app-pub-3940256099942544/4411468910'},
-  android:{inter:'ca-app-pub-3940256099942544/1033173712'},
+  ios:{inter:'ca-app-pub-3940256099942544/4411468910',reward:'ca-app-pub-3940256099942544/1712485313'},
+  android:{inter:'ca-app-pub-3940256099942544/1033173712',reward:'ca-app-pub-3940256099942544/5224354917'},
   everyMonths:6,  // en az bu kadar oyun ayinda bir
   minGap:240,     // iki reklam arasi en az saniye
   grace:300,      // uygulama acildiktan sonra ilk reklama kadar saniye
 };
-const NOADS={id:'remove_ads',type:'inapp'};
+// premium (omur boyu): reklam yok + sinirsiz enerji
+const NOADS={id:'premium_lifetime',type:'inapp'};
 const PRIVACY_URL='https://melihdurmazoglu.github.io/the-management/public/privacy.html';
 
-const Money={ready:false,adOk:false,loaded:false,lastAd:0,months:0,start:Date.now(),price:null,AdMob:null,IAP:null,
+const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:0,start:Date.now(),price:null,AdMob:null,IAP:null,
   get adFree(){return !!SET.adFree;},
   async init(){
     if(!CAP)return;
     this.AdMob=capPlugin('AdMob');this.IAP=capPlugin('NativePurchases');
     await this.refresh();
     this.loadPrice();
-    if(!this.adFree)await this.startAds();
-    this.ready=true;
+    if(!this.adFree){await this.startAds();if(Energy.get()<=20)this.prepareReward();}
+    this.ready=true;if(inGame)energyChip();
   },
   async refresh(){
     try{const {purchases}=await this.IAP.getPurchases({productType:NOADS.type});
@@ -55,9 +56,23 @@ const Money={ready:false,adOk:false,loaded:false,lastAd:0,months:0,start:Date.no
     if(wasOn&&SET.music)musicPlay();
     this.prepare();
   },
+  async prepareReward(){
+    if(!this.adOk||this.adFree||this.rwLoaded)return;
+    try{await this.AdMob.prepareRewardVideoAd({adId:ADS[CAP.getPlatform()].reward,isTesting:ADS.test});this.rwLoaded=true;}catch(e){this.rwLoaded=false;}
+  },
+  async reward(){
+    if(!this.adOk)return false;
+    if(!this.rwLoaded)await this.prepareReward();
+    if(!this.rwLoaded)return false;
+    this.rwLoaded=false;
+    const wasOn=typeof BGM!=='undefined'&&BGM&&!BGM.paused;if(wasOn)musicStop();
+    let ok=false;try{const r=await this.AdMob.showRewardVideoAd();ok=!!r;}catch(e){}
+    if(wasOn&&SET.music)musicPlay();
+    this.prepareReward();return ok;
+  },
   async buy(){
     if(!CAP)return false;
-    try{await this.IAP.purchaseProduct({productIdentifier:NOADS.id,productType:NOADS.type,quantity:1});SET.adFree=true;saveSet();this.adOk=false;return true;}
+    try{await this.IAP.purchaseProduct({productIdentifier:NOADS.id,productType:NOADS.type,quantity:1});SET.adFree=true;saveSet();this.adOk=false;energyChip();Track.ev('purchase',{p:this.price||''});return true;}
     catch(e){return false;}
   },
   async restore(){

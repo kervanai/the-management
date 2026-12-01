@@ -13,10 +13,12 @@ function screenMenu(){
     <button class="mrow ${ls?'':'primary'}" id="mNew"><span class="mi">${ic('globe')}</span><b>${plainLbl(t('newGameBtn'))}</b><span class="mr">${ic('chevr')}</span></button>
     <button class="mrow" id="mSlots"><span class="mi">${ic('save')}</span><b>${plainLbl(t('savedGames'))}</b><span class="mr">${n} / 3</span></button>
     <button class="mrow" id="mSet"><span class="mi">${ic('gear')}</span><b>${plainLbl(t('settings'))}</b><span class="mr">${ic('chevr')}</span></button>
+    <button class="mrow" id="mFb"><span class="mi">${ic('chat')}</span><b>${t('fbBtn')}</b><span class="mr">${ic('chevr')}</span></button>
    </div>
    <div class="mnote">${t('autoSave')}</div>
    <div class="mfoot">v${VERSION}</div>`;
   $('#mSet').onclick=openSettings;
+  $('#mFb').onclick=openFeedback;
   if($('#mCont'))$('#mCont').onclick=()=>openSlot(ls.id);
   $('#mSlots').onclick=()=>{screen='slots';renderScreen();};
   $('#mNew').onclick=()=>{
@@ -90,7 +92,7 @@ function screenSetup(){
 function buildPreview(){resetProd();newGame(REG.findIndex(r=>r.en==='China'),{...OPT});
   pickList=S.nat.filter(n=>n.alive).map(n=>{const e=econ(n);return {id:n.id,pop:e.pop,rev:e.revenue,lab:OPT.mode==='real'?realDifficulty(n.id):-1};}).sort((a,b)=>b.pop-a.pop);}
 function pickFlagDefs(){const out=[];for(const r of REG){const b=terrBox(r);const k=flagSym(REG[S.nat[S.reg[r.id].o].cap].iso)||flagSym(r.iso);
-  out.push(`<pattern id="pf${r.id}" patternUnits="userSpaceOnUse" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}"><rect width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" fill="#8a8f99"/>${k?`<use href="#fl-${k}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}"/>`:''}</pattern>`);}
+  out.push(flagPattern('pf'+r.id,b,k,'#8a8f99'));}
   return `<defs>${out.join('')}</defs>`;}
 function screenPick(){
   buildPreview();
@@ -152,6 +154,6 @@ addEventListener('resize',()=>{if(screen==='pick'&&!inGame)paintPick();});
 function takeOver(){
   if(pickSel===null)return;const id=pickSel;
   resetProd();newGame(id,{...OPT});curSlot='s'+Date.now().toString(36);
-  $('#start').classList.add('hidden');begin();focusRegion(id);save();startTutorial();
+  $('#start').classList.add('hidden');begin();focusRegion(id);save();startTutorial();Track.ev('game_start',gameInfo());
 }
 function begin(){inGame=true;initMap();applyVB();relabel();applyModeUI();}

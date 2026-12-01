@@ -18,7 +18,7 @@ html = html.replace('<script>', '<script src="capacitor.js"></script>\n<script>'
 fs.writeFileSync(path.join(www, 'index.html'), html);
 fs.copyFileSync(path.join(ROOT, 'node_modules/@capacitor/core/dist/capacitor.js'), path.join(www, 'capacitor.js'));
 
-const skip = new Set(['sw.js', 'manifest.webmanifest', 'test.wav', '.gitkeep']);
+const skip = new Set(['sw.js', 'manifest.webmanifest', 'test.wav', '.gitkeep', 'admin.html']);
 const copy = (from, to) => {
   for (const e of fs.readdirSync(from, { withFileTypes: true })) {
     if (skip.has(e.name)) continue;

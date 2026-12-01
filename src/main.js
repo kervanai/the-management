@@ -2,7 +2,7 @@ iconInit();
 applyTheme();
 buildStatic(MAP);
 PROD0=REG.map(r=>({...r.prod}));
-savesInit().then(()=>{if(!inGame&&screen==='menu')renderScreen();}).finally(()=>Money.init().catch(()=>{}));
+savesInit().then(()=>{if(!inGame&&screen==='menu')renderScreen();}).finally(()=>{Money.init().catch(()=>{});Track.start();});
 applyDir();
 installBooks();
 relabel();

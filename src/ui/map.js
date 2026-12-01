@@ -9,7 +9,7 @@ function initMap(){
 function meFlagDefs(){const svg=$('#map');if(!svg)return;let d=svg.querySelector('defs.me');if(!d){d=document.createElementNS(NS,'defs');d.setAttribute('class','me');svg.prepend(d);}
   const cap=S.nat[S.player].cap,iso=REG[cap].iso,key=iso+':'+cap;if(d.dataset.k===key)return;d.dataset.k=key;
   const b=terrBox(REG[cap]),k=flagSym(iso);
-  d.innerHTML=`<pattern id="meFlag" patternUnits="userSpaceOnUse" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}"><rect width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" fill="#c9a56a"/>${k?`<use href="#fl-${k}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}"/>`:''}</pattern>`;}
+  d.innerHTML=flagPattern('meFlag',b,k,'#c9a56a');}
 function paintMap(){
   meFlagDefs();
   const tgs=new Set(),ord=new Set(S.orders.map(o=>o.reg)),thr=new Set(knownPlans().map(p=>p.reg));

@@ -231,15 +231,22 @@ function flagSVG(iso,sz){const k=flagSym(iso);const h=Math.round((sz||18)*0.72),
   return `<svg class="flg" width="${w}" height="${h}" viewBox="0 0 30 20" aria-label="${iso}"><use href="#flu-${k}"/></svg>`;}
 
 const TBOX=[];
-function terrBox(t){if(TBOX[t.id])return TBOX[t.id];let best=null,ba=-1;
+function terrBox(t){if(TBOX[t.id])return TBOX[t.id];
   if(t.a<1.2||!t.d){const r=t.a<0.2?2.6:3.6;return TBOX[t.id]={x:t.c[0]-r,y:t.c[1]-r,w:2*r,h:2*r};}
+  const polys=[];
   for(const sp of t.d.split('M')){if(!sp)continue;const nums=sp.replace(/[LZz]/g,' ').trim().split(/[\s,]+/).map(Number);if(nums.length<6)continue;
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;for(let i=0;i+1<nums.length;i+=2){const x=nums[i],y=nums[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
       const j=(i+2)%nums.length;ar+=x*nums[j+1]-nums[j]*y;}
-    ar=Math.abs(ar);if(ar>ba){ba=ar;best={x:x0,y:y0,w:x1-x0,h:y1-y0};}}
-  if(!best)best={x:t.c[0]-2,y:t.c[1]-2,w:4,h:4};
-  let {x,y,w,h}=best;w=Math.max(w,1.5);h=Math.max(h,1);const r=w/h;
-  if(r>3.4){w=h*1.5;}
-  else if(r<0.6){h=w/1.5;}
-  else if(r>1.5){const nh=w/1.5;y-=(nh-h)/2;h=nh;}else{const nw=h*1.5;x-=(nw-w)/2;w=nw;}
-  return TBOX[t.id]={x,y,w,h};}
+    polys.push({x0,y0,x1,y1,ar:Math.abs(ar)});}
+  if(!polys.length)return TBOX[t.id]={x:t.c[0]-2,y:t.c[1]-2,w:4,h:4};
+  // ana parca + ona yakin buyuk parcalar; uzak adalar bayragi kucultmesin
+  const big=polys.reduce((a,b)=>b.ar>a.ar?b:a);const span=Math.max(big.x1-big.x0,big.y1-big.y0);
+  let x0=big.x0,y0=big.y0,x1=big.x1,y1=big.y1;
+  for(const q of polys){if(q===big||q.ar<big.ar*0.08)continue;
+    const dx=Math.max(0,q.x0-x1,x0-q.x1),dy=Math.max(0,q.y0-y1,y0-q.y1);if(Math.max(dx,dy)>span*0.5)continue;
+    x0=Math.min(x0,q.x0);y0=Math.min(y0,q.y0);x1=Math.max(x1,q.x1);y1=Math.max(y1,q.y1);}
+  return TBOX[t.id]={x:x0,y:y0,w:Math.max(x1-x0,1.5),h:Math.max(y1-y0,1)};}
+// bayrak kutuyu doldurur, 3:2 orani korunur; dar ulkelerde gonder tarafi (sol) gorunsun diye sola yakin kesilir
+function flagPattern(id,b,k,bg){const W=b.w,H=b.h;let fw=W,fh=W/1.5;if(fh<H){fh=H;fw=H*1.5;}
+  const f=n=>n.toFixed(2);
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" x="${f(b.x)}" y="${f(b.y)}" width="${f(W)}" height="${f(H)}"><rect width="${f(W)}" height="${f(H)}" fill="${bg}"/>${k?`<use href="#fl-${k}" x="${f((W-fw)*0.33)}" y="${f((H-fh)/2)}" width="${f(fw)}" height="${f(fh)}"/>`:''}</pattern>`;}

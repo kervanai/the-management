@@ -40,7 +40,7 @@ function save(){
   });
   return true;
 }
-function saveMonth(){const ok=save();const el=$('#saveTick');if(!el||!ok)return ok;el.querySelector('span').textContent=t('saved');el.classList.add('on');clearTimeout(saveMonth._t);saveMonth._t=setTimeout(()=>el.classList.remove('on'),2200);return ok;}
+function saveMonth(){const ok=save();if(S&&S.month>0&&S.month%12===0&&!S.over)Track.ev('year',{...gameInfo(),y:S.month/12,regions:owned(S.player).length});const el=$('#saveTick');if(!el||!ok)return ok;el.querySelector('span').textContent=t('saved');el.classList.add('on');clearTimeout(saveMonth._t);saveMonth._t=setTimeout(()=>el.classList.remove('on'),2200);return ok;}
 function flushSaves(){return wq.then(()=>cloudFlush());}
 
 async function readSlotFile(name){const text=await Store.fs.read(name);if(!text)return null;const r=await unpackSave(text);return r?{...r,text}:null;}
@@ -162,6 +162,7 @@ async function savesInit(){
   catch(e){await rebuildIndex();}
   await migrateOld();
   await recoverEmergency();
+  await Energy.restore();
   await cloudSync().catch(()=>false);
 }
 

@@ -1,6 +1,8 @@
 let busy=false;
 $('#endBtn').onclick=()=>{
-  if(busy||S.over)return;busy=true;$('#endBtn').disabled=true;
+  if(busy||S.over)return;
+  if(!Energy.spend()){energyInfo(true);return;}
+  busy=true;$('#endBtn').disabled=true;
   const rep=endMonth();saveMonth();renderHeader();paintMap();if($('#sheet').classList.contains('open'))renderTab();
   showReport(rep);
 };
@@ -30,6 +32,7 @@ function showReport(rep){
 }
 function showOver(){
   const o=S.over,P=P_();
+  Track.ev('game_over',{...gameInfo(),win:o.type==='win',why:o.k,months:S.month,regions:owned(S.player).length});
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2 style="color:${o.type==='win'?'var(--accent)':'var(--red)'}">${o.type==='win'?t('overWin'):t('overLose')}</h2>
    <p>${t(o.k,o.p)}</p><div class="card"><div class="kv"><span>${t('ruled')}</span><b>${t('monthsYrs',{x:S.month,y:fmtDec(S.month/12,1)})}</b></div>
    <div class="kv"><span>${t('territory')}</span><b>${t('regions',{x:owned(S.player).length})}</b></div></div>

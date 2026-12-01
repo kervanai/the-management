@@ -1,7 +1,7 @@
 function renderHeader(){
   const P=P_(),e=econ(P);
   {const hf=$('#hFlag'),iso=isoOf(S.player);if(hf.dataset.iso!==iso){hf.dataset.iso=iso;hf.innerHTML=flagSVG(iso,40);}}
-  $('#hName').textContent=natName(S.player);$('#hDate').textContent=dateStr(S.month);
+  $('#hName').textContent=natName(S.player);$('#hDate').textContent=dateStr(S.month);energyChip();
   const m=$('#sMoney');m.textContent=fmt(P.treasury);m.className=P.treasury<0?'neg':'';
   const n=$('#sNet');n.textContent=sgn(e.net)+t('perMo');n.className=e.net>=0?'pos':'neg';
   const sp=support(P,e);const ss=$('#sSup');ss.textContent=pct(sp/100);ss.className=sp<50?'neg':sp<55?'warn':'pos';
@@ -32,7 +32,7 @@ $('#nameBtn').onclick=()=>{
 };
 function openSheet(title,html){const sb=$('#sheetBody');const same=$('#sheetTitle').textContent===title&&$('#sheet').classList.contains('open');const y=sb.scrollTop;
   $('#sheetTitle').textContent=title;sb.innerHTML=html;sb.scrollTop=same?y:0;$('#sheet').classList.add('open');}
-function closeSheet(){$('#sheet').classList.remove('open');tab=null;selected=null;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(S&&inGame)paintMap();}
+function closeSheet(){$('#sheet').classList.remove('open','full');tab=null;selected=null;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(S&&inGame)paintMap();}
 $('#sheetClose').onclick=closeSheet;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(tab===b.dataset.t){closeSheet();return;}selected=null;tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));renderTab();paintMap();});
 $('#bell').onclick=()=>{selected=null;tab='log';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));S.unread=0;renderTab();renderHeader();};

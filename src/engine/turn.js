@@ -84,14 +84,15 @@ function nextMonthCore0(rep){
     const capC=REG[n.cap].c,dist=Math.hypot(r.c[0]-capC[0],r.c[1]-capC[1]);
     let target=r.ctrl;
     if(s.home!==n.id)target=r.ctrl*0.85*clamp(1-dist/1600,0.45,1);
-    target=Math.min(1,target+projEff(i,'ctrl'));if(s.occ===2)target=Math.max(target,0.85);
+    target=Math.min(1,target+projEff(i,'ctrl')+riEff(s,'ctrl')+(n.id===S.player&&s.home!==n.id?(loyOf(s)-0.5)*0.3:0));if(s.occ===2)target=Math.max(target,0.85);
     const adm=Math.min(n.adm,2);
     if(adm>=1)target=target+(1-target)*(adm-1);else target*=0.7+0.3*adm;
     const rate=0.04*(adm>1?1+(adm-1)*3:1);
     s.ctrl+=(clamp(target,0.05,1)-s.ctrl)*rate;
     if(n.id===S.player)s.dev*=1+(n.edu-0.8)*0.0006;
     s.dev=clamp(s.dev,0.05,2.5);
-    if(s.home!==s.o&&s.occ!==2&&s.ctrl<0.45&&RND()<(0.45-s.ctrl)*0.12*(1.4-Math.min(n.adm,1.4)*0.5)*(projRamp(s,'garr')>0?0.5:1)*((n.famine||0)>=3?1.8:1))rebel(i);
+    loyStep(i);
+    if(s.home!==s.o){const rc=rebelChance(i);if(rc>0&&RND()<rc)rebel(i);}
     v4RegionStep(i,s,nat(s.o));
   }
   updateForts();
@@ -118,7 +119,7 @@ function updateForts(){
 }
 function rebel(i){
   const s=S.reg[i],old=s.o,N=nat(s.home);
-  s.o=s.home;s.ctrl=0.75;s.occ=undefined;s.integ=0;s.dep=0;
+  s.o=s.home;s.ctrl=0.75;s.occ=undefined;s.integ=0;s.dep=0;s.col=0;delete s.loy;delete s.ri;
   if(!N.alive){N.alive=true;N.cap=i;N.treasury=Math.max(3e6,s.pop*300);N.army=Math.round(s.pop*0.006);N.elite=0;N.res=zeroRes();N.tax=.3;N.price=1;N.ap={w:60,s:60,r:60,a:70};N.unpaid=0;N.vict=10;N.eq={inf:0,tank:0,ad:0,mis:0};N.conq=S.month;N.bloc=-1;
     N.sat=-1;N.food=undefined;N.debt=0;N.wb=null;N.imf=null;N.ammo=3;N.trk=0;}
   else N.army+=Math.round(s.pop*0.004);
@@ -132,7 +133,7 @@ function afterBattle(reg,valid,res,sat,home){
   const lo=valid.find(x=>ordMode(x)==='land'),from=lo&&lo.from?lo.from:{'-1':sv('land')},land=sv('land'),sea=sv('sea'),air=sv('air');
   let keep=0;
   if(res.win&&sat){makeSatellite(S.player,home);res.sat=true;}
-  else if(res.win&&!res.col&&S.reg[reg].o===S.player)keep=garrDefault(reg,land+sea+air);
+  else if(res.win&&S.reg[reg].o===S.player)keep=garrDefault(reg,land+sea+air);
   const k1=Math.min(keep,land),k2=Math.min(keep-k1,sea,crewOf(P,'war')),k3=Math.max(0,Math.min(keep-k1-k2,air,crewOf(P,'jet')));keep=k1+k2+k3;
   if(P.crew){P.crew.war-=k2;P.crew.jet-=k3;}
   const tot=Object.values(from).reduce((a,v)=>a+v,0)||1,back={};let left=land-k1;const ks=Object.keys(from);

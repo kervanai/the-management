@@ -59,7 +59,7 @@ function attack(aid,regId,committed,naval,noLoot,opt){
   A.ww+=4;D.ww+=2;setWar(aid,did,12);S.hit[did]=S.month;S.battlesThisMonth++;
   if(s.dep)s.dep=Math.max(0,Math.round(s.dep-dLoss));
   const info={routes:routes.map((r,k)=>({mode:opt.cross?'sea':r.mode,troops:r.troops,p:evs[k].p,loss:r.loss})),naval:sea,both:routes.length>1,cg:cgOn};
-  if(win&&col){A.vict+=6;colonize(did);return {win,p,aLoss,dLoss,loot:0,lootR,campaign,elim:false,did,committed,survivors:committed-aLoss,...info,col:true};}
+  if(win&&col&&aid!==S.player){A.vict+=6;colonize(did);return {win,p,aLoss,dLoss,loot:0,lootR,campaign,elim:false,did,committed,survivors:committed-aLoss,...info,col:true};}
   if(win){
     let dpop=0;for(const i of owned(did))dpop+=S.reg[i].pop;
     const share=s.pop/dpop;
@@ -70,6 +70,7 @@ function attack(aid,regId,committed,naval,noLoot,opt){
     }
     s.o=aid;s.dep=0;facConquered(regId);s.ctrl=s.home===aid?Math.max(s.ctrl,0.7):(noLoot?0.45:0.25);s.pop*=0.97;s.fort=Math.max(1,s.fort*0.4);
     if(s.home!==aid){s.occ=0;s.integ=0;}else{s.occ=undefined;s.integ=0;}
+    s.col=0;delete s.ri;if(aid===S.player&&s.home!==aid){s.col=col?1:0;s.loy=col?0.3:noLoot?0.45:0.35;}else delete s.loy;
     A.vict+=10;A.conq=S.month;
     if(owned(did).length===0){
       D.alive=false;if(D.bloc>=0)leaveBloc(did);
@@ -77,7 +78,7 @@ function attack(aid,regId,committed,naval,noLoot,opt){
       for(const k of RK){A.res[k]+=D.res[k];lootR[k]+=D.res[k];D.res[k]=0;}D.treasury=0;D.army=0;D.elite=0;
     } else if(regId===D.cap){const rs=owned(did).sort((a,b)=>S.reg[b].pop-S.reg[a].pop);D.cap=rs[0];}
   } else {A.vict-=8;D.vict+=6;}
-  return {win,p,aLoss,dLoss,loot,lootR,campaign,elim:!D.alive,did,committed,survivors:committed-aLoss,...info};
+  return {win,p,aLoss,dLoss,loot,lootR,campaign,elim:!D.alive,did,committed,survivors:committed-aLoss,...info,col:win&&col};
 }
 
 const SEA_PEN=0.75, CG_PEN=2/3, KM_PER_UNIT=25;
@@ -95,7 +96,11 @@ function regOrders(regId){return S.orders.filter(o=>o.reg===regId);}
 // anayurt: asil topraklar ve entegre edilmis bolgeler. digerleri fethedilmis, oradan ancak oraya konan askerle saldirilir
 function isCore(i){const s=S.reg[i];return s.o===S.player&&(s.home===S.player||s.occ===2);}
 // muttefik topraklarindan gecis: muttefik bolgesi hem hedefe hem anayurda kara komsusu ise
-function transitVia(regId){for(const j of REG[regId].lnb){const o=S.reg[j].o;if(o!==S.player&&sameBloc(o,S.player)&&REG[j].lnb.some(k=>isCore(k)))return j;}return -1;}
+// uydu her zaman gecirir; muttefik ancak iliski iyiyse ve hedef onun da muttefiki degilse
+function transitOK(o,tgt){const A=nat(o);if(A.sat===S.player)return null;if(!sameBloc(o,S.player))return 'x';
+  if(sameBloc(o,tgt)||nat(tgt).sat===o||A.sat===tgt)return 'rw_allyAlly';if((S.op[o]||0)<20)return 'rw_allyRel';return null;}
+function transitCands(regId){const out=[];for(const j of REG[regId].lnb){const o=S.reg[j].o;if(o===S.player||!REG[j].lnb.some(k=>isCore(k)))continue;const w=transitOK(o,S.reg[regId].o);if(w!=='x')out.push({j,o,w});}return out;}
+function transitVia(regId){const c=transitCands(regId).find(x=>!x.w);return c?c.j:-1;}
 function bordersHome(regId){return owned(S.player).some(k=>isCore(k)&&REG[k].lnb.includes(regId))||transitVia(regId)>=0;}
 function stagingRegs(regId){return owned(S.player).filter(k=>!isCore(k)&&REG[k].lnb.includes(regId)).sort((a,b)=>(S.reg[b].dep||0)-(S.reg[a].dep||0));}
 function landAvail(regId){const cur=S.orders.find(o=>o.reg===regId&&ordMode(o)==='land');const regs=stagingRegs(regId);
@@ -105,7 +110,7 @@ function landAvail(regId){const cur=S.orders.find(o=>o.reg===regId&&ordMode(o)==
 function poolAvail(regId,k){const P=nat(S.player),m=k==='war'?'sea':'air';let used=0;for(const o of S.orders)if(ordMode(o)===m&&o.reg!==regId)used+=o.troops;return Math.max(0,crewOf(P,k)-used);}
 function routeAvail(regId,mode){return mode==='land'?landAvail(regId).total:mode==='sea'?poolAvail(regId,'war'):mode==='air'?poolAvail(regId,'jet'):0;}
 function orderRoutes(regId){return [...(isLandAdj(regId)?['land']:[]),...(canReachBySea(S.player,regId)?['sea']:[]),...(canReachByAir(S.player,regId)?['air']:[])];}
-function routeIssues(regId){const o=[];if(!isLandAdj(regId))o.push({m:'land',w:REG[regId].lnb.length?'rw_land':'rw_island'});
+function routeIssues(regId){const o=[];if(!isLandAdj(regId)){const tc=transitCands(regId).find(x=>x.w);o.push(tc?{m:'land',w:tc.w,n:tc.o}:{m:'land',w:REG[regId].lnb.length?'rw_land':'rw_island'});}
   const sw=seaWhy(S.player,regId);if(sw&&sw!=='sw_land')o.push({m:'sea',w:sw});const aw=airWhy(S.player,regId);if(aw)o.push({m:'air',w:aw});return o;}
 function canOrder(regId){
   if(S.reg[regId].o===S.player)return 'co_mine';

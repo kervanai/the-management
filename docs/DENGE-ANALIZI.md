@@ -1,3 +1,20 @@
+# Denge analizi v4.8: sömürge güncellemesinden sonra 1200 bot oyunu
+
+v4.8 (sömürge toprağı, sadakat ve ayaklanma, bölge yatırımları, savaşsız uydu teklifi) sonrasında aynı 1200 oyun yeniden oynatıldı. Özet: `docs/sim/denge-ozet-v48.json`.
+
+| Oyun tarzı · Mod | Kolay | Orta | Zor |
+|---|---:|---:|---:|
+| Yüzeysel · Gerçekçi | %70 (v4.5 %74, hedef 65-80) | %47 (%47, 40-55) | %20 (%23, 25-30) |
+| Yüzeysel · Dengeli | %80 (%78, 65-80) | %60 (%48, 40-55) | %26 (%26, 25-30) |
+| Detaylı · Gerçekçi | %55 (%64, 60-75) | %41 (%46, 35-45) | %24 (%21, 20-25) |
+| Detaylı · Dengeli | %63 (%68, 60-75) | %45 (%39, 35-45) | %15 (%19, 20-25) |
+
+- 12 modun ortalaması %46, v4.5 ile aynı; 8 mod hedef aralığında, 4 mod aralığın 3-5 puan dışında.
+- Uzman bot 1200 oyunun 26'sında toprak büyüttü; yeni sadakat kuralları ölçüme neredeyse girmedi. Sapmalar v4.6-v4.7 savaş değişikliklerinden geliyor (botların oyuncuya savaş açması azaldı).
+- Ayrı ölçüm (20 bölge, 48 ay): yatırımsız sömürgenin %50'si elde kaldı, yatırımlı sömürgenin %80'i, sömürgelikten çıkarılanın %95'i, fethedilmiş toprağın %90'ı.
+
+---
+
 # Denge analizi v4.5: hedef tablolar ve 1200 bot oyunu
 
 Bu belge, v4.5'te oyunun kaybetme ihtimallerini istenen tablolara göre nasıl ayarladığımızı ve sonucu 12 mod × 100 uzman bot oyunuyla ölçtüğümüzü anlatır. Önceki ölçüm (v4.4.0, hiçbir denge değişikliği yokken) en altta özetlendi.

@@ -1,5 +1,31 @@
 # Değişiklik günlüğü
 
+## v4.8.0
+
+**Sömürge artık senin toprağın**
+- Sefer amacı Sömürge seçilip savaş kazanılırsa bölge senin toprağın olur, haritada senin bayrağınla görünür. Orada asker konuşlandırabilir, üs kurabilir, yatırım yapabilirsin. Gelirinin %85'i sana akar (fethedilmiş toprakta %55).
+- Sömürge halkı başta çok düşmandır (sadakat %30) ve sadakat her ay biraz daha düşer. "Sömürgelikten çıkar" sadakati hemen yaklaşık 20 puan yükseltir, ek gelir biter, bölge normal fethedilmiş toprak olur.
+- Sömürgeye de fethedilmiş topraklar gibi özerklik verilebilir, entegre edilebilir ya da uydu devlet yapılabilir.
+- Eski kayıtlardaki ülke sömürgeleri ilk açılışta bu yeni sömürge toprağına çevrilir.
+
+**Sadakat ve ayaklanma**
+- Fethedilmiş, sömürge ve özerk bölgelerin hepsinde halk sadakati var. Sadakat zamanla hedefe gider: sömürgede %25, fethedilmiş toprakta %38, askerî yönetim ya da entegrasyonda %45, özerk bölgede %70, artı yatırımların katkısı.
+- Sadakat düşük ya da devlet kontrolü zayıfsa halk ayaklanıp toprağını geri alabilir. Bölge sayfası aylık ayaklanma ihtimalini gösterir.
+- Bölge yatırımları (Halk ve ekonomi sekmesi): sağlık (sadakat +12), yol ağı (sadakat +6, kontrol +8), ekonomik yatırım (sadakat +10, bölge gelişir), karakol (kontrol +12, ayaklanma ihtimali yarıya iner) ve 3 ayda bir halka yardım (sadakat hemen +8).
+- Bölge sayfasının üstünde statü etiketi: Fethedilmiş toprak, Sömürge, Özerk bölge, Entegre ediliyor, Uydu devletin.
+
+**Savaşsız uydu teklifi**
+- Ordu sayfasında Uydu amacı seçilince saldırı yerine teklif paneli açılır: güç oranı ve kabul ihtimali görünür. Ondan en az 1,2 kat güçlü olmak gerekir; fark büyüdükçe ve ilişki iyileştikçe ihtimal artar, başka bir ittifaktaysa düşer.
+- Kabul ederse ülke uydun olur, haraç öder ve ittifakına girer. Reddederse ilişki 25 puan bozulur ve sana savaş açabilir. Aynı ülkeye 6 ayda bir teklif yapılır. Diplomasi kartındaki "Uydum ol" düğmesi de aynı teklifi yapar.
+
+**Geçiş izni**
+- Uydu devletin topraklarından her zaman geçebilirsin; orada asker konuşlandıramaz, üs kuramazsın.
+- Müttefikin topraklarından geçmek için ilişkinin iyi olması gerekir. Hedef müttefikin de müttefikiyse geçişe izin vermez. Emir kartı nedenini yazar.
+
+**Diğer**
+- Ordu sayfasındaki Fetih, Uydu, Sömürge seçeneklerinin yanındaki simgeler kaldırıldı.
+- Bütün değişiklikler Fetih ve Detaylı modda geçerli.
+
 ## v4.7.0
 
 **Savaş: kara, deniz ve hava kuvvetleri**

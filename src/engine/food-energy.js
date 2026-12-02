@@ -1,5 +1,5 @@
 function seasonF(i,m){const r=REG[i];const amp=clamp(Math.abs(r.lat)/35,0,1);const mm=r.lat<0?(m+6)%12:m%12;return 1+amp*(SEAS[mm]-1);}
-function harvest(s,id){if(s.home===id)return 1;if(s.occ===2)return 0.6;if(s.occ===1||(s.integ||0)>0)return 0.75;return 0.55;}
+function harvest(s,id){if(s.home===id)return 1;if(s.col)return COL_HARV;if(s.occ===2)return 0.6;if(s.occ===1||(s.integ||0)>0)return 0.75;return 0.55;}
 function creditLine(n,e){return Math.max(e?e.revenue*6:0,5e6);}
 function noCredit(n){return n.treasury<-Math.max((n._rev||0)*5.5,5e6);}
 function blockFactor(id){return S.blk&&S.blk[id]?S.blk[id]:0;}

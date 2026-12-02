@@ -27,7 +27,7 @@ function newGame(playerId,opt){
   FORT_RATIO=opt.mode==='real'?2.6:1.6;
   RND=rng(opt.size*131+opt.diff*17+(opt.mode==='real'?911:5));
   const cores=pickCores(opt.size),own=assignOwners([...cores]);
-  S={v:4,fac42:true,pwr42:true,veh47:true,opt,month:0,player:playerId,px:{gold:1,silver:1,diamond:1,copper:1,food:1,oil:1},pxHist:{gold:[1],silver:[1],diamond:[1],copper:[1],food:[1],oil:[1]},
+  S={v:4,fac42:true,pwr42:true,veh47:true,col50:true,opt,month:0,player:playerId,px:{gold:1,silver:1,diamond:1,copper:1,food:1,oil:1},pxHist:{gold:[1],silver:[1],diamond:[1],copper:[1],food:[1],oil:[1]},
      log:[],over:null,orders:[],tired:0,away:0,nextElection:48,nextConf:0,mods:[],cool:{},plans:[],tut:true,unread:0,
      blocs:[],op:{},war:{},dipCd:{},aidCd:{},hit:{},battlesThisMonth:0,
      wrate:0.035+DIFFS[opt.diff].wr,truce:{},ta:{},emb:{},peace:[],prom:null,dir:{coal:-99,aid:{}},glob:{rec:-1},blk:{},gt:0,trib:{},

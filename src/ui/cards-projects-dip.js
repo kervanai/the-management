@@ -31,21 +31,34 @@ function bindPj(rerender){document.querySelectorAll('#pjT button').forEach(b=>b.
   document.querySelectorAll('[data-pjb]').forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.pjb.split(':');pjAsk(+i,k);});}
 function occCard(i){
   const s=S.reg[i],P=P_();if(s.home===S.player)return '';
-  const st=s.occ===2?'occ2':s.occ===1?'occ1':'occ0';const hv=harvest(s,S.player);
-  const need=s.occ===2?0:s.pop*0.002*(s.occ===1?0.5:1);const H=s.home;
+  const st=s.col?'st_col':s.occ===2?'occ2':s.occ===1?'occ1':'occ0';const hv=harvest(s,S.player),ly=loyOf(s),rc=rebelChance(i);
+  const need=garrNeedReg(i,S.player);
   return `<div class="card"><h3>${t('occTitle')} <span>${t(st)}</span></h3>
+   <div class="kv"><span>${t('loyLbl')}</span><b class="${ly<0.3?'neg':ly<0.45?'warn':'pos'}">${pct(ly)}</b></div>${prog(ly,ly<0.3?'var(--red)':ly<0.45?'var(--warn)':'var(--green)')}
+   <div class="kv"><span>${t('rebLbl')}</span><b class="${rc>0.03?'neg':rc>0.005?'warn':'pos'}">${rc>0?t('perMoP',{s:pct(rc)}):t('low')}</b></div>
    <div class="kv"><span>${t('occHarv')}</span><b>${pct(hv*s.ctrl)}</b></div>
+   ${s.col?`<div class="kv"><span>${t('colExtra')}</span><b class="pos">${pct(COL_HARV-0.55)}</b></div>`:''}
    <div class="kv"><span>${t('occGarr')}</span><b>${fmtN(need)}</b></div>
    ${s.integ>0?`<div class="kv"><span>${t('integDoing',{s:pct(s.integ)})}</span><b></b></div>${prog(s.integ,'var(--green)')}`:''}
-   <div class="btns">${s.occ!==2?`<button class="btn small" id="oAuto">${t('autoBtn')}</button>`:''}${!(s.integ>0)?`<button class="btn small" id="oInteg">${t('integBtn')}</button>`:''}<button class="btn small" id="oSat">${t('satBtn')}</button></div>
-   <div class="note">${t('occNote')}</div></div>`;
+   <div class="btns">${s.col?`<button class="btn small gold" id="oDecol">${t('decolBtn')}</button>`:''}${s.occ!==2?`<button class="btn small" id="oAuto">${t('autoBtn')}</button>`:''}${!(s.integ>0)?`<button class="btn small" id="oInteg">${t('integBtn')}</button>`:''}<button class="btn small" id="oSat">${t('satBtn')}</button></div>
+   <div class="note">${t(s.col?'colPageNote':'occNote2')}</div></div>${riCard(i)}`;
 }
+function riCard(i){const P=P_(),s=S.reg[i];if(s.o!==S.player||s.home===S.player)return '';const aw=aidWhy(P,i);
+  return `<div class="card"><h3>${t('riTitle')}</h3>
+   ${Object.keys(RINV).map(k=>{const w=riWhy(P,i,k),q=RINV[k];return `<div class="row"><span class="ic">${q.i}</span><div class="tx"><b>${t('ri_'+k)}</b><small>${t('rid_'+k)}</small>${riBusy(s,k)?`<small class="mute">${t('riLeft',{x:''+(s.ri[k]-S.month)})}</small>`:''}</div>
+     ${riDone(s,k)?`<span class="pos" style="font-weight:700">✓</span>`:`<button class="btn small ${w?'':'gold'}" data-ri="${k}" ${w?'disabled':''}>${w?t(w==='fq_build'?'riBuilding':w):fmt(riCost(P,i,k))}<small>${w?'':t('pjMonths',{x:q.m})}</small></button>`}</div>`;}).join('')}
+   <div class="row"><span class="ic">💰</span><div class="tx"><b>${t('ri_aid')}</b><small>${t('rid_aid')}</small></div><button class="btn small ${aw?'':'gold'}" id="riAid" ${aw?'disabled':''}>${aw?t(aw):fmt(aidCost(P,i))}</button></div>
+   <div class="note">${t('riNote')}</div></div>`;}
 function bindOcc(i){const s=S.reg[i],P=P_();
+  if($('#oDecol'))$('#oDecol').onclick=()=>act(t('decolTitle',{r:i}),[[t('decolC1'),true],[t('decolC2'),false]],()=>{decolonize(i);addLog('L_decol',{r:i},'good','me');refresh();});
   if($('#oAuto'))$('#oAuto').onclick=()=>act(t('autoTitle',{r:i}),[[t('autoC1'),true],[t('autoC2'),null],[t('autoC3'),false]],()=>{grantAutonomy(i);refresh();});
   if($('#oInteg'))$('#oInteg').onclick=()=>{const W=P_BASE*s.dev*0.3,c=s.pop*W*0.05*P.price,x=Math.ceil(1/integRate(i,P));
     act(t('integTitle',{r:i}),[[t('integC1',{m:c}),false],[t('integC2',{x}),null],[t('integC3'),false],[t('integC4'),true]],()=>{startInteg(i);refresh();});};
   if($('#oSat'))$('#oSat').onclick=()=>{const H=s.home,n=owned(S.player).filter(j=>S.reg[j].home===H).length;
     act(t('satTitle',{n:H}),[[t('satC1',{x:n,n:H}),null],[t('satC2'),true],[t('satC3'),true],[t('satC4'),false]],()=>{if(makeSatellite(S.player,H))addLog('L_satNew',{n:H},'good','dip');closeSheet();refresh();});};
+  document.querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{const k=b.dataset.ri,c=riCost(P,i,k);
+    act(t('riAsk',{v:t('ri_'+k),r:i}),[[t('pjC1',{m:c}),false],[t('rid_'+k),true],[t('pjMonths',{x:RINV[k].m}),null]],()=>{buildRi(P,i,k);toast(t('riDone',{v:t('ri_'+k)}),'good');refresh();});});
+  if($('#riAid'))$('#riAid').onclick=()=>act(t('riAidAsk',{r:i}),[[t('pjC1',{m:aidCost(P,i)}),false],[t('rid_aid'),true]],()=>{giveAid(P,i);toast(t('riAidDone'),'good');refresh();});
 }
 function dipExtras(id){
   const P=P_(),A=nat(id);let h='';
@@ -54,13 +67,13 @@ function dipExtras(id){
     <div class="btns"><button class="btn gold" data-pacc="${id}">${t('peaceAccept')}</button><button class="btn" data-pref="${id}">${t('peaceRefuse')}</button></div></div>`;
   const taOn=hasTA(id,S.player),emb=S.emb&&S.emb[S.player+'>'+id],embT=S.emb&&S.emb[id+'>'+S.player];
   const tcd=(S.dipCd['t'+id]||0)-S.month,pcd=(S.dipCd['p'+id]||0)-S.month;
-  const cx=CX(),pr=powerRatio(S.player,id),vas=!sameBloc(id,S.player)&&A.bloc<0&&pr>4&&!war&&nbNations(S.player).includes(id);
+  const cx=CX(),pr=powerRatio(S.player,id),vas=!satWhy(id)||satWhy(id)==='satCd';
   if(A.colony===S.player)h+=`<div class="note warn">${t('colOfYou',{s:pct(Math.min(1,(A.colRes||0)/100))})}</div>`;
   h+=`<div class="btns">
     ${war&&!tr?`<button class="btn gold" id="dPeace" ${pcd>0?'disabled':''} style="flex-basis:100%">${t('peaceBtn')}${pcd>0?`<br><small>${t('dipCd',{x:pcd})}</small>`:''}</button>`:''}
     ${!cx?'':taOn?`<span class="chip p">${t('taHave')}</span>`:`<button class="btn small" id="dTA" ${tcd>0||war?'disabled':''}>${t('taBtn')}<br><small>${tcd>0?t('dipCd',{x:tcd}):t('chance',{s:pct(taChance(id))})}</small></button>`}
     ${cx?`<button class="btn small ${emb?'':'red'}" id="dEmb">${emb?t('embLift'):t('embBtn')}</button>`:''}
-    ${vas?`<button class="btn small" id="dVas">${t('vasBtn')}</button>`:''}</div>
+    ${vas?`<button class="btn small" id="dVas" ${satWhy(id)?'disabled':''}>${t('satAsk')}<br><small>${satWhy(id)?t('satCd',{x:''+((S.dipCd['s'+id]||0)-S.month)}):t('chance',{s:pct(satChance(id))})}</small></button>`:''}</div>
     ${tr?`<div class="note pos">${t('truceLbl',{x:(S.truce[warKey(id,S.player)]||0)-S.month})}</div>`:''}
     ${embT?`<div class="note neg">${t('embByThem')}</div>`:''}${emb?`<div class="note warn">${t('embOn')}</div>`:''}`;
   return h;
@@ -73,9 +86,7 @@ function bindDip(id){
     if(on){setEmbargo(S.player,id,false);addLog('L_embYouOff',{n:id},'good','dip');refresh();return;}
     const x=Math.round((0.06+0.14*Math.min(1,econSize(P_())/Math.max(1,econSize(nat(id)))))*100);
     act(t('embTitle',{n:id}),[[t('embC1',{x}),true],[t('embC2'),false],[t('embC3',{n:id}),false]],()=>{setEmbargo(S.player,id,true);S.op[id]=(S.op[id]||0)-35;addLog('L_embYou',{n:id},'warn','dip');refresh();});};
-  if($('#dVas'))$('#dVas').onclick=()=>{const ch=vasChance(id);act(t('vasTitle',{n:id}),[[t('vasC1',{s:pct(ch)}),ch>0.4],[t('vasC2',{n:id}),true],[t('vasC3'),false]],()=>{
-    S.dipCd[id]=S.month+6;if(RND()<ch){const A=nat(id),P=P_();if(P.bloc<0){const b=newBloc(S.player,id);S.blocs[b].t='def';}else A.bloc=P.bloc;A.sat=S.player;A.satLoy=65;S.op[id]=Math.max(S.op[id]||0,50);addLog('L_satNew',{n:id},'good','dip');toast(logText(S.log[0]),'good');}
-    else{S.op[id]=(S.op[id]||0)-15;addLog('L_vasNo',{n:id},'bad','dip');toast(logText(S.log[0]),'bad');}refresh();});};
+  if($('#dVas'))$('#dVas').onclick=()=>satAsk(id);
   document.querySelectorAll('[data-pacc]').forEach(b=>b.onclick=()=>{acceptPeaceOffer(+b.dataset.pacc);toast(logText(S.log[0]),'good');refresh();});
   document.querySelectorAll('[data-pref]').forEach(b=>b.onclick=()=>{S.peace=S.peace.filter(o=>o.a!==+b.dataset.pref);refresh();});
 }

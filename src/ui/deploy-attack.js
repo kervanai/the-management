@@ -28,11 +28,11 @@ let atkMode='land',atkGoal='conq';
 const ROUTE_IC={land:'🛡️',sea:'🌊',air:'✈️',both:'⚔️'};
 function routeName(m){return plainLbl(t('mode_'+m));}
 const GOALS=[['conq','goalConq'],['sat','goalSat'],['col','goalCol']];
-function goalWhy(i,g){const s=S.reg[i];if(g==='col')return canColonize(s.o)?null:t('goalColNo',{x:fmtDec(powerRatio(S.player,s.o),1)});if(g==='sat')return canSatGoal(i)?null:t('goalSatNo');return null;}
+function goalWhy(i,g){const s=S.reg[i];if(g==='col')return canColonize(s.o)?null:t('goalColNo',{x:fmtDec(powerRatio(S.player,s.o),1)});if(g==='sat'){const w=satWhy(s.o);return w&&w!=='satCd'?t(w):null;}return null;}
 function routeInfo(i,m){const s=S.reg[i],o=nat(s.o),P=P_();
   if(m==='land'){const la=landAvail(i),tb=tankMul(P,'att');
     return `<div class="kv"><span>${t('srcLbl')}</span><b>${[la.res>0||bordersHome(i)?`🏠 ${fmtN(la.res)}`:'',...la.regs.map(k=>`🏳️ ${regName(k)} ${fmtN(la.by[k])}`)].filter(Boolean).join(' · ')}</b></div>
-     ${!bordersHome(i)?`<div class="note" style="margin:0 0 4px">${t('stageNote')}</div>`:!owned(S.player).some(k=>isCore(k)&&REG[k].lnb.includes(i))?`<div class="note" style="margin:0 0 4px">🤝 ${t('viaAlly',{n:S.reg[transitVia(i)].o})}</div>`:''}
+     ${!bordersHome(i)?`<div class="note" style="margin:0 0 4px">${t('stageNote')}</div>`:!owned(S.player).some(k=>isCore(k)&&REG[k].lnb.includes(i))?`<div class="note" style="margin:0 0 4px">🤝 ${t(nat(S.reg[transitVia(i)].o).sat===S.player?'viaSat':'viaAlly',{n:S.reg[transitVia(i)].o})}</div>`:''}
      <div class="kv"><span>🛞 ${t('tankLbl',{x:''+vehCount(S.player,'tank')})}</span><b class="${tb>0?'pos':''}">×${fmtDec(1+tb,2)}</b></div>`;}
   if(m==='sea'){const dd=seaDistance(S.player,i);
     return `<div class="kv"><span>${t('seaDist')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})} / ${t('kmFmt',{x:seaMaxKm(S.player,i)})}</b></div><div class="kv"><span>${t('seaPen')}</span><b class="neg">×${fmtDec(SEA_PEN,2)}</b></div><div class="kv"><span>${t('distMul')}</span><b class="${distFactor(dd)<1?'neg':''}">×${fmtDec(distFactor(dd),2)}</b></div>
@@ -44,11 +44,12 @@ function routeInfo(i,m){const s=S.reg[i],o=nat(s.o),P=P_();
 function issueTxt(i,x){const P=P_();
   if(x.w==='sw_range')return t('sw_range',{x:Math.round(seaDistance(S.player,i)*KM_PER_UNIT),y:seaMaxKm(S.player,i)});
   if(x.w==='aw_range')return t('aw_range',{x:Math.round(airDistance(S.player,i)*KM_PER_UNIT),y:airMaxKm(S.player)});
+  if(x.w==='rw_allyRel'||x.w==='rw_allyAlly')return t(x.w,{n:x.n,s:pct((S.op[x.n]||0)/100)});
   return t(x.w);}
 function orderCardHTML(i){
   const s=S.reg[i],o=nat(s.o),P=P_();const routes=orderRoutes(i),mine=regOrders(i);
   if(!routes.includes(atkMode))atkMode=routes[0]||'land';
-  const g0=orderGoal(i);if(g0)atkGoal=g0;else if(goalWhy(i,atkGoal))atkGoal='conq';
+  const g0=orderGoal(i);if(g0&&g0!=='sat'&&atkGoal!=='sat')atkGoal=g0;else if(goalWhy(i,atkGoal))atkGoal='conq';
   const why=canOrder(i),cur=mine.find(x=>ordMode(x)===atkMode);
   const cap=routeAvail(i,atkMode);
   const lt=lootEstimate(i)*(atkMode==='sea'&&o.cg?0.5:1);
@@ -59,7 +60,7 @@ function orderCardHTML(i){
    <div class="seg gseg" id="aGoal" style="margin:4px 0 4px">${GOALS.map(([g,k])=>`<button data-g="${g}" class="${g===atkGoal?'on':''}" ${goalWhy(i,g)?'disabled':''}>${t(k)}</button>`).join('')}</div>
    <div class="note" style="margin:0 0 8px">${t('goalD_'+atkGoal)}${GOALS.map(([g])=>goalWhy(i,g)).filter(Boolean).map(w=>'<br><span class="mute">'+w+'</span>').join('')}</div>
    ${atkGoal==='col'?`<div class="note warn" style="margin:0 0 4px">${t('colNote')}</div>`:''}
-   ${routes.length?`<div class="note" style="margin:0">${t('atkModeLbl')}</div>
+   ${atkGoal==='sat'?satPanel(s.o)+'</div>':`${routes.length?`<div class="note" style="margin:0">${t('atkModeLbl')}</div>
    <div class="seg rseg" id="aMode" style="margin:4px 0 8px">${routes.map(m=>{const ox=mine.find(x=>ordMode(x)===m);
      return `<button data-m="${m}" class="${m===atkMode?'on':''}${ox?' has':''}">${t('mode_'+m)}${ox?`<small>✓ ${fmtN(ox.troops)}</small>`:''}</button>`;}).join('')}</div>`:''}
    ${routes.length&&!why?routeInfo(i,atkMode):''}
@@ -76,8 +77,14 @@ function orderCardHTML(i){
    ${atkGoal==='conq'?`<div class="note" style="margin:2px 0 4px">${t('garrHint')}</div>`:''}
    <button class="btn red" id="aGo" style="width:100%;margin-top:6px">${cur?t('updOrder'):t('giveOrder')}</button>
    ${cur?`<button class="btn" id="aCancel" style="width:100%;margin-top:6px">${t('cancelRoute',{v:routeName(atkMode)})}</button>`:''}`}
-   ${mine.length?`<div class="note">${t('battleOnEnd')}</div>`:''}</div>`;
+   ${mine.length?`<div class="note">${t('battleOnEnd')}</div>`:''}</div>`}`;
 }
+function satPanel(id){const w=satWhy(id),ch=satChance(id),cd=(S.dipCd['s'+id]||0)-S.month;
+  return `<div class="kv"><span>${t('satPow')}</span><b>×${fmtDec(powerRatio(S.player,id),1)}</b></div>
+   <div class="kv"><span>${t('satAccept')}</span><b class="${ch>0.5?'pos':ch>0.25?'warn':'neg'}">${pct(ch)}</b></div>
+   <div class="note" style="margin:0 0 6px">${t('satPanelNote',{n:id})}</div>
+   ${w?`<div class="note warn" style="margin:0">${w==='satCd'?t('satCd',{x:''+cd}):t(w)}</div>`:`<button class="btn gold" data-satd="${id}" style="width:100%">${t('satAsk')}</button>`}`;}
+function satAsk(id){const ch=satChance(id);act(t('satAskTitle',{n:id}),[[t('vasC1',{s:pct(ch)}),ch>0.4],[t('satAskC2',{n:id}),true],[t('satAskC3'),false]],()=>{const r=demandSat(id);toast(logText(S.log[0]),r==='ok'?'good':'bad');refresh();});}
 function comboHTML(i,c){
   const cb=comboEstimate(i,atkMode,c);if(cb.ps.length<2)return '';
   return `<div class="kv"><span>${t('comboLbl')}</span><b class="${cb.p>0.7?'pos':cb.p>0.4?'warn':'neg'}">${pct(cb.p)}</b></div>
@@ -98,7 +105,8 @@ function whyHTML(i,m,c,p){if(p>=0.5||c<1)return '';const ws=oddsWhy(i,m,c);if(!w
 function bindOrder(i){
   const s=S.reg[i],P=P_();
   document.querySelectorAll('#aMode button').forEach(b=>b.onclick=()=>{atkMode=b.dataset.m;renderRegion(i);});
-  document.querySelectorAll('#aGoal button').forEach(b=>b.onclick=()=>{atkGoal=b.dataset.g;for(const o of regOrders(i)){o.col=atkGoal==='col';o.sat=atkGoal==='sat';o.loot=atkGoal==='conq'&&lootOn;}renderRegion(i);});
+  document.querySelectorAll('#aGoal button').forEach(b=>b.onclick=()=>{atkGoal=b.dataset.g;if(atkGoal!=='sat')for(const o of regOrders(i)){o.col=atkGoal==='col';o.sat=false;o.loot=atkGoal==='conq'&&lootOn;}renderRegion(i);});
+  document.querySelectorAll('[data-satd]').forEach(b=>b.onclick=()=>satAsk(+b.dataset.satd));
   if($('#aLoot'))$('#aLoot').onclick=()=>{lootOn=!lootOn;for(const o of regOrders(i))if(!o.col&&!o.sat)o.loot=lootOn;renderRegion(i);};
   if($('#aCancel'))$('#aCancel').onclick=()=>{cancelOrder(i,atkMode);refresh();};
   if(!$('#aGo'))return;

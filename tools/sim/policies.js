@@ -147,5 +147,10 @@ globalThis.POLICIES.expert = function () {
       const p = orderEstimate(j, av * 0.6, false); if (p > 0.85 && (!best || p > best.p)) best = { j, p }; }
     if (best) { addOrder(best.j, av * 0.6, true); st.atk++; }
   }
+  if (typeof RINV !== 'undefined') for (const i of regs) { const s = S.reg[i]; if (s.home === S.player) continue;
+    if (s.col && loyOf(s) < 0.3) { decolonize(i); st.decol = (st.decol || 0) + 1; }
+    if (rebelChance(i) < 0.003) continue;
+    for (const k of ['post', 'hlt', 'econ']) if (!riWhy(P, i, k)) { if (P.treasury > riCost(P, i, k) * 3) { buildRi(P, i, k); st.ri = (st.ri || 0) + 1; } break; }
+    if (loyOf(s) < 0.35 && !aidWhy(P, i) && P.treasury > aidCost(P, i) * 4) { giveAid(P, i); st.aid = (st.aid || 0) + 1; } }
   if (cx) for (const i of regs) { const s = S.reg[i]; if (s.home === S.player) continue; if ((!s.pj || !s.pj.garr) && !projCanBuild(P, i, 'garr') && P.treasury > projCost(P, i, 'garr', econ(P))) buildProj(P, i, 'garr', econ(P)); }
 };

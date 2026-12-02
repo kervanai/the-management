@@ -48,3 +48,8 @@ nav{padding-top:2px}
 .rgseg{margin:0 0 10px}
 select.full{width:100%;margin:2px 0 6px}
 select.full{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:15px;appearance:none;-webkit-appearance:none}
+.stbadge{display:block;text-align:center;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-radius:12px;margin:0 0 10px;background:var(--steel);color:var(--text)}
+.stbadge.st_col,.stbadge.st_oldcol{background:#7a3b2e;color:#fff}
+.stbadge.st_conq{background:#8a5a1f;color:#fff}
+.stbadge.st_sat{background:#5a4a8a;color:#fff}
+.stbadge.st_auto,.stbadge.st_integ{background:#2f6b4f;color:#fff}

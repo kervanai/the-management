@@ -162,7 +162,7 @@ function normalizeState(){
   S.opt.cx=S.opt.cx||'c';setTempo();S.strain=S.strain||{};S.colT=S.colT||{};S.led=S.led||[];
   for(const n of S.nat){if(n.cbr===undefined){n.cbr=CBR_N;n.cbr0=CBR_N;}if(n.colony===undefined)n.colony=-1;}
   for(const n of S.nat)if(n.alive&&n._base===undefined){const e=econ(n);n._rev=e.revenue;n._base=e.base;}
-  migratePwr42();migrateFac42();migrateVeh47();
+  migratePwr42();migrateFac42();migrateVeh47();migrateCol50();
   if(!S.ledCur)ledOpen();
 }
 function grudge(did){

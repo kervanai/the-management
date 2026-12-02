@@ -7,9 +7,9 @@ function renderRegion(i){
   const adj=!mine&&isLandAdj(i);
   const sea=!mine&&!adj&&!ally&&canReachBySea(S.player,i);
   const plan=knownPlans().find(p=>p.reg===i),order=S.orders.find(x=>x.reg===i);
-  let html=mine?`<div class="seg rgseg" id="rgSeg">${['pop','mil'].map(k=>`<button data-k="${k}" class="${regSeg===k?'on':''}">${t('rg_'+k)}</button>`).join('')}</div>`:'';
+  const stt=regStatus(i);let html=(stt?`<div class="stbadge ${stt}">${t(stt)}</div>`:'')+(mine?`<div class="seg rgseg" id="rgSeg">${['pop','mil'].map(k=>`<button data-k="${k}" class="${regSeg===k?'on':''}">${t('rg_'+k)}</button>`).join('')}</div>`:'');
   if(mine&&regSeg==='mil'){html+=regMilHTML(i);}else{
-  html+=`<div class="card"><h3>${mine?t('yourLand'):natName(s.o)}${s.home!==s.o?' · '+t('conquered'):''}</h3>
+  html+=`<div class="card"><h3>${mine?t('yourLand'):natName(s.o)}${s.home!==s.o?' · '+(mine&&regStatus(i)?t(regStatus(i)):t('conquered')):''}</h3>
    <div class="kv"><span>${t('pop')}</span><b>${fmtN(s.pop)}</b></div>
    <div class="kv"><span>${t('control')}</span><b class="${s.ctrl<0.45?'neg':''}">${pct(s.ctrl)}</b></div>
    <div class="kv"><span>${t('fort')}</span><b>×${fmtDec(s.fort,1)}${s.mob>S.month?' · '+t('mobilizedS'):''}</b></div>

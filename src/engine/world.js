@@ -49,7 +49,7 @@ function v4NationStep(n,e){
 function v4RegionStep(i,s,n){
   const r=REG[i];
   if(s.pj)for(const k in s.pj){if(s.pj[k].m===S.month&&n.id===S.player)addLog('L_pjDone',{i:PROJ[k].i,v:t('pj_'+k),r:i},'good','me');}
-  const dv=projEff(i,'dev');if(dv)s.dev*=1+dv;
+  const dv=projEff(i,'dev')+(riDone(s,'econ')?0.0015:0);if(dv)s.dev*=1+dv;
   const gw=projEff(i,'grow');if(gw)s.pop*=1+gw;
   if(s.home!==s.o){
     if(s.occ===undefined)s.occ=0;
@@ -58,7 +58,7 @@ function v4RegionStep(i,s,n){
     if(s.integ>0){
       s.integ+=integRate(i,n);
       if(s.ctrl<0.4&&RND()<0.06){s.ctrl=Math.max(0.05,s.ctrl-0.1);if(n.id===S.player){S.mods.push({key:'ap',g:'w',v:-3,t:3});addLog('L_separat',{r:i},'bad','me');}}
-      if(s.integ>=1){s.home=n.id;s.occ=undefined;s.integ=0;s.ctrl=Math.max(s.ctrl,0.85);if(n.id===S.player)addLog('L_integDone',{r:i},'good','me');}
+      if(s.integ>=1){s.home=n.id;s.occ=undefined;s.integ=0;s.ctrl=Math.max(s.ctrl,0.85);s.col=0;delete s.loy;if(n.id===S.player)addLog('L_integDone',{r:i},'good','me');}
     }
   } else {s.occ=undefined;s.integ=0;}
 }

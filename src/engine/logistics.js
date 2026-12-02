@@ -56,7 +56,7 @@ function facCost(n,k){return revOf(n)*FAC[k].k;}
 function facUpCost(n,f){const F=FAC[f.k];return F.lvk?revOf(n)*F.k*(1+F.lvk*f.lv):revOf(n)*F.up*f.lv;}
 function facWhy(n,i,k){const s=S.reg[i];
   if(s.o!==n.id)return 'rq_own';if((k==='port'||k==='nav')&&!REG[i].coast)return 'rq_coast';
-  if(s.occ===0&&s.home!==n.id)return 'rq_occ';if(facCount(i,k)>=facMax(i,k))return 'fq_max';if(catUsed(n,k))return 'fq_month';return null;}
+  if(s.occ===0&&s.home!==n.id&&!FAC_VEH[k])return 'rq_occ';if(facCount(i,k)>=facMax(i,k))return 'fq_max';if(catUsed(n,k))return 'fq_month';return null;}
 function buildFac(n,i,k){if(facWhy(n,i,k))return 0;const c=facCost(n,k);n.treasury-=c;facsOf(i).push({k,lv:1,b:S.month+FAC[k].b,u:[],um:-1,iv:c});(n.act=n.act||{})[facCat(k)]=S.month;return c;}
 function facUpWhy(n,f){if(!facReady(f))return 'fq_build';if(f.up!==undefined)return 'fq_up';if(f.lv>=FAC_MAXLV)return 'fq_maxlv';if(catUsed(n,f.k))return 'fq_month';return null;}
 function upgradeFac(n,i,f){if(facUpWhy(n,f))return 0;const c=facUpCost(n,f);n.treasury-=c;f.up=S.month+(FAC[f.k].upm||(1+f.lv));f.iv=(f.iv||0)+c;(n.act=n.act||{})[facCat(f.k)]=S.month;return c;}

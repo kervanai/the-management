@@ -5,7 +5,7 @@ function recruitCap(n,e){e=e||econ(n);return Math.max(2000,Math.floor((0.12*n.ar
 function disbandCap(n){return Math.max(1000,Math.floor(n.army*(CX()?0.2:0.3)));}
 function recruitRoom(n){if(n.id!==S.player)return Infinity;const used=(n.recM&&n.recM.m===S.month)?n.recM.c:0;return Math.max(0,recruitCap(n)-used);}
 function disbandRoom(n){if(n.id!==S.player)return Infinity;const used=(n.disM&&n.disM.m===S.month)?n.disM.c:0;return Math.max(0,Math.min(n.army,disbandCap(n)-used));}
-function trainCount(n){if(!n.trainQ||!CX())return 0;let c=0;for(const q of n.trainQ)if(q.m>S.month)c+=q.c;return c;}
+function trainCount(n){if(!n.trainQ||!CX())return 0;let c=0;for(const q of n.trainQ)if(q.m>S.month&&q.r===undefined)c+=q.c;return c;}
 function modRoom(n){if(!CX()||n.id!==S.player)return Infinity;const used=(n.modM&&n.modM.m===S.month)?n.modM.c:0;return Math.max(0,Math.floor(n.army*0.08)-used);}
 function eqLock(n,k){return CX()&&n.id===S.player&&n.eqM&&n.eqM[k]===S.month;}
 const CBR_MIN=0.005,CBR_MAX=0.20,CBR_STEP=0.01,CBR_N=0.03;
@@ -23,8 +23,24 @@ function garrNeedReg(i,id){const s=S.reg[i];if(s.home===id||s.occ===2)return 0;r
 function depReserve(n){return Math.max(0,homeArmy(n)-depSum(n.id)-garrisonNeed(n.id)-trainCount(n)*0.5);}
 function depWeight(n,regId,pop){const s=S.reg[regId];const ps=s.pop/Math.max(1,pop);
   if(regId===n.cap)return 1;if(s.home===n.id)return Math.min(0.6,Math.max(0.08,ps*1.6));return Math.min(0.3,Math.max(0.04,ps*0.8));}
-function setDep(i,v){const P=nat(S.player),s=S.reg[i];const cur=s.dep||0;const max=Math.max(cur,Math.min(depCap(i),cur+availableTroops()));v=Math.round(clamp(v,0,max));
+function setDep(i,v){const P=nat(S.player),s=S.reg[i];const cur=s.dep||0;const max=Math.max(cur,resReach(i)?Math.min(depCap(i),cur+availableTroops()):cur);v=Math.round(clamp(v,0,max));
   const add=Math.max(0,v-cur);if(add>0)P.treasury-=add*soldierUnitCost(P)*0.03;s.dep=v;return v;}
+// anayurt yedegi bir bolgeye ancak kendi topraklarindan kara yoluyla ya da ayni denizdeki deniz ussunden gemiyle ulasir
+function resReach(i){if(isCore(i))return true;const seen=new Set(),q=owned(S.player).filter(isCore);q.forEach(k=>seen.add(k));
+  while(q.length){const k=q.shift();for(const j of REG[k].lnb){if(seen.has(j)||S.reg[j].o!==S.player)continue;if(j===i)return true;seen.add(j);q.push(j);}}
+  return REG[i].coast&&readyFacs(S.player,'nav').some(x=>sameSea(x.i,i));}
+function depSources(i){const o=[];if(resReach(i))o.push(-1);for(const j of REG[i].lnb)if(S.reg[j].o===S.player&&(S.reg[j].dep||0)>0)o.push(j);return o;}
+function moveDep(from,to,c){const s=S.reg[to];c=Math.floor(Math.min(c,depCap(to)-(s.dep||0)));if(c<1)return 0;
+  if(from<0){const cur=s.dep||0;return setDep(to,cur+c)-cur;}
+  const f=S.reg[from];c=Math.min(c,f.dep||0);if(c<1)return 0;f.dep-=c;s.dep=(s.dep||0)+c;return c;}
+// bolgeden asker toplama: fethedilen bolgede toplanan asker orada konuslanir, isgal altindaki halk bundan hoslanmaz
+function regWork(i){const s=S.reg[i],r=REG[i];return s.pop*(1-r.e-r.s);}
+function regRecruitCap(i){const P=nat(S.player),s=S.reg[i];let c=Math.min(maxRecruit(P),Math.floor(15*Math.sqrt(regWork(i))*(CX()?1:1.5)*Math.max(0.3,s.ctrl)));
+  if(!isCore(i))c=Math.min(c,depCap(i)-(s.dep||0));return Math.max(0,c);}
+function recruitAt(i,c){const P=nat(S.player),s=S.reg[i];c=Math.floor(Math.min(c,regRecruitCap(i)));if(c<1)return 0;const cost=recruit(P,c);
+  if(!isCore(i)){s.dep=(s.dep||0)+c;if(P.trainQ&&P.trainQ.length)P.trainQ[P.trainQ.length-1].r=i;s.ctrl=Math.max(0.05,s.ctrl-Math.min(0.06,c/Math.max(1,regWork(i))*3));}
+  return cost;}
+function disbandAt(i,c){const P=nat(S.player),s=S.reg[i];if(!isCore(i))c=Math.min(c,s.dep||0);const d=disband(P,c);if(!isCore(i))s.dep=Math.max(0,(s.dep||0)-d);return d;}
 function depThreat(i){let thr=0,who=null;for(const j of REG[i].nb){const m=nat(S.reg[j].o);if(m.id===S.player||sameBloc(m.id,S.player))continue;const p=winProb(attackPower(m,aiCommit(m))*DIFFS[S.opt.diff].edge,localDefense(i).def)*crossMul(m.id,i);if(p>thr){thr=p;who=m.id;}}return {p:thr,who};}
 function depNormalize(n){const t=depSum(n.id);if(t>n.army&&t>0){const k=n.army/t;for(const i of owned(n.id))if(S.reg[i].dep)S.reg[i].dep=Math.floor(S.reg[i].dep*k);}}
 const COL_SH=0.22;

@@ -2,8 +2,8 @@ function lvPips(lv,max){return `<span class="lvp">${Array.from({length:max||5},(
 function facName(i,f,k){return `${regName(i)} · ${t('fac_'+f.k)} ${k}`;}
 function facState(f){if(!facReady(f))return `<span class="warn">${t('fq_buildN',{x:f.b-S.month})}</span>`;if(f.up!==undefined)return `<span class="warn">${t('fq_upN',{x:f.lv+1,y:f.up-S.month})}</span>`;return '';}
 function whyTxt(w){return w?t(w):'';}
-function facRows(k){
-  const P=P_(),list=natFacs(S.player,k),uk=FAC_UNIT[k],seen={};
+function facRows(k,regs){
+  const P=P_(),list=natFacs(S.player,k,regs),uk=FAC_UNIT[k],seen={};
   return list.map(({i,f})=>{const fidx=seen[i]=(seen[i]===undefined?0:seen[i]+1);
     const vk=FAC_VEH[k];if(vk)return vehRowHTML(P,i,f,k,fidx);
     const upW=facUpWhy(P,f),unW=unitWhy(P,f),full=uk&&f.u.length>=facSlots(f);

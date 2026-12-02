@@ -23,14 +23,20 @@ function paintMap(){
 }
 // fetih modunda ulkelerin asker sayisi haritada silik ve kucuk yazilir
 function armyLabels(){const g=$('#gArmy');if(!g)return;if(!S||S.opt.cx==='c'){if(g.childNodes.length)g.innerHTML='';return;}
-  const r=$('#map').getBoundingClientRect(),ppu=Math.min(r.width/vb.w,r.height/vb.h)||0.25,fs=8.5/ppu,P=S.player;
+  const r=$('#map').getBoundingClientRect(),ppu=Math.min(r.width/vb.w,r.height/vb.h)||0.25,fs=10/ppu,P=S.player;
   const rows=[];S.reg.forEach((s,i)=>{const n=nat(s.o);if(!n.alive)return;let v=0;
     if(i===n.cap)v=n.id===P?Math.max(0,n.army-depSum(P)):n.army;else if(n.id===P)v=s.dep||0;if(v<500)return;
-    const a=REG[i].a,sz=Math.sqrt(Math.max(a,1))*ppu;if(n.id!==P&&sz<(i===n.cap?10:16))return;rows.push([i,v]);});
-  g.innerHTML=rows.map(([i,v])=>`<text x="${REG[i].c[0]}" y="${REG[i].c[1]+fs*0.35}" font-size="${fs.toFixed(2)}">${fmt(v)}</text>`).join('');}
+    const c=REG[i].c;if(c[0]<vb.x-50||c[0]>vb.x+vb.w+50||c[1]<vb.y-30||c[1]>vb.y+vb.h+30)return;
+    const sz=Math.sqrt(Math.max(REG[i].a,1))*ppu;if(n.id!==P&&sz<(i===n.cap?7:14))return;rows.push([i,v,n.id===P?1e12:v]);});
+  rows.sort((a,b)=>b[2]-a[2]);const box=[],out=[];
+  for(const [i,v] of rows){const tx=fmt(v),w=tx.length*fs*0.58,c=REG[i].c,b=[c[0]-w/2,c[1]-fs*0.6,c[0]+w/2,c[1]+fs*0.5];
+    if(box.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))continue;box.push(b);
+    out.push(`<text x="${c[0]}" y="${c[1]+fs*0.35}" font-size="${fs.toFixed(2)}" stroke-width="${(fs*0.22).toFixed(2)}">${tx}</text>`);}
+  g.innerHTML=out.join('');}
 
 const VB0={x:0,y:0,w:1600,h:820};let vb={...VB0};
-function applyVB(){$('#map').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);if(typeof S!=='undefined'&&S&&S.reg)armyLabels();}
+function applyVB(){$('#map').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);if(typeof S!=='undefined'&&S&&S.reg&&!lblRaf)lblRaf=requestAnimationFrame(()=>{lblRaf=0;armyLabels();});}
+let lblRaf=0;
 function svgPt(cx,cy){const r=$('#map').getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);
   const ox=(r.width*s-vb.w)/2,oy=(r.height*s-vb.h)/2;return {x:vb.x-ox+(cx-r.left)*s,y:vb.y-oy+(cy-r.top)*s,s};}
 function zoomAt(cx,cy,f){const p=svgPt(cx,cy);const nw=clamp(vb.w*f,40,1800),k=nw/vb.w;vb.x=p.x-(p.x-vb.x)*k;vb.y=p.y-(p.y-vb.y)*k;vb.w=nw;vb.h=vb.h*k;applyVB();}

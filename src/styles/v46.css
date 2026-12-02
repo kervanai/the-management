@@ -44,4 +44,7 @@ nav{padding-top:2px}
 .whybox .wy{display:flex;gap:6px;margin:3px 0}
 .whybox .wy>span{flex:0 0 auto}
 #gArmy{pointer-events:none}
-#gArmy text{text-anchor:middle;font-weight:600;fill:var(--text);opacity:.4;letter-spacing:.02em}
+#gArmy text{text-anchor:middle;font-weight:700;fill:var(--text);fill-opacity:.62;stroke:var(--sea);stroke-opacity:.55;paint-order:stroke;stroke-linejoin:round;letter-spacing:.02em}
+.rgseg{margin:0 0 10px}
+select.full{width:100%;margin:2px 0 6px}
+select.full{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:15px;appearance:none;-webkit-appearance:none}

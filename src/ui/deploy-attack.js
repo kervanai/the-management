@@ -1,6 +1,6 @@
 function depCard(i){
   const P=P_(),s=S.reg[i];if(!depOn(S.player)||owned(S.player).length<2)return '';
-  const cap=depCap(i),cur=s.dep||0,max=Math.min(cap,cur+availableTroops()),need=garrNeedReg(i,S.player),th=depThreat(i),ld=localDefense(i);
+  const cap=depCap(i),cur=s.dep||0,rr=resReach(i),max=rr?Math.min(cap,cur+availableTroops()):cur,need=garrNeedReg(i,S.player),th=depThreat(i),ld=localDefense(i);
   const rl=th.p>0.6?['neg',t('high')]:th.p>0.35?['warn',t('mid')]:['pos',t('low')];
   return `<div class="card"><h3>${t('depTitle')} <span>${hasBase(i)?'🏯 '+t('pj_base'):''}</span></h3>
    <div class="kv"><span>${t('depNow')}</span><b>${fmtN(cur)}</b></div>
@@ -11,11 +11,11 @@ function depCard(i){
    <div class="kv"><span>${t('depReserve')}</span><b>${fmtN(depReserve(P))}</b></div>
    <div class="numrow"><input id="dNum" type="number" inputmode="numeric" min="0" max="${max}" value="${cur}"><button class="btn small gold" id="dSet">${t('depSet')}</button></div>
    <div class="quick" id="dQ">${[['0',0],['+10K',cur+1e4],['+50K',cur+5e4],[t('max'),max]].map(([l,v])=>`<button data-v="${Math.min(max,Math.round(v))}">${l}</button>`).join('')}</div>
-   <div class="note">${t('depNote')}</div></div>`;
+   ${rr?'':`<div class="note warn">${t('depNoRes')}</div>`}<div class="note">${t('depNote')}</div></div>`;
 }
 function bindDep(i){if(!$('#dSet'))return;const P=P_(),s=S.reg[i];
   document.querySelectorAll('#dQ button').forEach(b=>b.onclick=()=>{$('#dNum').value=b.dataset.v;});
-  $('#dSet').onclick=()=>{const cur=s.dep||0,max=Math.min(depCap(i),cur+availableTroops());const v=readNum('dNum',max);if(v===cur)return;
+  $('#dSet').onclick=()=>{const cur=s.dep||0,max=resReach(i)?Math.min(depCap(i),cur+availableTroops()):cur;const v=readNum('dNum',max);if(v===cur)return;
     const add=Math.max(0,v-cur),c=add*soldierUnitCost(P)*0.03;
     act(t('depAsk',{r:i}),[[t('depAskC1',{x:cur,y:v}),null],...(add>0?[[t('depMoveC',{m:c}),false]]:[]),[t('depAskC2'),v>cur]],()=>{setDep(i,v);refresh();});};}
 function depListCard(){if(!depOn(S.player)||owned(S.player).length<2)return '';const P=P_();

@@ -25,7 +25,13 @@
 - Emir kartında şans %50'nin altındaysa "Şansın neden düşük?" kutusu en etkili beş nedeni ve ne yapılacağını yazar: ordu, deniz ve hava kuvvetleri yetersizliği, mesafe, düşman donanması ve hava gücü, tank oranı, teknoloji, moral, mühimmat, savunma donanımı, tek toprak savunması, başkent, tahkimat, arazi, kara üssü, seferberlik, ittifak desteği.
 
 **Harita**
-- Fetih modunda ülkelerin asker sayısı haritada küçük ve silik yazılır (yakınlaştırdıkça daha küçük ülkeler de görünür). Oyuncunun fethettiği bölgelerde oradaki konuşlu asker yazar. Detaylı modda gösterilmez.
+- Fetih modunda ülkelerin asker sayısı haritada küçük ve silik yazılır; yazılar üst üste binmez, yakınlaştırdıkça daha küçük ülkeler de görünür. Oyuncunun fethettiği bölgelerde oradaki konuşlu asker yazar. Detaylı modda gösterilmez.
+
+**Bölge sayfası: Halk ve Ordu**
+- Kendi bölgene dokununca sayfa ikiye ayrılır. "Halk ve ekonomi": nüfus, kontrol, bölge statüsü, vergi hasadı, yatırımlar. "Ordu": konuşlu asker, garnizon, saldırı riski, asker kaydırma, buradan asker toplama ve terhis, bu bölgedeki kara, deniz ve hava üsleri ile tank, gemi ve uçak alımı.
+- Fethedilmiş bölgede toplanan asker orada konuşlanır; işgal altındaki halktan asker almak kontrolü biraz düşürür. Toplanabilecek sayı bölgenin çalışan nüfusuna ve kontrolüne bağlıdır.
+- Asker kaydırma: kara sınırı olan komşu bölgeden ya da anayurttan. Anayurt yedeği bir bölgeye ancak kendi topraklarından kesintisiz kara yoluyla ya da aynı denizdeki bir deniz üssüyle ulaşır.
+- İşgal altındaki bölgeye de kara, deniz ve hava üssü kurulabilir (ekonomik yapılar için hâlâ işgalin bitmesi gerekir).
 
 **Diğer**
 - Faroe Adaları ve Grönland bayrakları düzeltildi (önceden Danimarka bayrağı görünüyordu).

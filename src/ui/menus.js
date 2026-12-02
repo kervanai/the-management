@@ -1,4 +1,4 @@
-let screen='menu',OPT={size:200,diff:1,mode:'bal',cx:'c'},pickQ='',pickSel=null,pickList=[];
+let screen='menu',OPT={size:200,diff:1,mode:'bal',cx:'s'},pickQ='',pickSel=null,pickList=[];
 function renderScreen(){({menu:screenMenu,slots:screenSlots,setup:screenSetup,pick:screenPick})[screen]();}
 function goMenu(){inGame=false;endTutorial();closeSheet();$('#start').classList.remove('hidden');screen='menu';renderScreen();}
 function topBar(back,title){return `<div class="stTop">${back?`<button class="hbtn" id="stBack" aria-label="back"><span class="ico"><svg class="lic"><use href="#i-chevl"/></svg></span></button>`:'<span style="width:38px"></span>'}<b>${title||''}</b><button class="hbtn" id="gear2" aria-label="settings"><span class="ico"><svg class="lic"><use href="#i-gear"/></svg></span></button></div>`;}

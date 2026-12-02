@@ -34,6 +34,8 @@
 - İşgal altındaki bölgeye de kara, deniz ve hava üssü kurulabilir (ekonomik yapılar için hâlâ işgalin bitmesi gerekir).
 
 **Diğer**
+- Yeni oyunda varsayılan oyun tarzı artık Fetih.
+- Tank için yeni simge; Askeriye kartında yeşil asker miğferi geri geldi.
 - Faroe Adaları ve Grönland bayrakları düzeltildi (önceden Danimarka bayrağı görünüyordu).
 
 ## v4.6.0

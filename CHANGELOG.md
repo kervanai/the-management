@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v4.8.1
+
+- Uydu devlet teklifinin cevabı artık hemen gelmiyor: teklif gönderilir, kabul ya da ret ay sonu raporunda görünür. Bekleyen teklif varken aynı ülkeye yeni teklif yapılamaz; diplomasi kartı "Teklif gönderildi" yazar.
+
 ## v4.8.0
 
 **Sömürge artık senin toprağın**

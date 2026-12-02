@@ -2,7 +2,7 @@ function endMonth(){
   if(S.over)return null;
   const P=nat(S.player);
   const rep={month:S.month,battles:[],defenses:[],intel:[],aid:[],start:{treasury:P.treasury,ap:{...P.ap},regs:owned(S.player).length,army:P.army},log0:S.log.length?S.log[0]:null};
-  S.battlesThisMonth=0;S.garrQ=[];
+  S.battlesThisMonth=0;S.garrQ=[];satResolve();
   let away=0;
   const byReg=new Map();for(const o of S.orders){if(!byReg.has(o.reg))byReg.set(o.reg,[]);byReg.get(o.reg).push(o);}
   const routeOK=(md,reg)=>md==='land'?isLandAdj(reg):md==='sea'?canReachBySea(S.player,reg):md==='air'?canReachByAir(S.player,reg):false;

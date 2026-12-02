@@ -1,0 +1,11 @@
+Object.assign(STR.tr,{"L_satSent":"👑 {n} ülkesine uydu devlet olma teklifi gönderildi. Cevap ay sonunda gelecek.","satPend":"Teklif gönderildi, cevap ay sonunda gelecek."});
+Object.assign(STR.en,{"L_satSent":"👑 Satellite demand sent to {n}. The answer comes at the end of the month.","satPend":"Demand sent; the answer comes at the end of the month."});
+Object.assign(STR.de,{"L_satSent":"👑 Satellitenforderung an {n} gesendet. Die Antwort kommt am Monatsende.","satPend":"Forderung gesendet; die Antwort kommt am Monatsende."});
+Object.assign(STR.fr,{"L_satSent":"👑 Exigence de satellite envoyée à {n}. La réponse arrive en fin de mois.","satPend":"Exigence envoyée ; la réponse arrive en fin de mois."});
+Object.assign(STR.es,{"L_satSent":"👑 Exigencia de satélite enviada a {n}. La respuesta llega a fin de mes.","satPend":"Exigencia enviada; la respuesta llega a fin de mes."});
+Object.assign(STR.it,{"L_satSent":"👑 Richiesta di satellite inviata a {n}. La risposta arriva a fine mese.","satPend":"Richiesta inviata; la risposta arriva a fine mese."});
+Object.assign(STR.pt,{"L_satSent":"👑 Exigência de satélite enviada a {n}. A resposta chega no fim do mês.","satPend":"Exigência enviada; a resposta chega no fim do mês."});
+Object.assign(STR.ru,{"L_satSent":"👑 Требование стать сателлитом отправлено: {n}. Ответ придёт в конце месяца.","satPend":"Требование отправлено, ответ придёт в конце месяца."});
+Object.assign(STR.zh,{"L_satSent":"👑 已向 {n} 发出卫星国要求。答复将在月底揭晓。","satPend":"要求已发出，答复将在月底揭晓。"});
+Object.assign(STR.ar,{"L_satSent":"👑 أُرسلت مطالبة التبعية إلى {n}. يأتي الرد في نهاية الشهر.","satPend":"أُرسلت المطالبة، ويأتي الرد في نهاية الشهر."});
+Object.assign(STR.hi,{"L_satSent":"👑 {n} को उपग्रह बनने की माँग भेजी गई। जवाब महीने के अंत में आएगा।","satPend":"माँग भेजी गई, जवाब महीने के अंत में आएगा।"});

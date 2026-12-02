@@ -48,13 +48,15 @@ function regStatus(i){const s=S.reg[i],o=nat(s.o);
 function satChance(id){const A=nat(id),pr=powerRatio(S.player,id);if(pr<1.2)return 0;
   return clamp(0.04+0.16*(pr-1.2)+(S.op[id]||0)/250-(A.bloc>=0?0.15:0),0,0.9);}
 function satWhy(id){const A=nat(id);if(!A.alive||id===S.player)return 'co_mine';if(A.sat===S.player)return 'satAlready';if(sameBloc(id,S.player))return 'co_ally';
-  if((S.dipCd['s'+id]||0)>S.month)return 'satCd';if(powerRatio(S.player,id)<1.2)return 'satWeak';return null;}
-function demandSat(id){const A=nat(id),P=nat(S.player);if(satWhy(id))return null;S.dipCd['s'+id]=S.month+6;
-  if(RND()<satChance(id)){if(A.bloc>=0)leaveBloc(id);if(P.bloc<0){const b=newBloc(S.player,id);S.blocs[b].t='def';}else A.bloc=P.bloc;
-    A.sat=S.player;A.satLoy=65;S.op[id]=Math.max(S.op[id]||0,50);if(A.colony===S.player)A.colony=-1;addLog('L_satNew',{n:id},'good','dip');return 'ok';}
-  S.op[id]=(S.op[id]||0)-25;const w=clamp(0.2+0.2*(pers(A).war-1),0.1,0.45);
-  if(RND()<w){setWar(id,S.player,12);addLog('L_vasWar',{n:id},'bad','dip');return 'war';}
-  addLog('L_vasNo',{n:id},'bad','dip');return 'no';}
+  if((S.satQ||[]).includes(id))return 'satPend';if((S.dipCd['s'+id]||0)>S.month)return 'satCd';if(powerRatio(S.player,id)<1.2)return 'satWeak';return null;}
+// teklif ay sonunda cevaplanir
+function demandSat(id){if(satWhy(id))return null;S.dipCd['s'+id]=S.month+6;(S.satQ=S.satQ||[]).push(id);addLog('L_satSent',{n:id},'','dip');return 'sent';}
+function satResolve(){const q=S.satQ||[];S.satQ=[];const P=nat(S.player);
+  for(const id of q){const A=nat(id);if(!A.alive||A.sat===S.player||sameBloc(id,S.player)||atWar(id,S.player))continue;
+    if(RND()<satChance(id)){if(A.bloc>=0)leaveBloc(id);if(P.bloc<0){const b=newBloc(S.player,id);S.blocs[b].t='def';}else A.bloc=P.bloc;
+      A.sat=S.player;A.satLoy=65;S.op[id]=Math.max(S.op[id]||0,50);if(A.colony===S.player)A.colony=-1;addLog('L_satNew',{n:id},'good','dip');continue;}
+    S.op[id]=(S.op[id]||0)-25;const w=clamp(0.2+0.2*(pers(A).war-1),0.1,0.45);
+    if(RND()<w){setWar(id,S.player,12);addLog('L_vasWar',{n:id},'bad','dip');}else addLog('L_vasNo',{n:id},'bad','dip');}}
 // eski kayitlardaki ulke somurgeleri topraga donusur
 function migrateCol50(){if(S.col50)return;S.col50=true;
   for(const n of S.nat){if(!n.alive||n.colony!==S.player)continue;

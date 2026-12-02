@@ -83,8 +83,8 @@ function satPanel(id){const w=satWhy(id),ch=satChance(id),cd=(S.dipCd['s'+id]||0
   return `<div class="kv"><span>${t('satPow')}</span><b>×${fmtDec(powerRatio(S.player,id),1)}</b></div>
    <div class="kv"><span>${t('satAccept')}</span><b class="${ch>0.5?'pos':ch>0.25?'warn':'neg'}">${pct(ch)}</b></div>
    <div class="note" style="margin:0 0 6px">${t('satPanelNote',{n:id})}</div>
-   ${w?`<div class="note warn" style="margin:0">${w==='satCd'?t('satCd',{x:''+cd}):t(w)}</div>`:`<button class="btn gold" data-satd="${id}" style="width:100%">${t('satAsk')}</button>`}`;}
-function satAsk(id){const ch=satChance(id);act(t('satAskTitle',{n:id}),[[t('vasC1',{s:pct(ch)}),ch>0.4],[t('satAskC2',{n:id}),true],[t('satAskC3'),false]],()=>{const r=demandSat(id);toast(logText(S.log[0]),r==='ok'?'good':'bad');refresh();});}
+   ${w?`<div class="note warn" style="margin:0">${w==='satCd'?t('satCd',{x:''+cd}):t(w,{n:id})}</div>`:`<button class="btn gold" data-satd="${id}" style="width:100%">${t('satAsk')}</button>`}`;}
+function satAsk(id){const ch=satChance(id);act(t('satAskTitle',{n:id}),[[t('vasC1',{s:pct(ch)}),ch>0.4],[t('satAskC2',{n:id}),true],[t('satAskC3'),false]],()=>{if(demandSat(id))toast(logText(S.log[0]));refresh();});}
 function comboHTML(i,c){
   const cb=comboEstimate(i,atkMode,c);if(cb.ps.length<2)return '';
   return `<div class="kv"><span>${t('comboLbl')}</span><b class="${cb.p>0.7?'pos':cb.p>0.4?'warn':'neg'}">${pct(cb.p)}</b></div>

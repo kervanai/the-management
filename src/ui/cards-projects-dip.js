@@ -73,7 +73,7 @@ function dipExtras(id){
     ${war&&!tr?`<button class="btn gold" id="dPeace" ${pcd>0?'disabled':''} style="flex-basis:100%">${t('peaceBtn')}${pcd>0?`<br><small>${t('dipCd',{x:pcd})}</small>`:''}</button>`:''}
     ${!cx?'':taOn?`<span class="chip p">${t('taHave')}</span>`:`<button class="btn small" id="dTA" ${tcd>0||war?'disabled':''}>${t('taBtn')}<br><small>${tcd>0?t('dipCd',{x:tcd}):t('chance',{s:pct(taChance(id))})}</small></button>`}
     ${cx?`<button class="btn small ${emb?'':'red'}" id="dEmb">${emb?t('embLift'):t('embBtn')}</button>`:''}
-    ${vas?`<button class="btn small" id="dVas" ${satWhy(id)?'disabled':''}>${t('satAsk')}<br><small>${satWhy(id)?t('satCd',{x:''+((S.dipCd['s'+id]||0)-S.month)}):t('chance',{s:pct(satChance(id))})}</small></button>`:''}</div>
+    ${vas?`<button class="btn small" id="dVas" ${satWhy(id)?'disabled':''}>${t('satAsk')}<br><small>${satWhy(id)==='satPend'?t('satPend'):satWhy(id)?t('satCd',{x:''+((S.dipCd['s'+id]||0)-S.month)}):t('chance',{s:pct(satChance(id))})}</small></button>`:''}</div>
     ${tr?`<div class="note pos">${t('truceLbl',{x:(S.truce[warKey(id,S.player)]||0)-S.month})}</div>`:''}
     ${embT?`<div class="note neg">${t('embByThem')}</div>`:''}${emb?`<div class="note warn">${t('embOn')}</div>`:''}`;
   return h;

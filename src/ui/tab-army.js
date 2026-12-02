@@ -15,7 +15,7 @@ function renderArmy(){
   <div class="card">
    <div class="soldier">
     <button class="pm minus" id="aDis">-<small>${t('disband')}</small></button>
-    <div class="mid"><div class="ic">🪖</div><div class="num">${fmtN(P.army)}</div><div class="note" style="margin:0">⭐ ${fmtN(P.elite||0)} ${t('elite')} · ${t('ofPop',{s:pct(P.army/e.pop,2)})}</div></div>
+    <div class="mid"><div class="ic noico">🪖</div><div class="num">${fmtN(P.army)}</div><div class="note" style="margin:0">⭐ ${fmtN(P.elite||0)} ${t('elite')} · ${t('ofPop',{s:pct(P.army/e.pop,2)})}</div></div>
     <button class="pm plus" id="aRec">+<small>${t('recruit')}</small></button>
    </div>
    <div class="capline"><span>➖ ${t('disCapL',{x:dr})}</span><span>➕ ${t('recCapL',{x:mr})}</span></div>

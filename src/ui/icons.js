@@ -174,7 +174,7 @@ Object.assign(ICO,{
  home2:'<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/>',
  zin:'<path d="M12 5v14M5 12h14"/>',
  zout:'<path d="M5 12h14"/>',
- tank:'<path d="M3 15h18v3H3zM5 15l1.5-4h9l1.5 4M12 11V9h8"/>',
+ tank:'<rect x="2.5" y="14" width="19" height="5.5" rx="2.75"/><circle cx="7" cy="16.75" r="1"/><circle cx="12" cy="16.75" r="1"/><circle cx="17" cy="16.75" r="1"/><path d="M5 14l1.5-3h11l1.5 3M8.5 11V8.5h6l1 2.5M14.5 9.6H22"/>',
  fortress:'<path d="M3 21V9l3-2 3 2v-4l3-2 3 2v4l3-2 3 2v12zM10 21v-4h4v4"/>',
 });
 const E2I={'🔋':'battery','💎':'gem','🧲':'magnet','🏛':'gov','⚡':'bolt','🗳':'ballot','🏦':'bank','🤝':'deal','🛡':'shield','🕊':'peace','🛢':'barrel','⚖':'scales','⚔':'swords','🏹':'bow','☢':'nuke','⚠':'warn',
@@ -201,7 +201,7 @@ Object.assign(ICO,{
  jet:'<path d="M12 2l1.4 4.4V10l7.6 6v1.8l-7.6-2.4v3.4l2.6 2.1v1.6L12 21.4 8 22.5v-1.6l2.6-2.1v-3.4L3 17.8V16l7.6-6V6.4z"/>',
  newspaper:'<path d="M4 5.5h13v13.5a1.5 1.5 0 0 0 1.5 1.5H5.5A1.5 1.5 0 0 1 4 19z"/><path d="M17 9h3v10a1.5 1.5 0 0 1-3 0"/><path d="M7 9h7M7 12.5h7M7 16h4"/>',
 });
-Object.assign(E2I,{'🛩':'jet','🐎':'horse','🏇':'horse','🗞':'newspaper'});
+Object.assign(E2I,{'🛞':'tank','🛩':'jet','🐎':'horse','🏇':'horse','🗞':'newspaper'});
 
 const icon=(id,cls)=>`<svg class="lic${cls?' '+cls:''}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 function iconSprite(){if(document.getElementById('icoSprite'))return;const d=document.createElement('div');d.id='icoSprite';d.style.display='none';

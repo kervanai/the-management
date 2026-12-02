@@ -1,7 +1,7 @@
 // araclar: kara ussunde tank, deniz ussunde savas gemisi, hava ussunde savas ucagi
 // old: eski sistemde bir birimin kac araca denk geldigi (guc hesaplari eski olcekte kalir)
 const VEH={
- tank:{fac:'lnd',i:'🛡️',cap:[0,150,350,600,900,1300],k:0.012,uk:0.0001,crew:0,old:1},
+ tank:{fac:'lnd',i:'🛞',cap:[0,150,350,600,900,1300],k:0.012,uk:0.0001,crew:0,old:1},
  war: {fac:'nav',i:'🚢',cap:[0,30,60,100,150,220],k:0.05,uk:0.00025,crew:1000,old:10,fp:4000},
  jet: {fac:'afb',i:'🛩️',cap:[0,80,160,240,360,480],k:0.0125,uk:0.00006,crew:100,old:20,fp:2400},
 };

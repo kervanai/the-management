@@ -6,7 +6,7 @@ function basesCards(){
   return `
   <div class="card"><h3>${t('bsPower')}</h3>
    <div class="dgrid">
-    <div><small>🛡️ ${t('vehN_tank')}</small><b>${fmtN(tk)}</b></div>
+    <div><small>🛞 ${t('vehN_tank')}</small><b>${fmtN(tk)}</b></div>
     <div><small>🚢 ${t('vehN_war')}</small><b>${fmtN(vehOp(S.player,'war'))}<span class="mute">/${fmtN(vehCount(S.player,'war'))}</span></b></div>
     <div><small>🛩️ ${t('vehN_jet')}</small><b>${fmtN(vehOp(S.player,'jet'))}<span class="mute">/${fmtN(vehCount(S.player,'jet'))}</span></b></div>
     <div><small>⚔️ ${t('tankAtt')}</small><b class="pos">+${pct(tankMul(P,'att'))}</b></div>
@@ -14,7 +14,7 @@ function basesCards(){
     <div><small>🛡️ ${t('airDef')}</small><b class="pos">+${pct(dm)}</b></div>
    </div>
    <div class="kv" style="margin-top:6px"><span>${t('tankRatioL')}</span><b>${pct(tr)} · ${t('tankFull',{x:''+fmtN(tanksFor(P,1))})}</b></div>
-   ${nbs.length?`<div class="note" style="margin-top:8px">${t('bsRivals')}</div>${nbs.map(id=>`<div class="kv"><span>${flagHTML(id,14)} ${natName(id)}</span><b>🛡️ ${fmtN(vehCount(id,'tank'))} · 🚢 ${fmtN(vehCount(id,'war'))} · 🛩️ ${fmtN(vehCount(id,'jet'))}</b></div>`).join('')}`:''}
+   ${nbs.length?`<div class="note" style="margin-top:8px">${t('bsRivals')}</div>${nbs.map(id=>`<div class="kv"><span>${flagHTML(id,14)} ${natName(id)}</span><b>🛞 ${fmtN(vehCount(id,'tank'))} · 🚢 ${fmtN(vehCount(id,'war'))} · 🛩️ ${fmtN(vehCount(id,'jet'))}</b></div>`).join('')}`:''}
    <div class="note">${t('bsNote2')}</div></div>
   ${crewCard()}
   <div class="card" data-k="lnd"><h3>${t('bsLand')} <span>${natFacs(S.player,'lnd').length}/${mx('lnd')} ${catLine('lnd')}</span></h3>

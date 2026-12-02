@@ -33,7 +33,7 @@ function routeInfo(i,m){const s=S.reg[i],o=nat(s.o),P=P_();
   if(m==='land'){const la=landAvail(i),tb=tankMul(P,'att');
     return `<div class="kv"><span>${t('srcLbl')}</span><b>${[la.res>0||bordersHome(i)?`🏠 ${fmtN(la.res)}`:'',...la.regs.map(k=>`🏳️ ${regName(k)} ${fmtN(la.by[k])}`)].filter(Boolean).join(' · ')}</b></div>
      ${!bordersHome(i)?`<div class="note" style="margin:0 0 4px">${t('stageNote')}</div>`:!owned(S.player).some(k=>isCore(k)&&REG[k].lnb.includes(i))?`<div class="note" style="margin:0 0 4px">🤝 ${t('viaAlly',{n:S.reg[transitVia(i)].o})}</div>`:''}
-     <div class="kv"><span>🛡️ ${t('tankLbl',{x:''+vehCount(S.player,'tank')})}</span><b class="${tb>0?'pos':''}">×${fmtDec(1+tb,2)}</b></div>`;}
+     <div class="kv"><span>🛞 ${t('tankLbl',{x:''+vehCount(S.player,'tank')})}</span><b class="${tb>0?'pos':''}">×${fmtDec(1+tb,2)}</b></div>`;}
   if(m==='sea'){const dd=seaDistance(S.player,i);
     return `<div class="kv"><span>${t('seaDist')}</span><b>${t('kmFmt',{x:dd*KM_PER_UNIT})} / ${t('kmFmt',{x:seaMaxKm(S.player,i)})}</b></div><div class="kv"><span>${t('seaPen')}</span><b class="neg">×${fmtDec(SEA_PEN,2)}</b></div><div class="kv"><span>${t('distMul')}</span><b class="${distFactor(dd)<1?'neg':''}">×${fmtDec(distFactor(dd),2)}</b></div>
      <div class="kv"><span>${t('navEdgeL')} (🚢 ${fmtN(vehOp(S.player,'war'))} / ${fmtN(vehOp(s.o,'war'))})</span><b class="${navEdge(S.player,s.o)>=1?'pos':'neg'}">×${fmtDec(navEdge(S.player,s.o),2)}</b></div>
@@ -92,7 +92,7 @@ function homeHTML(i,c){
    ${r1.who!==null?`<div class="kv"><span>⚠️ ${t('homeRisk',{n:r1.who})}</span><b><span class="${cls(r0.p)}">${pct(r0.p)}</span> → <span class="${cls(r1.p)}">${pct(r1.p)}</span></b></div>`:''}
    <div class="note ${sh>0.5?'warn':''}" style="margin:0 0 6px">${t(sh>0.5?'homeWarnHi':'homeWarnLo')}</div>`;
 }
-const WHY_IC={more:'🪖',army:'🪖',navy:'🚢',airf:'🛩️',dist:'📏',adist:'📏',nav:'⚓',air:'✈️',cg:'🚤',tank:'🛡️',tech:'🔬',mor:'😟',ammo:'💣',deq:'🧱',home:'🏠',cap:'🏛️',fort:'🏰',terr:'⛰️',base:'🏯',mob:'📣',ally:'🤝'};
+const WHY_IC={more:'🪖',army:'🪖',navy:'🚢',airf:'🛩️',dist:'📏',adist:'📏',nav:'⚓',air:'✈️',cg:'🚤',tank:'🛞',tech:'🔬',mor:'😟',ammo:'💣',deq:'🧱',home:'🏠',cap:'🏛️',fort:'🏰',terr:'⛰️',base:'🏯',mob:'📣',ally:'🤝'};
 function whyHTML(i,m,c,p){if(p>=0.5||c<1)return '';const ws=oddsWhy(i,m,c);if(!ws.length)return '';
   return `<div class="wyh">${t('whyLow')}</div>${ws.map(w=>`<div class="wy"><span>${WHY_IC[w.k]||'•'}</span><div>${t('wy_'+w.k,w.v)}</div></div>`).join('')}`;}
 function bindOrder(i){

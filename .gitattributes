@@ -1,0 +1,22 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.mp3 binary
+*.ttf binary
+*.woff2 binary
+*.gz binary
+*.jar binary
+
+index.html linguist-generated
+src/data/map.js linguist-generated
+src/data/names-i18n.js linguist-generated
+src/data/res-img.js linguist-generated
+src/data/logo.js linguist-generated
+src/i18n/lang/*.js linguist-generated
+tools/logo/font-data.js linguist-generated
+docs/sim/** linguist-generated
+android/** linguist-vendored
+ios/** linguist-vendored

@@ -1,4 +1,4 @@
-// Bir bölgeyi diğerine katar (çokgen birleşimi) ve harita numaralarını yeniden düzenler. v4.2'de 146 > 170 birleşmesi için kullanıldı.
+// Bir bölgeyi diğerine katar (çokgen birleşimi) ve harita numaralarını yeniden düzenler.
 // Gerekir: npm i --no-save polygon-clipping   Kullanım: node tools/map/merge.cjs (betikteki bölge adlarını düzenle)
 const fs=require('fs');const pc=require('polygon-clipping');
 const P=require('path').resolve(__dirname,'../../src/data/map.js');

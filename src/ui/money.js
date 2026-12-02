@@ -1,5 +1,5 @@
 // reklamlar (AdMob) ve premium satin alimi. tarayicida hicbiri calismaz.
-// yayindan once: test:false yap, gercek reklam birimi kimliklerini yaz (docs/YAYIN.md)
+// yayindan once: test:false yap ve gercek reklam birimi kimliklerini yaz
 const ADS={
   test:true,
   ios:{inter:'ca-app-pub-3940256099942544/4411468910',reward:'ca-app-pub-3940256099942544/1712485313'},

@@ -35,7 +35,7 @@ export function loadEngineFast({ seed, extra = '' } = {}) {
   const src = ENGINE_FILES.map(p => fs.readFileSync(path.join(ROOT, p), 'utf8')).join('\n;\n');
   const wrapped = `(function(){const Math=__M;\n${src}\n;buildStatic(MAP);\n${extra}\n;
     const __PROD0=REG.map(r=>({...r.prod}));
-    // Hızlandırma (yalnızca simülasyon): owned() sonucu, herhangi bir bölgenin sahibi değişene kadar önbellekte tutulur.
+    // yalnizca simulasyonda: owned() sonucu bir bolgenin sahibi degisene kadar onbellekte tutulur
     let __ov=0,__ocv=-1,__hooked=false;const __oc=new Map();const __ownedOrig=owned;
     owned=function(id){if(!__hooked)return __ownedOrig(id);if(__ocv!==__ov){__oc.clear();__ocv=__ov;}let a=__oc.get(id);if(!a){a=__ownedOrig(id);__oc.set(id,a);}return a.slice();};
     function __hook(){__hooked=true;__ov++;for(const s of S.reg){let v=s.o;Object.defineProperty(s,'o',{get(){return v},set(x){if(x!==v){v=x;__ov++;}},enumerable:true,configurable:true});}}

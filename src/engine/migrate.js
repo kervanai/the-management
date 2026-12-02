@@ -62,7 +62,7 @@ function migratePwr42(){
   for(let i=0;i<S.reg.length;i++){const s=S.reg[i];if(!s.pj)continue;
     for(const k in map)if(s.pj[k]){const [fk,lv]=map[k];facsOf(i).push({k:fk,lv,b:s.pj[k].m,u:[],um:-1,iv:s.pj[k].c||0});delete s.pj[k];}}
 }
-// 4.7: gemi, ucak ve tank artik adetle tutulur; eski tank donanimi kara ussundeki tanklara doner
+// gemi, ucak ve tank adetle tutulur; eski tank donanimi kara ussundeki tanklara doner
 function migrateVeh47(){
   if(S.veh47)return;S.veh47=true;
   for(const s of S.reg)for(const f of (s.fac||[])){if(!FAC_VEH[f.k])continue;

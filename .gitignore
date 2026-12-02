@@ -7,3 +7,10 @@ Thumbs.db
 .idea/
 .netlify/
 www/
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+key.properties

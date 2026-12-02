@@ -3,6 +3,13 @@
   "version": "4.9.1",
   "private": true,
   "description": "Dünya haritası üzerinde ülke yönetilen, çevrimdışı çalışan 2 boyutlu mobil strateji oyunu.",
+  "author": "Melih Durmazoğlu",
+  "license": "UNLICENSED",
+  "homepage": "https://melihdurmazoglu.github.io/the-management/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/melihdurmazoglu/the-management.git"
+  },
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",

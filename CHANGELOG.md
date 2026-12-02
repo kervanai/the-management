@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## v4.9.1
+
+- Öğretici oyunun son haline göre yenilendi (11 dil). Yeni adımlar: enerji, harita, bölge sayfasının Halk ve ekonomi ile Ordu sekmeleri, sefer amacı (Fetih, Sömürge, Uydu) ve zaferden sonrası (garnizon, sadakat, ayaklanma, özerklik, entegrasyon). Destek, ayarlar, diplomasi, yönetim, ülke özellikleri, savunma sanayii, üsler, sefer emirleri, hedefler, deniz hedefleri ve kapanış metinleri güncellendi. Artık var olmayan konuşlanma kartı adımı kaldırıldı.
+- Ekranda bulunmayan bir öğeyi gösteren adım atlanır; adım sayacı yalnızca o modda gösterilen adımları sayar.
+
 ## v4.9.0
 
 - Müzik değişti: eski tema kaldırıldı, 7 yeni sakin parça eklendi (Nostalgic, Soft, Safe, Strategy, Rule, Conquer, Trail to War). Hepsi aynı düşük ses seviyesine getirildi, ani yükselmeler yumuşatıldı.

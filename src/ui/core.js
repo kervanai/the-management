@@ -15,6 +15,15 @@ if(!_hadSet)SET.lang='en';
 if(!SET.mus43){SET.music=true;SET.mus43=1;}
 if(!LANGS.some(l=>l.id===SET.lang))SET.lang='en';
 LANG=SET.lang;
+function trkHTML(){const mix=isMix(),sel=mixIds();
+  return `<div class="trk"><div class="trkL">${t('musTrack')}</div>
+   ${MUSIC.map(m=>`<button class="trkR ${!mix&&SET.track===m.id?'on':''}" data-trk="${m.id}"><span class="rd"></span>${trkName(m.id)}</button>`).join('')}
+   <button class="trkR ${mix?'on':''}" data-trk="mix"><span class="rd"></span>${t('musMix')}</button>
+   ${mix?`<div class="trkMix"><small>${t('musMixD')}</small>${MUSIC.map(m=>`<label class="chk"><input type="checkbox" data-mix="${m.id}" ${sel.includes(m.id)?'checked':''}>${trkName(m.id)}</label>`).join('')}</div>`:''}</div>`;}
+function bindTrk(){if(!$('#trkBox'))return;
+  document.querySelectorAll('[data-trk]').forEach(b=>b.onclick=()=>{SET.track=b.dataset.trk;saveSet();$('#trkBox').innerHTML=trkHTML();bindTrk();musicPick();});
+  document.querySelectorAll('[data-mix]').forEach(c=>c.onchange=()=>{const ids=[...document.querySelectorAll('[data-mix]')].filter(x=>x.checked).map(x=>x.dataset.mix);
+    if(!ids.length){c.checked=true;toast(t('musMixMin'));return;}SET.mixSel=ids;saveSet();musicPick();});}
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}}
 function openSettings(){
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${t('settings')}</h2>
@@ -23,6 +32,7 @@ function openSettings(){
    ${inGame?`<div class="switch nightRow" style="border-top:0;margin-top:-10px"><span class="swl"><b>${t('askEnd')}</b><small>${t('askEndD')}</small></span><button class="toggle ${SET.askEnd!==false?'on':''}" id="askT"></button></div>`:''}
    <div class="opt"><b>${t('music')}</b>
     <div class="switch"><span class="mute">${musicAvailable()?t('musicOn'):t('musicNone')}</span><button class="toggle ${SET.music&&musicAvailable()?'on':''}" id="musT" ${musicAvailable()?'':'disabled'} aria-label="music"></button></div>
+    ${musicAvailable()?`<div id="trkBox">${trkHTML()}</div>`:''}
     <div class="sl"><div class="top"><b>🔊 ${t('volume')}</b><span id="volV">${Math.round(SET.vol*100)}</span></div><input type="range" id="vol" min="0" max="1" step="0.05" value="${SET.vol}"></div>
    </div>
    ${statsRow()}
@@ -33,6 +43,7 @@ function openSettings(){
   bindThemeSeg();
   if($('#askT'))$('#askT').onclick=()=>{SET.askEnd=SET.askEnd===false;saveSet();$('#askT').classList.toggle('on',SET.askEnd!==false);};
   $('#vol').oninput=e=>{SET.vol=+e.target.value;$('#volV').textContent=Math.round(SET.vol*100);saveSet();musicVol();};
+  bindTrk();
   if($('#musT'))$('#musT').onclick=()=>{SET.music=!SET.music;saveSet();$('#musT').classList.toggle('on',SET.music);if(SET.music)musicPlay();else musicStop();};
   $('#setOk').onclick=()=>$('#modalRoot').innerHTML='';
   if($('#setTut'))$('#setTut').onclick=()=>{$('#modalRoot').innerHTML='';startTutorial();};

@@ -128,13 +128,13 @@ Eski logo taslakları `src/assets/logo/taslaklar/` altında; `tools/logo/logo.ht
 
 ### Müzik
 
-MP3/M4A dosyalarını `public/music/` klasörüne koy ve `src/data/music.js` içindeki listeye ekle:
+MP3 dosyalarını `public/music/` klasörüne koy ve `src/data/music.js` listesine `{id,src}` olarak ekle; adı `mus_<id>` metniyle (tüm dillerde) gösterilir:
 
 ```js
-const MUSIC=[{src:'public/music/ana-tema.mp3',t:'Ana tema'}];
+const MUSIC=[{id:'soft',src:'public/music/soft.mp3'}, ...];
 ```
 
-Ayarlar > Müzik açılınca sırayla, döngüde çalar. Tek dosyalık `The_Management.html` müziği gömülü taşır; `dist/index.html` ve web sürümü `public/music/` klasöründen okur. Telefon dostu boyut için 128-160 kbps MP3, parça başına 2-3 dakika yeterli.
+Ayarlar > Müzik'te oyuncu tek bir şarkı (döngüde) ya da Mix seçer; Mix'te işaretlenen şarkılar rastgele sırayla, aynı şarkı arka arkaya gelmeden çalar. Tek dosyalık `The_Management.html` müzikleri gömülü taşır; web sürümü `public/music/` klasöründen okur. Parçalar -20 LUFS, 96 kbps olarak hazırlandı (ffmpeg acompressor + iki geçişli loudnorm).
 
 ---
 

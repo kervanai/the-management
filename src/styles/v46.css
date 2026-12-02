@@ -53,3 +53,14 @@ select.full{padding:10px 12px;border-radius:12px;border:1px solid var(--line);ba
 .stbadge.st_conq{background:#8a5a1f;color:#fff}
 .stbadge.st_sat{background:#5a4a8a;color:#fff}
 .stbadge.st_auto,.stbadge.st_integ{background:#2f6b4f;color:#fff}
+
+.trk{margin:4px 0 8px;border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.trkL{font-size:12px;color:var(--mute);margin:4px 0 2px}
+.trkR{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:9px 2px;font-size:14px;color:var(--text);text-align:start;cursor:pointer}
+.trkR+.trkR{border-top:1px solid var(--line)}
+.trkR .rd{width:16px;height:16px;border-radius:50%;border:2px solid var(--mute);flex:none;box-sizing:border-box}
+.trkR.on .rd{border:5px solid var(--text)}
+.trkR.on{font-weight:600}
+.trkMix{padding:2px 0 6px;padding-inline-start:26px}
+.trkMix small{display:block;color:var(--mute);font-size:12px;margin:0 0 4px}
+.trkMix .chk{display:flex;gap:8px;align-items:center;padding:2px 0;margin:4px 0;font-size:13.5px}

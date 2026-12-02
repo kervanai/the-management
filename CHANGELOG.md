@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## v4.9.0
+
+- Müzik değişti: eski tema kaldırıldı, 7 yeni sakin parça eklendi (Nostalgic, Soft, Safe, Strategy, Rule, Conquer, Trail to War). Hepsi aynı düşük ses seviyesine getirildi, ani yükselmeler yumuşatıldı.
+- Ayarlar > Müzik'te şarkı seçimi: tek şarkı döngüde çalar ya da Mix seçilir. Mix'te işaretlenen şarkılar rastgele sırayla çalar, aynı şarkı arka arkaya gelmez. Şarkı adları 11 dile çevrildi.
+
 ## v4.8.1
 
 - Uydu devlet teklifinin cevabı artık hemen gelmiyor: teklif gönderilir, kabul ya da ret ay sonu raporunda görünür. Bekleyen teklif varken aynı ülkeye yeni teklif yapılamaz; diplomasi kartı "Teklif gönderildi" yazar.

@@ -1,6 +1,6 @@
 // enerji: her ay 10 gider. normal: en fazla 60, saatte +10, reklam +20.
-// premium: en fazla 150, yarim saatte +10, reklam +30. reklam ikisinde de gunde en fazla 3.
-const ENERGY={cost:10,web:true,adsPerDay:3,
+// premium: en fazla 150, yarim saatte +10, reklam +30. reklam ikisinde de gunde en fazla 2.
+const ENERGY={cost:10,web:true,adsPerDay:2,
   free:{max:60,regen:10,every:3600e3,ad:20},
   prem:{max:150,regen:10,every:1800e3,ad:30}};
 // yayindan sonra magaza sayfalari

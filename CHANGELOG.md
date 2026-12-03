@@ -5,6 +5,7 @@
 - 3. fethin ardından, ay raporu kapanınca bir kez Apple ve Google'ın kendi puanlama penceresi açılır. Aynı anda geçiş reklamı gösterilmez. Puan karşılığı ödül yoktur (mağaza kuralları).
 - Enerji ilk kez bitince reklam penceresi yerine ödülsüz +30 enerjilik hoş geldin hediyesi verilir. Sonraki seferlerde her zamanki pencere gelir.
 - Hatırlatma bildirimi (yerel, sunucusuz): oyuncu 3 ve 7 gün girmezse kısa bir bildirim. İzin ilk ay raporundan sonra istenir; Ayarlar > Hatırlatmalar ile kapatılır. 11 dil.
+- Ödüllü reklam sınırı günde 3'ten 2'ye indi (Premium dahil).
 - Android: kesin alarm izni kaldırıldı, bildirim çubuğu için tek renk taç simgesi eklendi.
 
 ## v4.9.2

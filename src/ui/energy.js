@@ -4,7 +4,7 @@ const ENERGY={cost:10,web:true,adsPerDay:3,
   free:{max:60,regen:10,every:3600e3,ad:20},
   prem:{max:150,regen:10,every:1800e3,ad:30}};
 // yayindan sonra magaza sayfalari
-const STORE_URL={ios:'',android:'https://play.google.com/store/apps/details?id=com.melihdurmazoglu.themanagement'};
+const STORE_URL={ios:'',android:'https://play.google.com/store/apps/details?id=com.themanagement.app'};
 const EN_KEY='tm-energy';
 
 const enCfg=()=>Money.adFree?ENERGY.prem:ENERGY.free;

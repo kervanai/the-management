@@ -1,4 +1,4 @@
-package com.melihdurmazoglu.themanagement;
+package com.themanagement.app;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v4.9.2
+
+- Anonim oyun istatistikleri ve oyun içi geri bildirim Supabase'e bağlandı; yönetim paneli (`public/admin.html`) aynı projeyi okur. İstatistikler Ayarlar'dan kapatılabilir.
+
 ## v4.9.1
 
 - Öğretici oyunun son haline göre yenilendi (11 dil). Yeni adımlar: enerji, harita, bölge sayfasının Halk ve ekonomi ile Ordu sekmeleri, sefer amacı (Fetih, Sömürge, Uydu) ve zaferden sonrası (garnizon, sadakat, ayaklanma, özerklik, entegrasyon). Destek, ayarlar, diplomasi, yönetim, ülke özellikleri, savunma sanayii, üsler, sefer emirleri, hedefler, deniz hedefleri ve kapanış metinleri güncellendi. Artık var olmayan konuşlanma kartı adımı kaldırıldı.

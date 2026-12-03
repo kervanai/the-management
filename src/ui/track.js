@@ -1,5 +1,5 @@
 // supabase projesi: Settings > API. url ve publishable (anon) anahtar buraya
-const BACKEND={url:'',key:''};
+const BACKEND={url:'https://orrjcurlafhzvljxwmst.supabase.co',key:'sb_publishable_rtMSM_41tfU_Hsvg5-9JIw_og8Lu0O1'};
 const TQ_KEY='tm-q',UID_KEY='tm-uid';
 
 const TZ_CC={'Europe/Istanbul':'TR','Asia/Istanbul':'TR','Europe/Berlin':'DE','Europe/London':'GB','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Rome':'IT',

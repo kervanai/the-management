@@ -66,7 +66,7 @@ function energyInfo(out){
       :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`):''}`;};
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>⚡ ${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
     <div class="clist" style="margin:12px 0">
-     ${native&&!Money.adFree?`<button class="btn" id="enPrem">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>`:''}</div>
+     ${native&&!Money.adFree?`<button class="btn" id="enPrem">${premBuyLbl()}</button>`:''}</div>
     <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>
     <button class="elink" id="enRate">${t('rateBtn')}</button></div></div>`;
   let busyAd=false;
@@ -83,7 +83,7 @@ function energyInfo(out){
   const tm=setInterval(()=>{const el=$('#enBody');if(!el){clearInterval(tm);return;}if(busyAd)return;
     const k=sig();if(k!==last){last=k;el.innerHTML=body();bind();energyChip();}else if($('#enT'))$('#enT').textContent=timer();},1000);
   $('#enNo').onclick=()=>{clearInterval(tm);$('#modalRoot').innerHTML='';};
-  if($('#enPrem'))$('#enPrem').onclick=async()=>{const ok=await Money.buy();clearInterval(tm);$('#modalRoot').innerHTML='';toast(ok?'✓ '+t('noAdsThanks'):'⚠️ '+t('purchFail'),ok?'good':'bad');energyChip();};
+  if($('#enPrem'))$('#enPrem').onclick=()=>{clearInterval(tm);openPremium(()=>energyInfo(out));};
   $('#enRate').onclick=()=>askReview();
 }
 

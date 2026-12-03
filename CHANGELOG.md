@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v4.10.1
+- Premium ekranı: ücretsiz ve Premium karşılaştırması, satın alma, geri yükleme, gizlilik ve kullanım koşulları bağlantıları. Ayarlar ve enerji penceresindeki Premium düğmeleri bu ekranı açar.
+- Premium açıklamaları düzeltildi: kalkan reklamlar geçiş reklamları, isteğe bağlı ödüllü reklamlar duruyor.
+
 ## v4.10.0
 
 - 3. fethin ardından, ay raporu kapanınca bir kez Apple ve Google'ın kendi puanlama penceresi açılır. Aynı anda geçiş reklamı gösterilmez. Puan karşılığı ödül yoktur (mağaza kuralları).

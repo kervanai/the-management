@@ -86,10 +86,47 @@ function noAdsCard(){
   if(!CAP)return '';
   if(Money.adFree)return `<div class="opt"><b>${t('noAdsT')}</b><p>✓ ${t('noAdsOwned')}</p></div>`;
   return `<div class="opt"><b>${t('noAdsT')}</b><p>${t('noAdsD')}</p>
-   <button class="btn gold" id="naBuy" style="width:100%;margin-bottom:6px">${t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'')}</button>
+   <button class="btn gold" id="naBuy" style="width:100%;margin-bottom:6px">${premBuyLbl()}</button>
    <button class="btn" id="naRes" style="width:100%">${t('restorePurch')}</button></div>`;
 }
 function bindNoAds(){
-  if($('#naBuy'))$('#naBuy').onclick=async()=>{const ok=await Money.buy();toast(ok?'✓ '+t('noAdsThanks'):'⚠️ '+t('purchFail'),ok?'good':'bad');openSettings();};
+  if($('#naBuy'))$('#naBuy').onclick=()=>openPremium(openSettings);
   if($('#naRes'))$('#naRes').onclick=async()=>{const ok=await Money.restore();toast(ok?'✓ '+t('noAdsOwned'):t('restoreNone'),ok?'good':'warn');openSettings();};
+}
+
+const TERMS_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const premBuyLbl=()=>t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'');
+const CROWN='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M7 34 4 14l11 8 9-13 9 13 11-8-3 20z" fill="#f5b70a" stroke="#9a6b00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="36" width="34" height="5" rx="2" fill="#d99a06" stroke="#9a6b00" stroke-width="2"/><circle cx="24" cy="25" r="3" fill="#fff6d6"/></svg>';
+
+// premium ekrani. ayarlardan ve enerji penceresinden acilir, back kapaninca donulecek ekran
+function openPremium(back){
+  const F=ENERGY.free,P=ENERGY.prem,own=Money.adFree;
+  const rate=c=>t('premRate',{v:''+c.regen,k:''+c.every/60e3});
+  const row=(k,a,b)=>`<tr><th>${t(k)}</th><td>${a}</td><td class="pmOn">${b}</td></tr>`;
+  $('#modalRoot').innerHTML=`<div class="modal prem"><div class="box">
+   <button class="pmX" id="pmX" aria-label="${t('close')}">✕</button>
+   <div class="pmHead"><div class="pmBadge">${CROWN}</div><h2>Premium</h2><p>${t('premSub')}</p></div>
+   <table class="pmTab"><thead><tr><th></th><th>${t('premFree')}</th><th class="pmOn">Premium</th></tr></thead><tbody>
+    ${row('premRowAds',t('premYes'),t('premNo'))}
+    ${row('premRowMax',''+F.max,''+P.max)}
+    ${row('premRowRegen',rate(F),rate(P))}
+    ${row('premRowAd','+'+F.ad,'+'+P.ad)}
+   </tbody></table>
+   <p class="pmNote">${t('premAdNote')}</p>
+   ${own?`<p class="pmOwn">✓ ${t('noAdsOwned')}</p>`:`<button class="btn gold pmBuy" id="pmBuy">${premBuyLbl()}</button>
+   <button class="btn pmRes" id="pmRes">${t('restorePurch')}</button>`}
+   <p class="pmFine">${t('premOnce')}</p>
+   <p class="pmLinks"><a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy')}</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">${t('premTerms')}</a></p>
+  </div></div>`;
+  const close=()=>{$('#modalRoot').innerHTML='';if(back)back();};
+  $('#pmX').onclick=close;
+  if(!Money.price&&CAP&&!own)Money.loadPrice().then(()=>{if($('#pmBuy'))$('#pmBuy').textContent=premBuyLbl();});
+  let busy=false;
+  const run=async(btn,fn,okMsg,failMsg,failType)=>{
+    if(busy)return;if(!CAP){toast(t('premWeb'),'warn');return;}
+    busy=true;btn.disabled=true;const ok=await fn();busy=false;
+    energyChip();toast(ok?'✓ '+okMsg:failMsg,ok?'good':failType);
+    if(ok)close();else btn.disabled=false;};
+  if($('#pmBuy'))$('#pmBuy').onclick=e=>run(e.currentTarget,()=>Money.buy(),t('noAdsThanks'),'⚠️ '+t('purchFail'),'bad');
+  if($('#pmRes'))$('#pmRes').onclick=e=>run(e.currentTarget,()=>Money.restore(),t('noAdsOwned'),t('restoreNone'),'warn');
 }

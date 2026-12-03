@@ -5,10 +5,10 @@
   "description": "Dünya haritası üzerinde ülke yönetilen, çevrimdışı çalışan 2 boyutlu mobil strateji oyunu.",
   "author": "Melih Durmazoğlu",
   "license": "UNLICENSED",
-  "homepage": "https://melihdurmazoglu.github.io/the-management/",
+  "homepage": "https://kervanai.github.io/the-management/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/melihdurmazoglu/the-management.git"
+    "url": "https://github.com/kervanai/the-management.git"
   },
   "type": "module",
   "scripts": {

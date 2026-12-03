@@ -10,7 +10,7 @@ const ADS={
 };
 // premium (omur boyu): gecis reklami yok, 150 enerji, yarim saatte +10, odullu reklam +30
 const NOADS={id:'premium_lifetime',type:'inapp'};
-const PRIVACY_URL='https://melihdurmazoglu.github.io/the-management/public/privacy.html';
+const PRIVACY_URL='https://kervanai.github.io/the-management/public/privacy.html';
 
 const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:0,start:Date.now(),price:null,AdMob:null,IAP:null,
   get adFree(){return !!SET.adFree;},

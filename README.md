@@ -2,7 +2,7 @@
 
 Dünya haritası üzerinde bir ülkeyi yönettiğin, çevrimdışı çalışan 2 boyutlu mobil strateji oyunu. Her tur bir ay: vergiyi, bütçeyi, halkın memnuniyetini, ekonomiyi, limanları, orduyu ve diplomasiyi sen yönetirsin.
 
-**Oyna:** https://melihdurmazoglu.github.io/the-management/
+**Oyna:** https://kervanai.github.io/the-management/
 
 - İnternet, hesap ya da sunucu gerektirmez; ilk açılıştan sonra çevrimdışı çalışır.
 - iPhone ve Android için tasarlandı (Capacitor), tarayıcıda ve masaüstünde de oynanır.

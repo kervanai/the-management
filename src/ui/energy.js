@@ -87,7 +87,7 @@ function energyInfo(out){
   $('#enRate').onclick=()=>askReview();
 }
 
-// puan istegi yalnizca oyuncu isteyince; odul verilmez (Apple ve Google kurallari)
+// puan istegi oyuncu isteyince ya da 3. fetihten sonra bir kez (engage.js); odul verilmez (Apple ve Google kurallari)
 function askReview(){
   const R=capPlugin('InAppReview');if(R){R.requestReview().catch(()=>{});return;}
   const plat=/iPhone|iPad|Mac/.test(navigator.userAgent)?'ios':'android',u=STORE_URL[plat]||STORE_URL.ios||STORE_URL.android;
@@ -97,7 +97,7 @@ function askReview(){
 {const prev=$('#endBtn').onclick;
   $('#endBtn').onclick=()=>{
     if(busy||S.over)return;
-    if(!Energy.has()){energyInfo(true);Track.ev('energy_out',{month:S.month});return;}
+    if(!Energy.has()){if(Engage.giftOnce())return;energyInfo(true);Track.ev('energy_out',{month:S.month});return;}
     prev();
   };}
 setInterval(()=>{if(inGame)energyChip();},30e3);

@@ -15,6 +15,10 @@
       "launchShowDuration": 900,
       "backgroundColor": "#0f1b31",
       "showSpinner": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tm",
+      "iconColor": "#C9A227"
     }
   }
 }

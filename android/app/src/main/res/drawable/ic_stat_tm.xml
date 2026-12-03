@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- bildirim cubugu simgesi: tek renk tac -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M3,8l4.5,3.5L12,4l4.5,7.5L21,8l-2,10H5L3,8zM5,19.5h14V21H5z"/>
+</vector>

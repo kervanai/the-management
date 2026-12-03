@@ -35,6 +35,7 @@ function openSettings(){
     ${musicAvailable()?`<div id="trkBox">${trkHTML()}</div>`:''}
     <div class="sl"><div class="top"><b>🔊 ${t('volume')}</b><span id="volV">${Math.round(SET.vol*100)}</span></div><input type="range" id="vol" min="0" max="1" step="0.05" value="${SET.vol}"></div>
    </div>
+   ${remindRow()}
    ${statsRow()}
    ${noAdsCard()}
    ${inGame?`<button class="btn" id="setTut" style="width:100%;margin-bottom:8px">${t('tutStart')}</button>`:''}
@@ -47,7 +48,7 @@ function openSettings(){
   if($('#musT'))$('#musT').onclick=()=>{SET.music=!SET.music;saveSet();$('#musT').classList.toggle('on',SET.music);if(SET.music)musicPlay();else musicStop();};
   $('#setOk').onclick=()=>$('#modalRoot').innerHTML='';
   if($('#setTut'))$('#setTut').onclick=()=>{$('#modalRoot').innerHTML='';startTutorial();};
-  bindNoAds();bindStats();
+  bindNoAds();bindStats();bindRemind();
 }
 function relabel(){
   document.querySelectorAll('nav button').forEach(b=>b.querySelector('em').textContent=t({state:'tabState',budget:'tabBudget',finance:'tabFinance',dev:'tabDev',people:'tabPeople',army:'tabArmy',market:'tabMarket'}[b.dataset.t]));

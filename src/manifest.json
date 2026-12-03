@@ -43,6 +43,7 @@
   "src/i18n/strings.v52.js",
   "src/i18n/strings.v53.js",
   "src/i18n/strings.v54.js",
+  "src/i18n/strings.v55.js",
   "src/engine/core.js",
   "src/engine/static.js",
   "src/engine/config.js",
@@ -104,6 +105,7 @@
   "src/ui/tutorial.js",
   "src/ui/tabs44.js",
   "src/ui/energy.js",
+  "src/ui/engage.js",
   "src/ui/track.js",
   "src/ui/feedback.js",
   "src/main.js"

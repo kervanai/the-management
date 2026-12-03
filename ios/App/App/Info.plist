@@ -5,7 +5,7 @@
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-7465306088930850~5060679892</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Ads in The Management are chosen with this permission. You can say no and the game stays exactly the same.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

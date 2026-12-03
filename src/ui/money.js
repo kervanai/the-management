@@ -1,8 +1,8 @@
 // reklamlar (AdMob) ve premium satin alimi. tarayicida hicbiri calismaz.
-// yayindan once: test:false yap ve gercek reklam birimi kimliklerini yaz
+// ios kimlikleri gercek. test:true iken gercek birimlerle de test reklami gelir, magaza surumunden once false yap. android sonra
 const ADS={
   test:true,
-  ios:{inter:'ca-app-pub-3940256099942544/4411468910',reward:'ca-app-pub-3940256099942544/1712485313'},
+  ios:{inter:'ca-app-pub-7465306088930850/3205294867',reward:'ca-app-pub-7465306088930850/2283307464'},
   android:{inter:'ca-app-pub-3940256099942544/1033173712',reward:'ca-app-pub-3940256099942544/5224354917'},
   everyMonths:6,  // en az bu kadar oyun ayinda bir
   minGap:240,     // iki reklam arasi en az saniye

@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v4.10.2
+- Enerji penceresine altın renkli "Premium al" butonu eklendi; web dahil her yerde görünür ve Premium ekranını açar.
+- Ayarlardaki Premium kartı web sürümünde de görünür (geri yükleme yalnızca uygulamada).
+
 ## v4.10.1
 - Premium ekranı: ücretsiz ve Premium karşılaştırması, satın alma, geri yükleme, gizlilik ve kullanım koşulları bağlantıları. Ayarlar ve enerji penceresindeki Premium düğmeleri bu ekranı açar.
 - Premium açıklamaları düzeltildi: kalkan reklamlar geçiş reklamları, isteğe bağlı ödüllü reklamlar duruyor.

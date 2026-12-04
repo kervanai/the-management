@@ -83,11 +83,10 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
 };
 
 function noAdsCard(){
-  if(!CAP)return '';
   if(Money.adFree)return `<div class="opt"><b>${t('noAdsT')}</b><p>✓ ${t('noAdsOwned')}</p></div>`;
   return `<div class="opt"><b>${t('noAdsT')}</b><p>${t('noAdsD')}</p>
    <button class="btn gold" id="naBuy" style="width:100%;margin-bottom:6px">${premBuyLbl()}</button>
-   <button class="btn" id="naRes" style="width:100%">${t('restorePurch')}</button></div>`;
+   ${CAP?`<button class="btn" id="naRes" style="width:100%">${t('restorePurch')}</button>`:''}</div>`;
 }
 function bindNoAds(){
   if($('#naBuy'))$('#naBuy').onclick=()=>openPremium(openSettings);

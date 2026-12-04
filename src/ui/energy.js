@@ -66,7 +66,7 @@ function energyInfo(out){
       :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`):''}`;};
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>⚡ ${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
     <div class="clist" style="margin:12px 0">
-     ${native&&!Money.adFree?`<button class="btn" id="enPrem">${premBuyLbl()}</button>`:''}</div>
+     ${!Money.adFree?`<button class="btn pmEn" id="enPrem">👑 ${premBuyLbl()}</button>`:''}</div>
     <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>
     <button class="elink" id="enRate">${t('rateBtn')}</button></div></div>`;
   let busyAd=false;

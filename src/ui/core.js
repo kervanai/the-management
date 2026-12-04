@@ -38,7 +38,7 @@ function openSettings(){
    ${remindRow()}
    ${statsRow()}
    ${inGame?`<button class="btn" id="setTut" style="width:100%;margin-bottom:8px">${t('tutStart')}</button>`:''}
-   <button class="btn gold" id="setOk" style="width:100%">${t('close')}</button><div class="note" style="text-align:center">The Management · ${t('verLbl',{v:VERSION})} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy')}</a></div></div></div>`;
+   <button class="btn gold" id="setOk" style="width:100%">${t('close')}</button><div class="note" style="text-align:center">The Management · ${t('verLbl',{v:APP_VER})} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy')}</a></div></div></div>`;
   document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{SET.lang=LANG=b.dataset.l;saveSet();applyDir();openSettings();relabel();});
   bindThemeSeg();
   if($('#askT'))$('#askT').onclick=()=>{SET.askEnd=SET.askEnd===false;saveSet();$('#askT').classList.toggle('on',SET.askEnd!==false);};

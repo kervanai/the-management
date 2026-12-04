@@ -16,7 +16,7 @@ function screenMenu(){
     <button class="mrow" id="mFb"><span class="mi">${ic('chat')}</span><b>${t('fbBtn')}</b><span class="mr">${ic('chevr')}</span></button>
    </div>
    <div class="mnote">${t('autoSave')}</div>
-   <div class="mfoot">v${VERSION}</div>`;
+   <div class="mfoot">v${APP_VER}</div>`;
   $('#mSet').onclick=openSettings;
   $('#mFb').onclick=openFeedback;
   if($('#mCont'))$('#mCont').onclick=()=>openSlot(ls.id);

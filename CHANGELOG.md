@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## v4.10.4
+- Oyuncuya gösterilen sürüm artık mağaza sürümü (1.0.0). İç sürüm numarası yalnızca kayıt ve istatistiklerde kullanılıyor.
+
 ## v4.10.3
 - Premium kartı ayarlardan kaldırıldı; yalnızca enerji penceresinde, ömür boyu olduğunu anlatan kısa açıklamayla gösteriliyor.
 

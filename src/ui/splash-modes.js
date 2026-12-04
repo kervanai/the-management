@@ -6,7 +6,7 @@ function showSplash(){
    ${LOGO_SRC?`<img class="sp-logo" src="${LOGO_SRC}" alt="The Management">`:''}<div class="sp-t"><small>THE</small>Management</div>
    <div class="sp-s"><b>${t('sp_slogan')}</b></div>
    <button class="btn gold sp-b" id="spPlay">${t('sp_play')}</button>
-   <div class="sp-v">v${VERSION}</div>`;
+   <div class="sp-v">v${APP_VER}</div>`;
   el.classList.remove('hidden','out','ready');
   clearTimeout(showSplash._t);showSplash._t=setTimeout(()=>el.classList.add('ready'),1500);
   $('#spPlay').onclick=()=>{el.classList.add('out');setTimeout(()=>el.classList.add('hidden'),450);};

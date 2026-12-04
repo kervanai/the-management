@@ -90,3 +90,6 @@ select.full{padding:10px 12px;border-radius:12px;border:1px solid var(--line);ba
 .pmLinks{font-size:12px;text-align:center;margin:0}
 .pmLinks a{color:var(--mute)}
 .btn.pmEn{width:100%;background:linear-gradient(180deg,#c9a24a,#9c7a30);color:#fff;border-color:#8a6a26;font-weight:800}
+.pmEnBox{border:1px solid #d9c38a;background:#faf3e2;border-radius:14px;padding:12px 14px}
+.pmEnBox b{display:block;font-size:16px;margin-bottom:4px}
+.pmEnBox p{margin:0 0 10px;font-size:13.5px;line-height:1.4;color:#5a4a28}

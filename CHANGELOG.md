@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## v4.10.3
+- Premium kartı ayarlardan kaldırıldı; yalnızca enerji penceresinde, ömür boyu olduğunu anlatan kısa açıklamayla gösteriliyor.
+
 ## v4.10.2
 - Enerji penceresine altın renkli "Premium al" butonu eklendi; web dahil her yerde görünür ve Premium ekranını açar.
 - Ayarlardaki Premium kartı web sürümünde de görünür (geri yükleme yalnızca uygulamada).

@@ -1,13 +1,13 @@
-// enerji: her ay 10 gider. normal: en fazla 60, saatte +10, reklam +20.
-// premium: en fazla 150, yarim saatte +10, reklam +30. reklam ikisinde de gunde en fazla 2.
-const ENERGY={cost:10,web:true,adsPerDay:2,
-  free:{max:60,regen:10,every:3600e3,ad:20},
-  prem:{max:150,regen:10,every:1800e3,ad:30}};
+// enerji: her ay 10 gider. normal: en fazla 120, saatte +10, reklam +30, gunde en fazla 3 reklam.
+// premium: sinirsiz enerji, reklamla enerji yok.
+const ENERGY={cost:10,web:true,adsPerDay:3,
+  free:{max:120,regen:10,every:3600e3,ad:30}};
 // yayindan sonra magaza sayfalari
 const STORE_URL={ios:'https://apps.apple.com/app/id6842404120',android:'https://play.google.com/store/apps/details?id=com.themanagement.app'};
 const EN_KEY='tm-energy';
 
-const enCfg=()=>Money.adFree?ENERGY.prem:ENERGY.free;
+const enCfg=()=>ENERGY.free;
+const enUnl=()=>!!Money.adFree;
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 
 const Energy={
@@ -23,8 +23,8 @@ const Energy={
     this.save(s);return s;},
   get(){return this.tick().e;},
   max(){return enCfg().max;},
-  has(){return !this.on()||this.get()>=ENERGY.cost;},
-  spend(){if(!this.on())return true;const s=this.tick();if(s.e<ENERGY.cost)return false;
+  has(){return !this.on()||enUnl()||this.get()>=ENERGY.cost;},
+  spend(){if(!this.on()||enUnl())return true;const s=this.tick();if(s.e<ENERGY.cost)return false;
     if(s.e>=enCfg().max)s.ts=Date.now();s.e-=ENERGY.cost;this.save(s);energyChip();
     if(s.e<ENERGY.cost*2)Money.prepareReward();return true;},
   add(n){const s=this.tick(),c=enCfg();s.e=Math.min(c.max,s.e+n);if(s.e>=c.max)s.ts=Date.now();this.save(s);energyChip();},
@@ -43,8 +43,8 @@ function energyChip(){
   let el=$('#hEnergy');
   if(!Energy.on()){if(el)el.remove();return;}
   if(!el){const d=$('.hdate');if(!d)return;el=document.createElement('button');el.id='hEnergy';el.className='echip noico';d.insertBefore(el,$('#hDate').nextSibling);el.onclick=()=>energyInfo(false);}
-  const e=Energy.get();el.innerHTML=`<svg class="ebolt" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13.5 1.5 3.5 14h7.2l-1.7 8.5L20.5 9.5h-7.3z" fill="#f5b70a" stroke="#9a6b00" stroke-width="1.2" stroke-linejoin="round"/></svg><b>${e}</b>`;el.title=t('energyT');el.setAttribute('aria-label',t('energyT')+' '+e);
-  el.classList.toggle('low',e<ENERGY.cost);
+  const unl=enUnl(),e=unl?'∞':Energy.get();el.innerHTML=`<svg class="ebolt" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13.5 1.5 3.5 14h7.2l-1.7 8.5L20.5 9.5h-7.3z" fill="#f5b70a" stroke="#9a6b00" stroke-width="1.2" stroke-linejoin="round"/></svg><b>${e}</b>`;el.title=t('energyT');el.setAttribute('aria-label',t('energyT')+' '+e);
+  el.classList.toggle('low',!unl&&e<ENERGY.cost);el.classList.toggle('unl',unl);
 }
 
 function energyText(){
@@ -54,6 +54,7 @@ function energyText(){
 
 function energyInfo(out){
   const native=!!CAP;
+  if(enUnl()){energyInfoPrem();return;}
   if(native)Money.prepareReward();
   energyChip();
   const timer=()=>`${t('energyNext',{v:hms(Energy.nextIn())})} · ${t('energyFull',{v:hms(Energy.fullIn())})}`;
@@ -63,14 +64,25 @@ function energyInfo(out){
     <div class="ebar"><i style="width:${e/mx*100}%"></i><span>${e} / ${mx}</span></div>
     ${e<mx?`<p class="note" id="enT">${timer()}</p>`:''}
     ${e<mx?(left>0?`<button class="btn gold eadbtn" id="enAd"><span>▶ ${t('energyAd',{n:''+c.ad})}</span><small>${t('energyAdLeft',{v:''+left,x:''+ENERGY.adsPerDay})}</small></button>`
-      :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`):''}`;};
+      :(e<ENERGY.cost?`<div class="eUpsell"><p>${t('energyUpsell')}</p><button class="btn pmGlow" id="enBuy">${CROWN_S}<span>${premBuyLbl()}</span></button></div>`
+        :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`)):''}`;};
+  const upsell=()=>Energy.adsLeft()<=0&&Energy.get()<ENERGY.cost;
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>⚡ ${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
     <div class="clist" style="margin:12px 0">
-     ${!Money.adFree?`<div class="pmEnBox"><b>👑 ${t('premEnT')}</b><p>${t('premEnD')}</p><button class="btn pmEn" id="enPrem">${premBuyLbl()}</button></div>`:''}</div>
+     ${!Money.adFree?`<div class="pmEnBox" id="enBox"${upsell()?' hidden':''}><b>👑 ${t('premEnT')}</b><p>${t('premEnD')}</p><button class="btn pmEn" id="enPrem">${premBuyLbl()}</button></div>`:''}</div>
     <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>
     <button class="elink" id="enRate">${t('rateBtn')}</button></div></div>`;
-  let busyAd=false;
-  const bind=()=>{if($('#enAd'))$('#enAd').onclick=async()=>{
+  let busyAd=false,busyBuy=false;
+  const bind=()=>{if($('#enBox'))$('#enBox').hidden=upsell();
+    if($('#enBuy'))$('#enBuy').onclick=async e=>{
+      if(busyBuy)return;if(!native){toast(t('premWeb'),'warn');return;}
+      if(!Money.price)await Money.loadPrice();
+      busyBuy=true;e.currentTarget.disabled=true;Track.ev('upsell_tap',{});
+      const ok=await Money.buy();busyBuy=false;
+      if(ok){clearInterval(tm);toast('✓ '+t('noAdsThanks'),'good');energyInfo(out);return;}
+      if($('#enBuy'))$('#enBuy').disabled=false;
+      toast('⚠️ '+t('purchFail')+(ADS.test&&Money.err?' ['+Money.err+']':''),'bad');};
+    if($('#enAd'))$('#enAd').onclick=async()=>{
     if(busyAd)return;
     if(!native){toast(t('energyAdWeb'),'warn');return;}
     if(Energy.adsLeft()<=0)return;
@@ -84,6 +96,17 @@ function energyInfo(out){
     const k=sig();if(k!==last){last=k;el.innerHTML=body();bind();energyChip();}else if($('#enT'))$('#enT').textContent=timer();},1000);
   $('#enNo').onclick=()=>{clearInterval(tm);$('#modalRoot').innerHTML='';};
   if($('#enPrem'))$('#enPrem').onclick=()=>{clearInterval(tm);openPremium(()=>energyInfo(out));};
+  $('#enRate').onclick=()=>askReview();
+}
+
+// premium: sinirsiz enerji penceresi
+function energyInfoPrem(){
+  energyChip();
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>⚡ ${t('energyT')}</h2>
+    <div class="eUnl">${CROWN_S}<b>${t('energyUnlT')}</b><p>${t('energyUnlD')}</p></div>
+    <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>
+    <button class="elink" id="enRate">${t('rateBtn')}</button></div></div>`;
+  $('#enNo').onclick=()=>{$('#modalRoot').innerHTML='';};
   $('#enRate').onclick=()=>askReview();
 }
 

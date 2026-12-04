@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## v4.12.0
+- Enerji sınırı 60'tan 120'ye çıktı. Ödüllü reklam +30 enerji, günde 3 hak.
+- Premium: sınırsız enerji (enerji harcanmaz, göstergede ∞). Premium kullanıcıya reklamla enerji butonu gösterilmez.
+- Günlük reklam hakkı bitip enerji de bitince "Premium al ve sınırsız enerji ile..." daveti ve altında taçlı, hafif animasyonlu altın "Premium al" butonu çıkar; doğrudan mağaza satın alma penceresini açar.
+- Premium ekranındaki karşılaştırma tablosu ve metinler yeni kurallara göre güncellendi (11 dil).
+
 ## v4.11.2
 - Web sürümündeki Premium ekranında Türkiye fiyatı (₺199,99) gösterilir. Uygulamada fiyat mağazadan okunur.
 

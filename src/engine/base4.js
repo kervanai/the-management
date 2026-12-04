@@ -1,4 +1,4 @@
-const VERSION='4.11.2';
+const VERSION='4.12.0';
 // oyuncuya gorunen surum, magazadaki surumle ayni tutulur (Xcode MARKETING_VERSION)
 const APP_VER='1.0.0';
 const FOOD_PC=0.03;

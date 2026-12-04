@@ -109,6 +109,7 @@ function openPremium(back){
   $('#modalRoot').innerHTML=`<div class="modal prem"><div class="box">
    <button class="xBtn pmX" id="pmX" aria-label="${t('close')}">${XICON}</button>
    <div class="pmHead"><div class="pmBadge">${CROWN}</div><h2>Premium</h2><p>${t('premSub')}</p></div>
+   ${CAP?'':`<p class="pmNote">${t('premWebPrice',{p:'₺199,99'})}</p>`}
    <table class="pmTab"><thead><tr><th></th><th>${t('premFree')}</th><th class="pmOn">Premium</th></tr></thead><tbody>
     ${row('premRowAds',t('premYes'),t('premNo'))}
     ${row('premRowMax',''+F.max,''+P.max)}

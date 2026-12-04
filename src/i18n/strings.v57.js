@@ -9,3 +9,14 @@ Object.assign(STR.ru,{"premEnT": "Премиум навсегда", "premEnD": "
 Object.assign(STR.zh,{"premEnT": "永久高级版", "premEnD": "一次性付款，不是订阅。无弹出广告，能量上限 150，每 30 分钟 +10 能量。即使删除并重新安装应用，也会随账户保留。"});
 Object.assign(STR.ar,{"premEnT": "بريميوم مدى الحياة", "premEnD": "دفعة واحدة وليس اشتراكا. بلا إعلانات منبثقة، حد طاقة 150، و+10 طاقة كل 30 دقيقة. يبقى مع حسابك حتى لو حذفت التطبيق وأعدت تثبيته."});
 Object.assign(STR.hi,{"premEnT": "लाइफ़टाइम प्रीमियम", "premEnD": "एक बार का भुगतान, सब्सक्रिप्शन नहीं। कोई पॉप-अप विज्ञापन नहीं, 150 ऊर्जा सीमा, हर 30 मिनट में +10 ऊर्जा। ऐप हटाकर दोबारा इंस्टॉल करने पर भी आपके खाते के साथ बना रहता है।"});
+Object.assign(STR.tr,{"premWebPrice": "Türkiye fiyatı {p}. Satın alma iPhone ve Android uygulamasında yapılır."});
+Object.assign(STR.en,{"premWebPrice": "Price in Turkey: {p}. Purchases are made in the iPhone and Android app."});
+Object.assign(STR.de,{"premWebPrice": "Preis in der Türkei: {p}. Der Kauf erfolgt in der iPhone- und Android-App."});
+Object.assign(STR.fr,{"premWebPrice": "Prix en Turquie : {p}. L'achat se fait dans l'application iPhone et Android."});
+Object.assign(STR.es,{"premWebPrice": "Precio en Turquía: {p}. La compra se realiza en la app de iPhone y Android."});
+Object.assign(STR.it,{"premWebPrice": "Prezzo in Turchia: {p}. L'acquisto avviene nell'app per iPhone e Android."});
+Object.assign(STR.pt,{"premWebPrice": "Preço na Turquia: {p}. A compra é feita no app para iPhone e Android."});
+Object.assign(STR.ru,{"premWebPrice": "Цена в Турции: {p}. Покупка совершается в приложении для iPhone и Android."});
+Object.assign(STR.zh,{"premWebPrice": "土耳其价格：{p}。购买需在 iPhone 和 Android 应用中进行。"});
+Object.assign(STR.ar,{"premWebPrice": "السعر في تركيا: {p}. يتم الشراء في تطبيق iPhone وAndroid."});
+Object.assign(STR.hi,{"premWebPrice": "तुर्की में कीमत: {p}। खरीदारी iPhone और Android ऐप में होती है।"});

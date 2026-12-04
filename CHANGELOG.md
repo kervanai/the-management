@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## v4.11.2
+- Web sürümündeki Premium ekranında Türkiye fiyatı (₺199,99) gösterilir. Uygulamada fiyat mağazadan okunur.
+
 ## v4.11.1
 - Strateji görünümü kapatıldı, eski görünüme dönüldü (dosyalar duruyor, manifest'ten çıkarıldı).
 

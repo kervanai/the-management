@@ -12,7 +12,7 @@ const ADS={
 const NOADS={id:'premium_lifetime',type:'inapp'};
 const PRIVACY_URL='https://kervanai.github.io/the-management/public/privacy.html';
 
-const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:0,start:Date.now(),price:null,AdMob:null,IAP:null,
+const Money={err:'',ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:0,start:Date.now(),price:null,AdMob:null,IAP:null,
   get adFree(){return !!SET.adFree;},
   async init(){
     if(!CAP)return;
@@ -28,17 +28,19 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
       if(own!==!!SET.adFree){SET.adFree=own;saveSet();}
     }catch(e){}
   },
-  async loadPrice(){try{const {products}=await this.IAP.getProducts({productIdentifiers:[NOADS.id],productType:NOADS.type});if(products&&products[0])this.price=products[0].priceString;}catch(e){}},
+  async loadPrice(){try{const {products}=await this.IAP.getProducts({productIdentifiers:[NOADS.id],productType:NOADS.type});if(products&&products[0])this.price=products[0].priceString;else this.err='price: urun yok';}catch(e){this.err='price: '+(e&&e.message||e);}},
   async startAds(){
     const A=this.AdMob;
     try{
-      let c=await A.requestConsentInfo();
-      if(c.isConsentFormAvailable&&c.status==='REQUIRED')c=await A.showConsentForm();
-      if(!c.canRequestAds)return;
+      try{
+        let c=await A.requestConsentInfo();
+        if(c.isConsentFormAvailable&&c.status==='REQUIRED')c=await A.showConsentForm();
+        if(c&&c.canRequestAds===false){this.err='consent';return;}
+      }catch(e){this.err='consent: '+(e&&e.message||e);}
       if(CAP.getPlatform()==='ios'){try{const s=await A.trackingAuthorizationStatus();if(s.status==='notDetermined')await A.requestTrackingAuthorization();}catch(e){}}
       await A.initialize({initializeForTesting:ADS.test});
       this.adOk=true;this.prepare();
-    }catch(e){this.adOk=false;}
+    }catch(e){this.adOk=false;this.err='init: '+(e&&e.message||e);}
   },
   async prepare(){
     if(!this.adOk||this.adFree)return;
@@ -58,9 +60,10 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
   },
   async prepareReward(){
     if(!this.adOk||this.rwLoaded)return;
-    try{await this.AdMob.prepareRewardVideoAd({adId:ADS[CAP.getPlatform()].reward,isTesting:ADS.test});this.rwLoaded=true;}catch(e){this.rwLoaded=false;}
+    try{await this.AdMob.prepareRewardVideoAd({adId:ADS[CAP.getPlatform()].reward,isTesting:ADS.test});this.rwLoaded=true;}catch(e){this.rwLoaded=false;this.err='reward: '+(e&&e.message||e);}
   },
   async reward(){
+    if(!this.adOk&&this.AdMob)await this.startAds();
     if(!this.adOk)return false;
     if(!this.rwLoaded)await this.prepareReward();
     if(!this.rwLoaded)return false;
@@ -73,7 +76,7 @@ const Money={ready:false,adOk:false,loaded:false,rwLoaded:false,lastAd:0,months:
   async buy(){
     if(!CAP)return false;
     try{await this.IAP.purchaseProduct({productIdentifier:NOADS.id,productType:NOADS.type,quantity:1});SET.adFree=true;saveSet();energyChip();Track.ev('purchase',{p:this.price||''});return true;}
-    catch(e){return false;}
+    catch(e){this.err='buy: '+(e&&e.message||e);return false;}
   },
   async restore(){
     if(!CAP)return false;
@@ -103,7 +106,7 @@ function openPremium(back){
   const rate=c=>t('premRate',{v:''+c.regen,k:''+c.every/60e3});
   const row=(k,a,b)=>`<tr><th>${t(k)}</th><td>${a}</td><td class="pmOn">${b}</td></tr>`;
   $('#modalRoot').innerHTML=`<div class="modal prem"><div class="box">
-   <button class="pmX" id="pmX" aria-label="${t('close')}">✕</button>
+   <button class="pmX" id="pmX" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
    <div class="pmHead"><div class="pmBadge">${CROWN}</div><h2>Premium</h2><p>${t('premSub')}</p></div>
    <table class="pmTab"><thead><tr><th></th><th>${t('premFree')}</th><th class="pmOn">Premium</th></tr></thead><tbody>
     ${row('premRowAds',t('premYes'),t('premNo'))}
@@ -124,7 +127,7 @@ function openPremium(back){
   const run=async(btn,fn,okMsg,failMsg,failType)=>{
     if(busy)return;if(!CAP){toast(t('premWeb'),'warn');return;}
     busy=true;btn.disabled=true;const ok=await fn();busy=false;
-    energyChip();toast(ok?'✓ '+okMsg:failMsg,ok?'good':failType);
+    energyChip();toast(ok?'✓ '+okMsg:failMsg+(ADS.test&&Money.err?' ['+Money.err+']':''),ok?'good':failType);
     if(ok)close();else btn.disabled=false;};
   if($('#pmBuy'))$('#pmBuy').onclick=e=>run(e.currentTarget,()=>Money.buy(),t('noAdsThanks'),'⚠️ '+t('purchFail'),'bad');
   if($('#pmRes'))$('#pmRes').onclick=e=>run(e.currentTarget,()=>Money.restore(),t('noAdsOwned'),t('restoreNone'),'warn');

@@ -76,7 +76,7 @@ function energyInfo(out){
     if(Energy.adsLeft()<=0)return;
     busyAd=true;const ok=await Money.reward();busyAd=false;
     if(ok){const n=enCfg().ad;Energy.useAd();Energy.add(n);Track.ev('ad_reward',{});toast('⚡ '+t('energyAdOk',{n:''+n}),'good');}
-    else toast(t('energyAdFail'),'warn');
+    else toast(t('energyAdFail')+(ADS.test&&Money.err?' ['+Money.err+']':''),'warn');
     if($('#enBody')){last='';$('#enBody').innerHTML=body();bind();}};};
   bind();
   const sig=()=>Energy.get()+'/'+Energy.max()+'/'+Energy.adsLeft();last=sig();

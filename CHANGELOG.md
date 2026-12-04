@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v4.11.0
+- Yeni görünüm (strateji): koyu lacivert üst/alt çubuklar, pirinç-altın vurgular, köşeli kabartmalı butonlar, dar büyük harfli başlıklar (Oswald), logo yazısı Cinzel. Ana menü, yeni oyun ve ülke seçimi koyu harita masası üzerinde.
+- Eski görünüm silinmedi: src/manifest.json içinden fonts-strateji.css ve skin-strateji.css satırları çıkarılınca geri gelir. Git'te 'tasarim-v1-yedek' etiketi de var.
+
 ## v4.10.8
 - Ayarlar'ın en altındaki Kapat butonu kaldırıldı; kapatma sağ üstteki çarpıyla.
 

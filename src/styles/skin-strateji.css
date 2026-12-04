@@ -1,0 +1,157 @@
+/* Strateji görünümü. Eski görünüme dönmek için manifest.json içinden
+   bu dosyayı ve fonts-strateji.css'i çıkarmak yeterli. */
+
+:root{
+ --fh:"TMHead","Avenir Next","Segoe UI",Roboto,Arial,sans-serif;
+ --flogo:"TMLogo","TMTitle",Georgia,serif;
+ --bg:#d3d8dd;--panel:#e7eaed;--panel2:#f2f3f4;--line:#b9c0c8;--line2:#9aa4b0;
+ --text:#141c27;--mute:#566170;--title:#0f1824;
+ --accent:#16233a;--accentInk:#f1e2b8;--gold:#9c7426;--goldBg:#b48a3a26;
+ --brass:#b8913f;--brass2:#8c6a25;--brassHi:#e0c27a;--navy:#121d2e;--navy2:#1b2a40;
+ --pri:#b8913f;--pri2:#8c6a25;--priInk:#121a26;
+ --steel:#dde1e5;--steel2:#a9b2bc;
+ --blue:#2f5f9b;--green:#2b7a4b;--red:#b13a31;--warn:#9c6b12;
+ --sea:#1c2c42;--track:#cfd5db;--track2:#b9c1ca;--hair:#14202e1a;--inputBg:#f7f8f9;
+ --selBg:#e9dcb8;--scrim:#0a1018b0;--knob:#ffffff;
+ --sh1:0 1px 0 #ffffff80 inset,0 1px 2px #0a12203a;--sh2:0 -6px 24px #0a122040;--sh3:0 18px 50px #0a122066;
+ --g1:#1c2b42;--g2:#070c14;--spMap:#3b5274;
+ --mapLine:#1c2c42;--mapMine:#121d2e;--mapSel:#121d2e;--navOn:#121d2e;
+ --r:5px;
+}
+html.night{
+ --bg:#0b121c;--panel:#111b29;--panel2:#162233;--line:#26354a;--line2:#33465f;
+ --text:#e4e7ec;--mute:#8e9aab;--title:#f0e3bf;
+ --accent:#c9a24a;--accentInk:#111a26;--gold:#d2ad5a;--goldBg:#c9a24a24;
+ --pri:#c9a24a;--pri2:#8f6f2a;--priInk:#111a26;
+ --steel:#1b293c;--steel2:#2e4058;
+ --blue:#78a4da;--green:#69bd89;--red:#e2675f;--warn:#dba864;
+ --sea:#08101a;--track:#0c1520;--track2:#26354a;--hair:#ffffff12;--inputBg:#0b131d;
+ --selBg:#2a2a22;--scrim:#000000c0;--knob:#c2cad6;
+ --sh1:0 1px 0 #ffffff0d inset,0 2px 6px #0008;--sh2:0 -10px 30px #000a;--sh3:0 18px 50px #000c;
+ --mapLine:#0b121c;--mapMine:#f0d58e;--mapSel:#f0d58e;--navOn:#d2ad5a;
+}
+
+/* başlık yazısı: dar, büyük harf */
+#hName,.stTop b,#sheetHead h2,.modal h2,.card h3,.opt>b,.modal .opt>b,.subh,.rsec h4,
+.btn,.mrow b,.st small,nav button,.seg button,.segTop button,.tabs button,#endBtn,.prow .pn b,.pday,.pline,.mfoot,.mhero .tag{
+ font-family:var(--fh)}
+#hName,.stTop b,#sheetHead h2,.modal h2{font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.modal h2,#sheetHead h2{font-size:21px}
+.card h3,.opt>b,.modal .opt>b,.subh,.rsec h4{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+
+/* üst çubuk ve alt menü her iki modda da koyu */
+header{background:linear-gradient(180deg,#172438,#0f1928);border-bottom:2px solid var(--brass2);color:#e8ebf0}
+header #hName{color:#f1e2b8}
+header #hDate,header .st b{color:#eef1f5}
+header .st small,header .st em,header #nameBtn .chev{color:#93a1b4}
+header .st{border-left-color:#ffffff14}
+header .stats{border-top-color:#ffffff14}
+header .st b.pos,header .st em.pos{color:#7fd29d}header .st b.neg,header .st em.neg{color:#f2847c}header .st b.warn,header .st em.warn{color:#e7b56d}
+header .hbtn,.stTop .hbtn,.spgear,#zoomBtns,.pmap2 .pzoom{background:linear-gradient(180deg,#22324a,#162336);border:1px solid #3a4d68;color:#e6d3a2;box-shadow:0 1px 0 #ffffff14 inset,0 2px 4px #0006}
+.hbtn{border-radius:var(--r)}
+#zoomBtns button,.pmap2 .pzoom button{color:#e6d3a2;border-bottom-color:#3a4d68}
+#zoomBtns,.pmap2 .pzoom{border-radius:var(--r)}
+.hbtn i{box-shadow:0 0 0 2px #0f1928}
+
+#turnbar{background:#0f1928;border-top:1px solid #2a3a52;color:#c9d1dc}
+#turnInfo{color:#93a1b4}
+nav{background:#0d1623;border-top:2px solid var(--brass2)}
+nav button{color:#7d8ba0;letter-spacing:.06em;text-transform:uppercase;font-weight:500;font-size:10px}
+nav button.on{color:#e6c677}
+nav button.on:before{background:#e6c677;height:3px;top:-6px;left:22%;right:22%}
+
+/* butonlar: düz değil, hafif kabartmalı */
+.btn{border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),var(--steel));border:1px solid var(--steel2);
+ box-shadow:0 1px 0 #ffffff66 inset,0 2px 0 #0a12201f;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px}
+html.night .btn{box-shadow:0 1px 0 #ffffff12 inset,0 2px 0 #0007}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.gold,.sp-b,#endBtn,.splash .btn.gold,.pmBuy,.btn.pmEn{
+ background:linear-gradient(180deg,#e1c274 0%,#c49c47 48%,#a37e33 100%)!important;color:#141b26!important;
+ border:1px solid #6e531c!important;box-shadow:0 1px 0 #fff3c9 inset,0 -2px 0 #0000001f inset,0 3px 0 #5a4416,0 6px 14px #0004!important;
+ text-shadow:0 1px 0 #f3dea4}
+#endBtn{border-radius:var(--r);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.btn.red{background:linear-gradient(180deg,#c9473d,#9f3029);color:#fff;border-color:#6d1f1a;text-shadow:0 1px 0 #0004}
+
+/* seçim grupları: hap yerine sekme */
+.seg{background:var(--track);border:1px solid var(--line2);border-radius:var(--r);padding:2px;gap:2px;box-shadow:0 1px 3px #0a122026 inset}
+.seg button{border-radius:3px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}
+.seg button.on,#start .seg button.on,.segTop button.on{background:linear-gradient(180deg,#1f3150,#16233a);color:#f1dc9f;box-shadow:0 0 0 1px #0d1726,0 1px 0 #ffffff1a inset;font-weight:600}
+html.night .seg button.on,html.night #start .seg button.on,html.night .segTop button.on{background:linear-gradient(180deg,#d9b45f,#b38c3c);color:#141b26;box-shadow:0 0 0 1px #6e531c}
+.segTop{border-radius:var(--r)}
+.tabs button{border-radius:var(--r);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.tabs button.on,.pxseg button.on{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.pxseg button{border-radius:3px}
+
+/* kartlar ve paneller: köşeli, ince çerçeve, başlık şeridi */
+.card,.mcard,#start .opt,.slotMain,.pdetWrap,.paper{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh1)}
+.card h3{border-bottom:1px solid var(--line);padding-bottom:8px;margin:-2px 0 10px}
+.res4 div,.pxstat div,.dgrid div,.delta div{border-radius:3px}
+.chip,.prow .diff{border-radius:3px;letter-spacing:.04em}
+.search{border-radius:var(--r)}
+#toast div{border-radius:var(--r);border-left-width:4px}
+.toggle{border-radius:4px}.toggle:after{border-radius:3px}
+
+/* pencereler */
+.modal .box{border-radius:6px;border:1px solid var(--line2);box-shadow:var(--sh3),0 0 0 1px #00000014;position:relative}
+.modal .box:before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--brass) 35%,transparent);border-radius:3px;pointer-events:none}
+.mHead{border-radius:6px 6px 0 0;border-bottom:1px solid var(--line)}
+.xBtn{border-radius:4px;background:linear-gradient(180deg,var(--panel2),var(--steel));border-color:var(--steel2)}
+#sheet{border-radius:8px 8px 0 0;border-top:2px solid var(--brass2)}
+#sheet:before{border-radius:1px;background:var(--brass)}
+#sheetHead button{border-radius:var(--r)}
+
+/* açılış ekranı */
+.splash{background:radial-gradient(ellipse at 50% 42%,#1d2e47 0%,#0d1624 62%,#060a11 100%)!important}
+.splash:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 64px)}
+.splash>svg{opacity:.5!important}
+.splash>svg path{fill:#2d4262}
+.sp-t{font-family:var(--flogo);color:#f1e2b8!important;letter-spacing:.02em;text-shadow:0 2px 0 #000a,0 0 40px #c9a24a33;z-index:1}
+.sp-t small{color:#c9a24a;font-family:var(--fh);font-weight:500;letter-spacing:.7em}
+.sp-s b{color:#c9d2de!important;font-family:var(--fh);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:15px}
+.sp-s,.sp-b,.sp-logo{z-index:1}
+.sp-b{border-radius:var(--r)!important;letter-spacing:.16em!important;text-transform:uppercase;font-family:var(--fh)}
+.sp-v{color:#6d7b90;z-index:1}
+
+/* ana menü */
+#start.overlay,.overlay{background:radial-gradient(ellipse at 50% 0%,#1d2e47,#0d1624 55%,#070c14)!important;color:#e4e7ec}
+#start .stTop b{color:#f1e2b8}
+.mhero h1{font-family:var(--flogo);color:#f1e2b8;text-shadow:0 2px 0 #000a;letter-spacing:.03em}
+.mhero .tag{color:#c9a24a;letter-spacing:.4em}
+.mhero .tag:before,.mhero .tag:after{background:linear-gradient(90deg,transparent,#c9a24a);width:44px}
+.mhero .tag:after{background:linear-gradient(90deg,#c9a24a,transparent)}
+.mlist2{background:none;border:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:10px;padding:0 4px}
+.mrow{border:1px solid #2f4260!important;border-radius:var(--r);background:linear-gradient(180deg,#1a2a41,#132034);color:#e2e7ee;
+ box-shadow:0 1px 0 #ffffff12 inset,0 3px 0 #070c14,0 6px 16px #0005;padding:16px 18px}
+.mrow b{font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:16px}
+.mrow b small{color:#8e9bb0;letter-spacing:0;text-transform:none}
+.mrow .mi,.mrow .mr{color:#c9a24a}
+.mrow.primary{background:linear-gradient(180deg,#e1c274,#c49c47 50%,#a37e33)!important;color:#141b26;border-color:#6e531c!important;
+ box-shadow:0 1px 0 #fff3c9 inset,0 3px 0 #5a4416,0 8px 20px #0006}
+.mrow.primary b{font-weight:600}
+.mrow.primary .mi,.mrow.primary .mr,.mrow.primary b small{color:#3b2c0e}
+.mnote,.mfoot{color:#7d8ba0}
+
+/* yeni oyun ve ülke seçimi ekranları da koyu masa üstünde */
+#start .opt,#start .slotMain{background:linear-gradient(180deg,#16243a,#111c2d);border-color:#2b3d58;color:#dfe4eb}
+#start .opt>b{color:#c9a24a}
+#start .note,#start .opt p{color:#97a4b7}
+#start .seg{background:#0a121e;border-color:#2b3d58}
+#start .seg button{color:#8796ab}
+#start .seg button.on{background:linear-gradient(180deg,#d9b45f,#b38c3c);color:#141b26;box-shadow:0 0 0 1px #6e531c}
+#start .stTop{color:#e4e7ec}
+.pick,.pick .plistWrap{background:#0d1624;color:#e4e7ec}
+.pick .prow{color:#e4e7ec;border-bottom-color:#ffffff10}
+.pick .prow .pn small{color:#8e9bb0}
+.pick .prow.on{background:#2a2b24;border-radius:var(--r);box-shadow:inset 3px 0 0 #c9a24a}
+.pick .search{background:#0a121e;border-color:#2b3d58;color:#e4e7ec}
+.pick .pdetWrap{background:#16243a;border-color:#2b3d58;color:#dfe4eb}
+.pick .pfoot{background:#0d1624;border-top-color:#2b3d58}
+.pmap2,.pmap2 #pmap{background:#0a1524!important;border-color:#2b3d58}
+.pmap2 .pmapHint{background:#121d2eee;border-color:#2f4260;color:#d6dde7;border-radius:var(--r)}
+#pmap path,#pmap circle{stroke:#0a1524}
+#pmap .psel{stroke:#f0d58e}
+
+/* gazete raporu kâğıt kalsın ama köşeli */
+.paper{border-radius:3px}
+.mhero h1{font-size:clamp(26px,8.6vw,46px)}

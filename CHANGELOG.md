@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v4.10.7
+- Kapat çarpısı ortak bileşen oldu (iOS'ta kaymaması için tam ortalı SVG).
+- Ayarlar penceresine sağ üstte sabit kapat çarpısı eklendi; aşağı kaydırınca da başlıkla birlikte görünür kalır.
+
 ## v4.10.6
 - Premium ekranında satın alma sonucu (başarısız ya da değil) artık ekranın içinde görünür. Önceden uyarı pencerenin arkasında kalıyordu.
 

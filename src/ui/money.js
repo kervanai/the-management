@@ -96,6 +96,7 @@ function bindNoAds(){
   if($('#naRes'))$('#naRes').onclick=async()=>{const ok=await Money.restore();toast(ok?'✓ '+t('noAdsOwned'):t('restoreNone'),ok?'good':'warn');openSettings();};
 }
 
+const XICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
 const TERMS_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 const premBuyLbl=()=>t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'');
 const CROWN='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M7 34 4 14l11 8 9-13 9 13 11-8-3 20z" fill="#f5b70a" stroke="#9a6b00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="36" width="34" height="5" rx="2" fill="#d99a06" stroke="#9a6b00" stroke-width="2"/><circle cx="24" cy="25" r="3" fill="#fff6d6"/></svg>';
@@ -106,7 +107,7 @@ function openPremium(back){
   const rate=c=>t('premRate',{v:''+c.regen,k:''+c.every/60e3});
   const row=(k,a,b)=>`<tr><th>${t(k)}</th><td>${a}</td><td class="pmOn">${b}</td></tr>`;
   $('#modalRoot').innerHTML=`<div class="modal prem"><div class="box">
-   <button class="pmX" id="pmX" aria-label="${t('close')}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+   <button class="xBtn pmX" id="pmX" aria-label="${t('close')}">${XICON}</button>
    <div class="pmHead"><div class="pmBadge">${CROWN}</div><h2>Premium</h2><p>${t('premSub')}</p></div>
    <table class="pmTab"><thead><tr><th></th><th>${t('premFree')}</th><th class="pmOn">Premium</th></tr></thead><tbody>
     ${row('premRowAds',t('premYes'),t('premNo'))}

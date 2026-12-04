@@ -26,7 +26,7 @@ function bindTrk(){if(!$('#trkBox'))return;
     if(!ids.length){c.checked=true;toast(t('musMixMin'));return;}SET.mixSel=ids;saveSet();musicPick();});}
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}}
 function openSettings(){
-  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>${t('settings')}</h2>
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><div class="mHead"><h2>${t('settings')}</h2><button class="xBtn" id="setX" aria-label="${t('close')}">${XICON}</button></div>
    <div class="opt"><b>${t('language')}</b><div class="seg langGrid" id="langSeg">${LANGS.map(l=>`<button data-l="${l.id}" lang="${l.id}" dir="auto" class="${LANG===l.id?'on':''}">${l.n}</button>`).join('')}</div></div>
    ${themeSeg()}
    ${inGame?`<div class="switch nightRow" style="border-top:0;margin-top:-10px"><span class="swl"><b>${t('askEnd')}</b><small>${t('askEndD')}</small></span><button class="toggle ${SET.askEnd!==false?'on':''}" id="askT"></button></div>`:''}
@@ -45,7 +45,7 @@ function openSettings(){
   $('#vol').oninput=e=>{SET.vol=+e.target.value;$('#volV').textContent=Math.round(SET.vol*100);saveSet();musicVol();};
   bindTrk();
   if($('#musT'))$('#musT').onclick=()=>{SET.music=!SET.music;saveSet();$('#musT').classList.toggle('on',SET.music);if(SET.music)musicPlay();else musicStop();};
-  $('#setOk').onclick=()=>$('#modalRoot').innerHTML='';
+  $('#setOk').onclick=$('#setX').onclick=()=>$('#modalRoot').innerHTML='';
   if($('#setTut'))$('#setTut').onclick=()=>{$('#modalRoot').innerHTML='';startTutorial();};
   bindNoAds();bindStats();bindRemind();
 }

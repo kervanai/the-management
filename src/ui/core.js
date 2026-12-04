@@ -38,14 +38,14 @@ function openSettings(){
    ${remindRow()}
    ${statsRow()}
    ${inGame?`<button class="btn" id="setTut" style="width:100%;margin-bottom:8px">${t('tutStart')}</button>`:''}
-   <button class="btn gold" id="setOk" style="width:100%">${t('close')}</button><div class="note" style="text-align:center">The Management · ${t('verLbl',{v:APP_VER})} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy')}</a></div></div></div>`;
+   <div class="note" style="text-align:center">The Management · ${t('verLbl',{v:APP_VER})} · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy')}</a></div></div></div>`;
   document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{SET.lang=LANG=b.dataset.l;saveSet();applyDir();openSettings();relabel();});
   bindThemeSeg();
   if($('#askT'))$('#askT').onclick=()=>{SET.askEnd=SET.askEnd===false;saveSet();$('#askT').classList.toggle('on',SET.askEnd!==false);};
   $('#vol').oninput=e=>{SET.vol=+e.target.value;$('#volV').textContent=Math.round(SET.vol*100);saveSet();musicVol();};
   bindTrk();
   if($('#musT'))$('#musT').onclick=()=>{SET.music=!SET.music;saveSet();$('#musT').classList.toggle('on',SET.music);if(SET.music)musicPlay();else musicStop();};
-  $('#setOk').onclick=$('#setX').onclick=()=>$('#modalRoot').innerHTML='';
+  $('#setX').onclick=()=>$('#modalRoot').innerHTML='';
   if($('#setTut'))$('#setTut').onclick=()=>{$('#modalRoot').innerHTML='';startTutorial();};
   bindNoAds();bindStats();bindRemind();
 }

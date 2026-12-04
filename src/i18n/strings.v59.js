@@ -1,0 +1,11 @@
+Object.assign(STR.tr,{"premPriceLn": "Tek seferlik ödeme, ömür boyu: {p}"});
+Object.assign(STR.en,{"premPriceLn": "One-time payment, lifetime: {p}"});
+Object.assign(STR.de,{"premPriceLn": "Einmalzahlung, dauerhaft: {p}"});
+Object.assign(STR.fr,{"premPriceLn": "Paiement unique, à vie : {p}"});
+Object.assign(STR.es,{"premPriceLn": "Pago único, de por vida: {p}"});
+Object.assign(STR.it,{"premPriceLn": "Pagamento unico, per sempre: {p}"});
+Object.assign(STR.pt,{"premPriceLn": "Pagamento único, vitalício: {p}"});
+Object.assign(STR.ru,{"premPriceLn": "Разовый платёж, навсегда: {p}"});
+Object.assign(STR.zh,{"premPriceLn": "一次性付款，终身有效：{p}"});
+Object.assign(STR.ar,{"premPriceLn": "دفعة واحدة، مدى الحياة: {p}"});
+Object.assign(STR.hi,{"premPriceLn": "एक बार का भुगतान, हमेशा के लिए: {p}"});

@@ -64,14 +64,15 @@ function energyInfo(out){
     <div class="ebar"><i style="width:${e/mx*100}%"></i><span>${e} / ${mx}</span></div>
     ${e<mx?`<p class="note" id="enT">${timer()}</p>`:''}
     ${e<mx?(left>0?`<button class="btn gold eadbtn" id="enAd"><span>▶ ${t('energyAd',{n:''+c.ad})}</span><small>${t('energyAdLeft',{v:''+left,x:''+ENERGY.adsPerDay})}</small></button>`
-      :(e<ENERGY.cost?`<div class="eUpsell"><p>${t('energyUpsell')}</p><button class="btn pmGlow" id="enBuy">${CROWN_S}<span>${premBuyLbl()}</span></button></div>`
+      :(e<ENERGY.cost?`<div class="eUpsell"><p>${t('energyUpsell')}</p><button class="btn pmGlow" id="enBuy">${CROWN_S}<span>${premBuyLbl()}</span></button>${premPriceHtml()}</div>`
         :`<p class="note eadmax">${t('energyAdMax',{x:''+ENERGY.adsPerDay})}</p>`)):''}`;};
   const upsell=()=>Energy.adsLeft()<=0&&Energy.get()<ENERGY.cost;
   $('#modalRoot').innerHTML=`<div class="modal"><div class="box"><h2>⚡ ${out?t('energyOutT'):t('energyT')}</h2><div id="enBody">${body()}</div>
     <div class="clist" style="margin:12px 0">
-     ${!Money.adFree?`<div class="pmEnBox" id="enBox"${upsell()?' hidden':''}><b>👑 ${t('premEnT')}</b><p>${t('premEnD')}</p><button class="btn pmEn" id="enPrem">${premBuyLbl()}</button></div>`:''}</div>
+     ${!Money.adFree?`<div class="pmEnBox" id="enBox"${upsell()?' hidden':''}><b>👑 ${t('premEnT')}</b><p>${t('premEnD')}</p><button class="btn pmEn" id="enPrem">${premBuyLbl()}</button>${premPriceHtml()}</div>`:''}</div>
     <div class="btns"><button class="btn" id="enNo">${t('close')}</button></div>
     <button class="elink" id="enRate">${t('rateBtn')}</button></div></div>`;
+  premPriceFill();
   let busyAd=false,busyBuy=false;
   const bind=()=>{if($('#enBox'))$('#enBox').hidden=upsell();
     if($('#enBuy'))$('#enBuy').onclick=async e=>{
@@ -89,11 +90,11 @@ function energyInfo(out){
     busyAd=true;const ok=await Money.reward();busyAd=false;
     if(ok){const n=enCfg().ad;Energy.useAd();Energy.add(n);Track.ev('ad_reward',{});toast('⚡ '+t('energyAdOk',{n:''+n}),'good');}
     else toast(t('energyAdFail')+(ADS.test&&Money.err?' ['+Money.err+']':''),'warn');
-    if($('#enBody')){last='';$('#enBody').innerHTML=body();bind();}};};
+    if($('#enBody')){last='';$('#enBody').innerHTML=body();bind();premPriceFill();}};};
   bind();
   const sig=()=>Energy.get()+'/'+Energy.max()+'/'+Energy.adsLeft();last=sig();
   const tm=setInterval(()=>{const el=$('#enBody');if(!el){clearInterval(tm);return;}if(busyAd)return;
-    const k=sig();if(k!==last){last=k;el.innerHTML=body();bind();energyChip();}else if($('#enT'))$('#enT').textContent=timer();},1000);
+    const k=sig();if(k!==last){last=k;el.innerHTML=body();bind();premPriceFill();energyChip();}else if($('#enT'))$('#enT').textContent=timer();},1000);
   $('#enNo').onclick=()=>{clearInterval(tm);$('#modalRoot').innerHTML='';};
   if($('#enPrem'))$('#enPrem').onclick=()=>{clearInterval(tm);openPremium(()=>energyInfo(out));};
   $('#enRate').onclick=()=>askReview();

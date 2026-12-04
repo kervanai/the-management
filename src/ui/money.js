@@ -99,6 +99,11 @@ function bindNoAds(){
 
 const XICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
 const TERMS_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const premRegionTR=()=>SET.lang==='tr'||/-TR\b/i.test(navigator.language||'');
+const premPrice=()=>Money.price||(premRegionTR()?'₺199,99':'');
+const premPriceHtml=()=>{const p=premPrice();return `<div class="pmPriceLn">${p?t('premPriceLn',{p}):''}</div>`;};
+const premPriceFill=()=>{const put=()=>{const p=premPrice();document.querySelectorAll('.pmPriceLn').forEach(el=>{el.textContent=p?t('premPriceLn',{p}):'';});};put();
+  if(CAP&&!Money.price&&Money.IAP)Money.loadPrice().then(put);};
 const premBuyLbl=()=>t('noAdsBuy',{p:Money.price||''}).replace(/\s*\(\s*\)/,'');
 const CROWN_S='<svg class="crS" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path d="M7 34 4 14l11 8 9-13 9 13 11-8-3 20z" fill="#fff3c4" stroke="#6b4a00" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="36" width="34" height="5" rx="2" fill="#fff3c4" stroke="#6b4a00" stroke-width="3"/></svg>';
 const CROWN='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M7 34 4 14l11 8 9-13 9 13 11-8-3 20z" fill="#f5b70a" stroke="#9a6b00" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="36" width="34" height="5" rx="2" fill="#d99a06" stroke="#9a6b00" stroke-width="2"/><circle cx="24" cy="25" r="3" fill="#fff6d6"/></svg>';

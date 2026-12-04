@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## v4.12.1
+- Enerji penceresinde Premium butonlarının altına fiyat satırı eklendi: mağazadan gelen yerel para birimi ve tutar (örn. ₺199,99). Mağaza fiyatı henüz yüklenmediyse Türkiye'de ₺199,99 gösterilir.
+
 ## v4.12.0
 - Enerji sınırı 60'tan 120'ye çıktı. Ödüllü reklam +30 enerji, günde 3 hak.
 - Premium: sınırsız enerji (enerji harcanmaz, göstergede ∞). Premium kullanıcıya reklamla enerji butonu gösterilmez.

@@ -115,6 +115,7 @@ function openPremium(back){
     ${row('premRowAd','+'+F.ad,'+'+P.ad)}
    </tbody></table>
    <p class="pmNote">${t('premAdNote')}</p>
+   <p class="pmMsg" id="pmMsg" role="status" hidden></p>
    ${own?`<p class="pmOwn">✓ ${t('noAdsOwned')}</p>`:`<button class="btn gold pmBuy" id="pmBuy">${premBuyLbl()}</button>
    <button class="btn pmRes" id="pmRes">${t('restorePurch')}</button>`}
    <p class="pmFine">${t('premOnce')}</p>
@@ -127,7 +128,9 @@ function openPremium(back){
   const run=async(btn,fn,okMsg,failMsg,failType)=>{
     if(busy)return;if(!CAP){toast(t('premWeb'),'warn');return;}
     busy=true;btn.disabled=true;const ok=await fn();busy=false;
-    energyChip();toast(ok?'✓ '+okMsg:failMsg+(ADS.test&&Money.err?' ['+Money.err+']':''),ok?'good':failType);
+    energyChip();const msg=ok?'✓ '+okMsg:failMsg+(ADS.test&&Money.err?' ['+Money.err+']':'');
+    toast(msg,ok?'good':failType);
+    const pm=$('#pmMsg');if(pm){pm.hidden=false;pm.className='pmMsg '+(ok?'good':failType);pm.textContent=msg;}
     if(ok)close();else btn.disabled=false;};
   if($('#pmBuy'))$('#pmBuy').onclick=e=>run(e.currentTarget,()=>Money.buy(),t('noAdsThanks'),'⚠️ '+t('purchFail'),'bad');
   if($('#pmRes'))$('#pmRes').onclick=e=>run(e.currentTarget,()=>Money.restore(),t('noAdsOwned'),t('restoreNone'),'warn');

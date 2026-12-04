@@ -94,3 +94,7 @@ select.full{padding:10px 12px;border-radius:12px;border:1px solid var(--line);ba
 .pmEnBox{border:1px solid #d9c38a;background:#faf3e2;border-radius:14px;padding:12px 14px}
 .pmEnBox b{display:block;font-size:16px;margin-bottom:4px}
 .pmEnBox p{margin:0 0 10px;font-size:13.5px;line-height:1.4;color:#5a4a28}
+.pmMsg{margin:0 0 10px;padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.35;text-align:center;background:#fdecea;color:#8a1f17;border:1px solid #f1b9b3;word-break:break-word}
+.pmMsg[hidden]{display:none}
+.pmMsg.good{background:#e8f5ec;color:#1d5a34;border-color:#b5dcc1}
+.pmMsg.warn{background:#fff6dc;color:#6b4a00;border-color:#ecd48f}

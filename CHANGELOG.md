@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## v4.10.6
+- Premium ekranında satın alma sonucu (başarısız ya da değil) artık ekranın içinde görünür. Önceden uyarı pencerenin arkasında kalıyordu.
+
 ## v4.10.5
 - Premium ekranındaki kapat çarpısı daireye ortalandı (SVG).
 - Reklam başlatma: izin formu hata verse de reklam kurulumu devam eder; reklam yoksa kurulum yeniden denenir.

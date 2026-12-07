@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## v4.12.2
+- Mağaza sürümü: reklam test modu kapatıldı (gerçek reklamlar). Premium satın alma ve geri yükleme sandbox'ta doğrulandı.
+
 ## v4.12.1
 - Enerji penceresinde Premium butonlarının altına fiyat satırı eklendi: mağazadan gelen yerel para birimi ve tutar (örn. ₺199,99). Mağaza fiyatı henüz yüklenmediyse Türkiye'de ₺199,99 gösterilir.
 
